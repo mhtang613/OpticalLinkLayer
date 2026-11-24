@@ -1,0 +1,88 @@
+# NIC link-recovery profiles.
+#
+# Each profile gives the time a NIC spends in every stage of bringing a link
+# back up after it loses its received signal. All times are microseconds.
+#
+# THESE ARE PLACEHOLDERS, not testbed measurements. They are chosen to be
+# realistic and to add up to the totals in Figure 1 of the proposal:
+#   - link_training_us is the 2 x 500 ms IEEE 802.3 link-up timeout.
+#   - phy_lock_us is the ~0.13 s receiver lock quoted in the proposal.
+#   - firmware_us is the remainder of each NIC's measured total.
+#   - fault_detect_us, transceiver_us and the *_cached_us values are assumptions.
+#
+#   fault_detect_us        loss of signal -> NIC declares link down
+#   transceiver_us         optical module reacquires the signal
+#   phy_lock_us            NIC receiver locks onto the signal
+#   autoneg_us             auto-negotiation (0 = off)
+#   link_training_us       IEEE 802.3 link-up timeouts
+#   firmware_us            unattributed firmware delay before link-up is reported
+#   transceiver_cached_us  transceiver stage for a known peer, with FAST_RELOCK 1
+#   phy_lock_cached_us     PHY lock stage for a known peer, with FAST_RELOCK 1
+#   jitter                 each stage is scaled by uniform [1-jitter, 1+jitter]
+#   qp_on_link_down        keep  = RDMA connections survive link down
+#                          error = RDMA connections fail on link down
+
+profile cx7                 # NVIDIA ConnectX-7 style: ~1.35 s bring-up, connections survive
+  fault_detect_us        10000
+  transceiver_us         60000
+  phy_lock_us            130000
+  autoneg_us             0
+  link_training_us       1000000
+  firmware_us            150000
+  transceiver_cached_us  5000
+  phy_lock_cached_us     5000
+  jitter                 0.03
+  qp_on_link_down        keep
+end
+
+profile bf3                 # NVIDIA BlueField-3 style
+  fault_detect_us        10000
+  transceiver_us         60000
+  phy_lock_us            130000
+  autoneg_us             0
+  link_training_us       1000000
+  firmware_us            140000
+  transceiver_cached_us  5000
+  phy_lock_cached_us     5000
+  jitter                 0.03
+  qp_on_link_down        keep
+end
+
+profile thor2               # Broadcom Thor2 style: connections fail on every cut
+  fault_detect_us        10000
+  transceiver_us         60000
+  phy_lock_us            130000
+  autoneg_us             0
+  link_training_us       1000000
+  firmware_us            200000
+  transceiver_cached_us  5000
+  phy_lock_cached_us     5000
+  jitter                 0.03
+  qp_on_link_down        error
+end
+
+profile cx6dx_opus          # ConnectX-6 Dx as reported by Opus, auto-negotiation off
+  fault_detect_us        10000
+  transceiver_us         60000
+  phy_lock_us            130000
+  autoneg_us             0
+  link_training_us       0
+  firmware_us            2870000
+  transceiver_cached_us  5000
+  phy_lock_cached_us     5000
+  jitter                 0.03
+  qp_on_link_down        keep
+end
+
+profile cx6dx_opus_an       # ConnectX-6 Dx as reported by Opus, auto-negotiation on
+  fault_detect_us        10000
+  transceiver_us         60000
+  phy_lock_us            130000
+  autoneg_us             3000000
+  link_training_us       0
+  firmware_us            2870000
+  transceiver_cached_us  5000
+  phy_lock_cached_us     5000
+  jitter                 0.03
+  qp_on_link_down        keep
+end

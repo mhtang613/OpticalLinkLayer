@@ -1,0 +1,915 @@
+Waf: Entering directory `/hpcc/simulation/build'
+[ 687/1608] cxx: scratch/third.cc -> build/scratch/third.cc.1.o
+[ 688/1608] cxx: scratch/scratch-simulator.cc -> build/scratch/scratch-simulator.cc.2.o
+[ 689/1608] cxx: scratch/subdir/scratch-simulator-subdir.cc -> build/scratch/subdir/scratch-simulator-subdir.cc.3.o
+[ 690/1608] cxx: utils/test-runner.cc -> build/utils/test-runner.cc.1.o
+[ 691/1608] cxx: utils/bench-simulator.cc -> build/utils/bench-simulator.cc.2.o
+[ 692/1608] cxx: utils/bench-packets.cc -> build/utils/bench-packets.cc.3.o
+[ 693/1608] cxx: utils/print-introspected-doxygen.cc -> build/utils/print-introspected-doxygen.cc.4.o
+[ 694/1608] cxx: src/wimax/test/wimax-fragmentation-test.cc -> build/src/wimax/test/wimax-fragmentation-test.cc.3.o
+[ 695/1608] cxx: src/wimax/test/ss-mac-test.cc -> build/src/wimax/test/ss-mac-test.cc.3.o
+[ 696/1608] cxx: src/wimax/test/wimax-service-flow-test.cc -> build/src/wimax/test/wimax-service-flow-test.cc.3.o
+[ 697/1608] cxx: src/wimax/model/wimax-mac-to-mac-header.cc -> build/src/wimax/model/wimax-mac-to-mac-header.cc.1.o
+[ 698/1608] cxx: src/wimax/model/snr-to-block-error-rate-manager.cc -> build/src/wimax/model/snr-to-block-error-rate-manager.cc.1.o
+[ 699/1608] cxx: src/wimax/model/crc8.cc -> build/src/wimax/model/crc8.cc.1.o
+[ 700/1608] cxx: src/wimax/model/bandwidth-manager.cc -> build/src/wimax/model/bandwidth-manager.cc.1.o
+[ 701/1608] cxx: src/wimax/model/ss-link-manager.cc -> build/src/wimax/model/ss-link-manager.cc.1.o
+[ 702/1608] cxx: src/wimax/model/service-flow-record.cc -> build/src/wimax/model/service-flow-record.cc.1.o
+[ 703/1608] cxx: src/wimax/model/service-flow.cc -> build/src/wimax/model/service-flow.cc.1.o
+[ 704/1608] cxx: src/wimax/model/wimax-mac-queue.cc -> build/src/wimax/model/wimax-mac-queue.cc.1.o
+[ 705/1608] cxx: src/wimax/model/bs-scheduler-rtps.cc -> build/src/wimax/model/bs-scheduler-rtps.cc.1.o
+[ 706/1608] cxx: src/wimax/model/bs-scheduler.cc -> build/src/wimax/model/bs-scheduler.cc.1.o
+[ 707/1608] cxx: src/wimax/model/bs-uplink-scheduler-rtps.cc -> build/src/wimax/model/bs-uplink-scheduler-rtps.cc.1.o
+[ 708/1608] cxx: src/wimax/model/ss-manager.cc -> build/src/wimax/model/ss-manager.cc.1.o
+[ 709/1608] cxx: src/wimax/model/send-params.cc -> build/src/wimax/model/send-params.cc.1.o
+[ 710/1608] cxx: src/wimax/model/simple-ofdm-wimax-channel.cc -> build/src/wimax/model/simple-ofdm-wimax-channel.cc.1.o
+[ 711/1608] cxx: src/wimax/model/dl-mac-messages.cc -> build/src/wimax/model/dl-mac-messages.cc.1.o
+[ 712/1608] cxx: src/wimax/model/mac-messages.cc -> build/src/wimax/model/mac-messages.cc.1.o
+[ 713/1608] cxx: src/wimax/model/wimax-phy.cc -> build/src/wimax/model/wimax-phy.cc.1.o
+[ 714/1608] cxx: src/wifi/test/dcf-manager-test.cc -> build/src/wifi/test/dcf-manager-test.cc.3.o
+[ 715/1608] cxx: src/wifi/helper/yans-wifi-helper.cc -> build/src/wifi/helper/yans-wifi-helper.cc.1.o
+[ 716/1608] cxx: src/wifi/helper/wifi-helper.cc -> build/src/wifi/helper/wifi-helper.cc.1.o
+[ 717/1608] cxx: src/wifi/helper/athstats-helper.cc -> build/src/wifi/helper/athstats-helper.cc.1.o
+[ 718/1608] cxx: src/wifi/model/block-ack-manager.cc -> build/src/wifi/model/block-ack-manager.cc.1.o
+[ 719/1608] cxx: src/wifi/model/qos-blocked-destinations.cc -> build/src/wifi/model/qos-blocked-destinations.cc.1.o
+[ 720/1608] cxx: src/wifi/model/dcf.cc -> build/src/wifi/model/dcf.cc.1.o
+[ 721/1608] cxx: src/wifi/model/originator-block-ack-agreement.cc -> build/src/wifi/model/originator-block-ack-agreement.cc.1.o
+[ 722/1608] cxx: src/wifi/model/msdu-standard-aggregator.cc -> build/src/wifi/model/msdu-standard-aggregator.cc.1.o
+[ 723/1608] cxx: src/wifi/model/amsdu-subframe-header.cc -> build/src/wifi/model/amsdu-subframe-header.cc.1.o
+[ 724/1608] cxx: src/wifi/model/cara-wifi-manager.cc -> build/src/wifi/model/cara-wifi-manager.cc.1.o
+[ 725/1608] cxx: src/wifi/model/aarfcd-wifi-manager.cc -> build/src/wifi/model/aarfcd-wifi-manager.cc.1.o
+[ 726/1608] cxx: src/wifi/model/onoe-wifi-manager.cc -> build/src/wifi/model/onoe-wifi-manager.cc.1.o
+[ 727/1608] cxx: src/wifi/model/aarf-wifi-manager.cc -> build/src/wifi/model/aarf-wifi-manager.cc.1.o
+[ 728/1608] cxx: src/wifi/model/arf-wifi-manager.cc -> build/src/wifi/model/arf-wifi-manager.cc.1.o
+[ 729/1608] cxx: src/wifi/model/adhoc-wifi-mac.cc -> build/src/wifi/model/adhoc-wifi-mac.cc.1.o
+[ 730/1608] cxx: src/wifi/model/sta-wifi-mac.cc -> build/src/wifi/model/sta-wifi-mac.cc.1.o
+[ 731/1608] cxx: src/wifi/model/random-stream.cc -> build/src/wifi/model/random-stream.cc.1.o
+[ 732/1608] cxx: src/wifi/model/mgt-headers.cc -> build/src/wifi/model/mgt-headers.cc.1.o
+[ 733/1608] cxx: src/wifi/model/capability-information.cc -> build/src/wifi/model/capability-information.cc.1.o
+[ 734/1608] cxx: src/wifi/model/mac-tx-middle.cc -> build/src/wifi/model/mac-tx-middle.cc.1.o
+[ 735/1608] cxx: src/wifi/model/wifi-mac-queue.cc -> build/src/wifi/model/wifi-mac-queue.cc.1.o
+[ 736/1608] cxx: src/wifi/model/wifi-mac-header.cc -> build/src/wifi/model/wifi-mac-header.cc.1.o
+[ 737/1608] cxx: src/wifi/model/interference-helper.cc -> build/src/wifi/model/interference-helper.cc.1.o
+[ 738/1608] cxx: src/wifi/model/dsss-error-rate-model.cc -> build/src/wifi/model/dsss-error-rate-model.cc.1.o
+[ 739/1608] cxx: src/wifi/model/nist-error-rate-model.cc -> build/src/wifi/model/nist-error-rate-model.cc.1.o
+[ 740/1608] cxx: src/wifi/model/yans-error-rate-model.cc -> build/src/wifi/model/yans-error-rate-model.cc.1.o
+[ 741/1608] cxx: src/wifi/model/error-rate-model.cc -> build/src/wifi/model/error-rate-model.cc.1.o
+[ 742/1608] cxx: src/wifi/model/wifi-phy-state-helper.cc -> build/src/wifi/model/wifi-phy-state-helper.cc.1.o
+[ 743/1608] cxx: src/wifi/model/ssid.cc -> build/src/wifi/model/ssid.cc.1.o
+[ 744/1608] cxx: src/wifi/model/wifi-mode.cc -> build/src/wifi/model/wifi-mode.cc.1.o
+[ 745/1608] cxx: src/wifi/model/wifi-channel.cc -> build/src/wifi/model/wifi-channel.cc.1.o
+[ 746/1608] cxx: src/wifi/model/wifi-information-element-vector.cc -> build/src/wifi/model/wifi-information-element-vector.cc.1.o
+[ 747/1608] cxx: src/wifi/model/wifi-information-element.cc -> build/src/wifi/model/wifi-information-element.cc.1.o
+[ 748/1608] cxx: src/virtual-net-device/model/virtual-net-device.cc -> build/src/virtual-net-device/model/virtual-net-device.cc.1.o
+[ 749/1608] cxx: src/uan/test/uan-energy-model-test.cc -> build/src/uan/test/uan-energy-model-test.cc.3.o
+[ 750/1608] cxx: src/uan/test/uan-test.cc -> build/src/uan/test/uan-test.cc.3.o
+[ 751/1608] cxx: src/uan/helper/uan-helper.cc -> build/src/uan/helper/uan-helper.cc.1.o
+[ 752/1608] cxx: src/uan/model/acoustic-modem-energy-model.cc -> build/src/uan/model/acoustic-modem-energy-model.cc.1.o
+[ 753/1608] cxx: src/uan/model/uan-mac-rc.cc -> build/src/uan/model/uan-mac-rc.cc.1.o
+[ 754/1608] cxx: src/uan/model/uan-header-rc.cc -> build/src/uan/model/uan-header-rc.cc.1.o
+[ 755/1608] cxx: src/uan/model/uan-mac-cw.cc -> build/src/uan/model/uan-mac-cw.cc.1.o
+[ 756/1608] cxx: src/uan/model/uan-header-common.cc -> build/src/uan/model/uan-header-common.cc.1.o
+[ 757/1608] cxx: src/uan/model/uan-prop-model.cc -> build/src/uan/model/uan-prop-model.cc.1.o
+[ 758/1608] cxx: src/uan/model/uan-address.cc -> build/src/uan/model/uan-address.cc.1.o
+[ 759/1608] cxx: src/uan/model/uan-transducer.cc -> build/src/uan/model/uan-transducer.cc.1.o
+[ 760/1608] cxx: src/uan/model/uan-mac.cc -> build/src/uan/model/uan-mac.cc.1.o
+[ 761/1608] cxx: src/topology-read/test/rocketfuel-topology-reader-test-suite.cc -> build/src/topology-read/test/rocketfuel-topology-reader-test-suite.cc.3.o
+[ 762/1608] cxx: src/topology-read/helper/topology-reader-helper.cc -> build/src/topology-read/helper/topology-reader-helper.cc.1.o
+[ 763/1608] cxx: src/topology-read/model/rocketfuel-topology-reader.cc -> build/src/topology-read/model/rocketfuel-topology-reader.cc.1.o
+[ 765/1608] cxx: src/topology-read/model/topology-reader.cc -> build/src/topology-read/model/topology-reader.cc.1.o
+[ 765/1608] cxx: src/tools/model/delay-jitter-estimation.cc -> build/src/tools/model/delay-jitter-estimation.cc.1.o
+[ 766/1608] cxx: src/tools/model/event-garbage-collector.cc -> build/src/tools/model/event-garbage-collector.cc.1.o
+[ 767/1608] cxx: src/test/ns3tcp/nsctcp-loss-test-suite.cc -> build/src/test/ns3tcp/nsctcp-loss-test-suite.cc.4.o
+[ 768/1608] cxx: src/test/ns3tcp/ns3tcp-state-test-suite.cc -> build/src/test/ns3tcp/ns3tcp-state-test-suite.cc.4.o
+[ 769/1608] cxx: src/test/ns3tcp/ns3tcp-socket-test-suite.cc -> build/src/test/ns3tcp/ns3tcp-socket-test-suite.cc.4.o
+[ 770/1608] cxx: src/test/ns3tcp/ns3tcp-loss-test-suite.cc -> build/src/test/ns3tcp/ns3tcp-loss-test-suite.cc.4.o
+[ 771/1608] cxx: src/test/ns3tcp/ns3tcp-interop-test-suite.cc -> build/src/test/ns3tcp/ns3tcp-interop-test-suite.cc.4.o
+[ 772/1608] cxx: src/test/ns3wifi/wifi-msdu-aggregator-test-suite.cc -> build/src/test/ns3wifi/wifi-msdu-aggregator-test-suite.cc.4.o
+[ 773/1608] cxx: src/test/ns3wifi/wifi-interference-test-suite.cc -> build/src/test/ns3wifi/wifi-interference-test-suite.cc.4.o
+[ 774/1608] cxx: src/test/mobility-test-suite.cc -> build/src/test/mobility-test-suite.cc.4.o
+[ 775/1608] cxx: src/test/static-routing-test-suite.cc -> build/src/test/static-routing-test-suite.cc.4.o
+[ 776/1608] cxx: src/test/csma-system-test-suite.cc -> build/src/test/csma-system-test-suite.cc.4.o
+[ 777/1608] cxx: src/tap-bridge/model/tap-encode-decode.cc -> build/src/tap-bridge/model/tap-encode-decode.cc.1.o
+[ 778/1608] cxx: src/stats/model/data-collector.cc -> build/src/stats/model/data-collector.cc.1.o
+[ 779/1608] cxx: src/stats/model/omnet-data-output.cc -> build/src/stats/model/omnet-data-output.cc.1.o
+[ 780/1608] cxx: src/stats/model/packet-data-calculators.cc -> build/src/stats/model/packet-data-calculators.cc.1.o
+[ 781/1608] cxx: src/stats/model/data-calculator.cc -> build/src/stats/model/data-calculator.cc.1.o
+[ 782/1608] cxx: src/spectrum/test/spectrum-ideal-phy-test.cc -> build/src/spectrum/test/spectrum-ideal-phy-test.cc.3.o
+[ 783/1608] cxx: src/spectrum/helper/waveform-generator-helper.cc -> build/src/spectrum/helper/waveform-generator-helper.cc.1.o
+[ 784/1608] cxx: src/spectrum/helper/adhoc-aloha-noack-ideal-phy-helper.cc -> build/src/spectrum/helper/adhoc-aloha-noack-ideal-phy-helper.cc.1.o
+[ 785/1608] cxx: src/spectrum/model/aloha-noack-net-device.cc -> build/src/spectrum/model/aloha-noack-net-device.cc.1.o
+[ 786/1608] cxx: src/spectrum/model/spectrum-analyzer.cc -> build/src/spectrum/model/spectrum-analyzer.cc.1.o
+[ 787/1608] cxx: src/spectrum/model/spectrum-model-300kHz-300GHz-log.cc -> build/src/spectrum/model/spectrum-model-300kHz-300GHz-log.cc.1.o
+[ 788/1608] cxx: src/spectrum/model/spectrum-interference.cc -> build/src/spectrum/model/spectrum-interference.cc.1.o
+[ 789/1608] cxx: src/spectrum/model/multi-model-spectrum-channel.cc -> build/src/spectrum/model/multi-model-spectrum-channel.cc.1.o
+[ 790/1608] cxx: src/spectrum/model/single-model-spectrum-channel.cc -> build/src/spectrum/model/single-model-spectrum-channel.cc.1.o
+[ 791/1608] cxx: src/spectrum/model/constant-spectrum-propagation-loss.cc -> build/src/spectrum/model/constant-spectrum-propagation-loss.cc.1.o
+[ 792/1608] cxx: src/spectrum/model/friis-spectrum-propagation-loss.cc -> build/src/spectrum/model/friis-spectrum-propagation-loss.cc.1.o
+[ 793/1608] cxx: src/spectrum/model/spectrum-converter.cc -> build/src/spectrum/model/spectrum-converter.cc.1.o
+[ 794/1608] cxx: src/spectrum/model/spectrum-value.cc -> build/src/spectrum/model/spectrum-value.cc.1.o
+[ 795/1608] cxx: src/spectrum/model/spectrum-model.cc -> build/src/spectrum/model/spectrum-model.cc.1.o
+[ 796/1608] cxx: src/propagation/model/kun-2600-mhz-propagation-loss-model.cc -> build/src/propagation/model/kun-2600-mhz-propagation-loss-model.cc.1.o
+[ 797/1608] cxx: src/propagation/model/itu-r-1411-nlos-over-rooftop-propagation-loss-model.cc -> build/src/propagation/model/itu-r-1411-nlos-over-rooftop-propagation-loss-model.cc.1.o
+[ 798/1608] cxx: src/propagation/model/okumura-hata-propagation-loss-model.cc -> build/src/propagation/model/okumura-hata-propagation-loss-model.cc.1.o
+[ 799/1608] cxx: src/propagation/model/jakes-process.cc -> build/src/propagation/model/jakes-process.cc.1.o
+[ 800/1608] cxx: src/propagation/model/jakes-propagation-loss-model.cc -> build/src/propagation/model/jakes-propagation-loss-model.cc.1.o
+[ 801/1608] cxx: src/propagation/model/propagation-loss-model.cc -> build/src/propagation/model/propagation-loss-model.cc.1.o
+[ 802/1608] cxx: src/point-to-point/model/rdma-hw.cc -> build/src/point-to-point/model/rdma-hw.cc.1.o
+[ 803/1608] cxx: src/point-to-point/model/rdma-driver.cc -> build/src/point-to-point/model/rdma-driver.cc.1.o
+[ 804/1608] cxx: src/point-to-point/model/qbb-header.cc -> build/src/point-to-point/model/qbb-header.cc.1.o
+[ 805/1608] cxx: src/point-to-point/model/cn-header.cc -> build/src/point-to-point/model/cn-header.cc.1.o
+[ 806/1608] cxx: src/point-to-point/model/pause-header.cc -> build/src/point-to-point/model/pause-header.cc.1.o
+[ 807/1608] cxx: src/point-to-point/model/qbb-net-device.cc -> build/src/point-to-point/model/qbb-net-device.cc.1.o
+[ 808/1608] cxx: src/point-to-point/helper/qbb-helper.cc -> build/src/point-to-point/helper/qbb-helper.cc.1.o
+[ 809/1608] cxx: src/point-to-point/helper/point-to-point-helper.cc -> build/src/point-to-point/helper/point-to-point-helper.cc.1.o
+[ 810/1608] cxx: src/point-to-point/model/point-to-point-channel.cc -> build/src/point-to-point/model/point-to-point-channel.cc.1.o
+[ 811/1608] cxx: src/olsr/test/olsr-routing-protocol-test-suite.cc -> build/src/olsr/test/olsr-routing-protocol-test-suite.cc.3.o
+[ 812/1608] cxx: src/olsr/test/regression-test-suite.cc -> build/src/olsr/test/regression-test-suite.cc.3.o
+[ 813/1608] cxx: src/olsr/test/olsr-header-test-suite.cc -> build/src/olsr/test/olsr-header-test-suite.cc.3.o
+[ 814/1608] cxx: src/olsr/model/olsr-header.cc -> build/src/olsr/model/olsr-header.cc.1.o
+[ 815/1608] cxx: src/nix-vector-routing/helper/ipv4-nix-vector-helper.cc -> build/src/nix-vector-routing/helper/ipv4-nix-vector-helper.cc.1.o
+[ 816/1608] cxx: src/network/test/packet-metadata-test.cc -> build/src/network/test/packet-metadata-test.cc.3.o
+[ 817/1608] cxx: src/network/test/ipv6-address-test-suite.cc -> build/src/network/test/ipv6-address-test-suite.cc.3.o
+[ 818/1608] cxx: src/network/test/drop-tail-queue-test-suite.cc -> build/src/network/test/drop-tail-queue-test-suite.cc.3.o
+[ 819/1608] cxx: src/network/test/buffer-test.cc -> build/src/network/test/buffer-test.cc.3.o
+[ 820/1608] cxx: src/network/utils/int-header.cc -> build/src/network/utils/int-header.cc.1.o
+[ 821/1608] cxx: src/network/helper/net-device-container.cc -> build/src/network/helper/net-device-container.cc.1.o
+[ 822/1608] cxx: src/network/utils/broadcom-egress-queue.cc -> build/src/network/utils/broadcom-egress-queue.cc.1.o
+[ 823/1608] cxx: src/network/utils/red-queue.cc -> build/src/network/utils/red-queue.cc.1.o
+[ 824/1608] cxx: src/network/utils/radiotap-header.cc -> build/src/network/utils/radiotap-header.cc.1.o
+[ 825/1608] cxx: src/network/utils/queue.cc -> build/src/network/utils/queue.cc.1.o
+[ 826/1608] cxx: src/network/utils/pcap-file-wrapper.cc -> build/src/network/utils/pcap-file-wrapper.cc.1.o
+[ 827/1608] cxx: src/network/utils/packet-burst.cc -> build/src/network/utils/packet-burst.cc.1.o
+[ 828/1608] cxx: src/network/utils/packetbb.cc -> build/src/network/utils/packetbb.cc.1.o
+[ 829/1608] cxx: src/network/utils/llc-snap-header.cc -> build/src/network/utils/llc-snap-header.cc.1.o
+[ 830/1608] cxx: src/network/utils/ipv6-address.cc -> build/src/network/utils/ipv6-address.cc.1.o
+[ 831/1608] cxx: src/network/utils/ipv4-address.cc -> build/src/network/utils/ipv4-address.cc.1.o
+[ 832/1608] cxx: src/network/utils/ethernet-trailer.cc -> build/src/network/utils/ethernet-trailer.cc.1.o
+[ 833/1608] cxx: src/network/utils/ethernet-header.cc -> build/src/network/utils/ethernet-header.cc.1.o
+[ 834/1608] cxx: src/network/utils/error-model.cc -> build/src/network/utils/error-model.cc.1.o
+[ 835/1608] cxx: src/network/utils/drop-tail-queue.cc -> build/src/network/utils/drop-tail-queue.cc.1.o
+[ 836/1608] cxx: src/network/utils/address-utils.cc -> build/src/network/utils/address-utils.cc.1.o
+[ 837/1608] cxx: src/network/model/trailer.cc -> build/src/network/model/trailer.cc.1.o
+[ 838/1608] cxx: src/network/model/tag-buffer.cc -> build/src/network/model/tag-buffer.cc.1.o
+[ 839/1608] cxx: src/network/model/socket.cc -> build/src/network/model/socket.cc.1.o
+[ 840/1608] cxx: src/network/model/packet-tag-list.cc -> build/src/network/model/packet-tag-list.cc.1.o
+[ 841/1608] cxx: src/network/model/node.cc -> build/src/network/model/node.cc.1.o
+[ 842/1608] cxx: src/network/model/nix-vector.cc -> build/src/network/model/nix-vector.cc.1.o
+[ 843/1608] cxx: src/network/model/chunk.cc -> build/src/network/model/chunk.cc.1.o
+[ 844/1608] cxx: src/network/model/channel-list.cc -> build/src/network/model/channel-list.cc.1.o
+[ 845/1608] cxx: src/network/model/buffer.cc -> build/src/network/model/buffer.cc.1.o
+[ 846/1608] cxx: src/network/model/application.cc -> build/src/network/model/application.cc.1.o
+[ 847/1608] cxx: src/mpi/model/mpi-receiver.cc -> build/src/mpi/model/mpi-receiver.cc.1.o
+[ 848/1608] cxx: src/mpi/model/mpi-interface.cc -> build/src/mpi/model/mpi-interface.cc.1.o
+[ 849/1608] cxx: src/mobility/test/waypoint-mobility-model-test.cc -> build/src/mobility/test/waypoint-mobility-model-test.cc.3.o
+[ 850/1608] cxx: src/mobility/test/steady-state-random-waypoint-mobility-model-test.cc -> build/src/mobility/test/steady-state-random-waypoint-mobility-model-test.cc.3.o
+[ 851/1608] cxx: src/mobility/test/ns2-mobility-helper-test-suite.cc -> build/src/mobility/test/ns2-mobility-helper-test-suite.cc.3.o
+[ 852/1608] cxx: src/mobility/helper/mobility-helper.cc -> build/src/mobility/helper/mobility-helper.cc.1.o
+[ 853/1608] cxx: src/mobility/model/waypoint-mobility-model.cc -> build/src/mobility/model/waypoint-mobility-model.cc.1.o
+[ 854/1608] cxx: src/mobility/model/waypoint.cc -> build/src/mobility/model/waypoint.cc.1.o
+[ 855/1608] cxx: src/mobility/model/steady-state-random-waypoint-mobility-model.cc -> build/src/mobility/model/steady-state-random-waypoint-mobility-model.cc.1.o
+[ 856/1608] cxx: src/mobility/model/random-waypoint-mobility-model.cc -> build/src/mobility/model/random-waypoint-mobility-model.cc.1.o
+[ 857/1608] cxx: src/mobility/model/random-direction-2d-mobility-model.cc -> build/src/mobility/model/random-direction-2d-mobility-model.cc.1.o
+[ 858/1608] cxx: src/mobility/model/position-allocator.cc -> build/src/mobility/model/position-allocator.cc.1.o
+[ 859/1608] cxx: src/mobility/model/constant-velocity-mobility-model.cc -> build/src/mobility/model/constant-velocity-mobility-model.cc.1.o
+[ 860/1608] cxx: src/mobility/model/constant-velocity-helper.cc -> build/src/mobility/model/constant-velocity-helper.cc.1.o
+[ 861/1608] cxx: src/mobility/model/constant-position-mobility-model.cc -> build/src/mobility/model/constant-position-mobility-model.cc.1.o
+[ 862/1608] cxx: src/mesh/test/flame/flame-regression.cc -> build/src/mesh/test/flame/flame-regression.cc.3.o
+[ 863/1608] cxx: src/mesh/test/flame/flame-test-suite.cc -> build/src/mesh/test/flame/flame-test-suite.cc.3.o
+[ 864/1608] cxx: src/mesh/test/dot11s/regression.cc -> build/src/mesh/test/dot11s/regression.cc.3.o
+[ 865/1608] cxx: src/mesh/test/dot11s/hwmp-target-flags-regression.cc -> build/src/mesh/test/dot11s/hwmp-target-flags-regression.cc.3.o
+[ 866/1608] cxx: src/mesh/test/dot11s/hwmp-proactive-regression.cc -> build/src/mesh/test/dot11s/hwmp-proactive-regression.cc.3.o
+[ 867/1608] cxx: src/mesh/test/dot11s/dot11s-test-suite.cc -> build/src/mesh/test/dot11s/dot11s-test-suite.cc.3.o
+[ 868/1608] cxx: src/mesh/helper/dot11s/dot11s-installer.cc -> build/src/mesh/helper/dot11s/dot11s-installer.cc.1.o
+[ 869/1608] cxx: src/mesh/helper/mesh-helper.cc -> build/src/mesh/helper/mesh-helper.cc.1.o
+[ 870/1608] cxx: src/mesh/model/flame/flame-protocol.cc -> build/src/mesh/model/flame/flame-protocol.cc.1.o
+[ 871/1608] cxx: src/mesh/model/dot11s/hwmp-protocol-mac.cc -> build/src/mesh/model/dot11s/hwmp-protocol-mac.cc.1.o
+[ 872/1608] cxx: src/mesh/model/dot11s/hwmp-rtable.cc -> build/src/mesh/model/dot11s/hwmp-rtable.cc.1.o
+[ 873/1608] cxx: src/mesh/model/dot11s/peer-management-protocol-mac.cc -> build/src/mesh/model/dot11s/peer-management-protocol-mac.cc.1.o
+[ 874/1608] cxx: src/mesh/model/dot11s/peer-link.cc -> build/src/mesh/model/dot11s/peer-link.cc.1.o
+[ 875/1608] cxx: src/mesh/model/dot11s/peer-link-frame.cc -> build/src/mesh/model/dot11s/peer-link-frame.cc.1.o
+[ 876/1608] cxx: src/mesh/model/dot11s/dot11s-mac-header.cc -> build/src/mesh/model/dot11s/dot11s-mac-header.cc.1.o
+[ 877/1608] cxx: src/mesh/model/dot11s/ie-dot11s-metric-report.cc -> build/src/mesh/model/dot11s/ie-dot11s-metric-report.cc.1.o
+[ 878/1608] cxx: src/mesh/model/dot11s/ie-dot11s-peering-protocol.cc -> build/src/mesh/model/dot11s/ie-dot11s-peering-protocol.cc.1.o
+[ 879/1608] cxx: src/mesh/model/dot11s/ie-dot11s-rann.cc -> build/src/mesh/model/dot11s/ie-dot11s-rann.cc.1.o
+[ 880/1608] cxx: src/mesh/model/dot11s/ie-dot11s-perr.cc -> build/src/mesh/model/dot11s/ie-dot11s-perr.cc.1.o
+[ 881/1608] cxx: src/mesh/model/dot11s/ie-dot11s-peer-management.cc -> build/src/mesh/model/dot11s/ie-dot11s-peer-management.cc.1.o
+[ 882/1608] cxx: src/mesh/model/dot11s/ie-dot11s-configuration.cc -> build/src/mesh/model/dot11s/ie-dot11s-configuration.cc.1.o
+[ 883/1608] cxx: src/mesh/model/mesh-wifi-interface-mac.cc -> build/src/mesh/model/mesh-wifi-interface-mac.cc.1.o
+[ 884/1608] cxx: src/mesh/model/mesh-wifi-beacon.cc -> build/src/mesh/model/mesh-wifi-beacon.cc.1.o
+[ 885/1608] cxx: src/mesh/model/mesh-point-device.cc -> build/src/mesh/model/mesh-point-device.cc.1.o
+[ 886/1608] cxx: src/mesh/model/mesh-information-element-vector.cc -> build/src/mesh/model/mesh-information-element-vector.cc.1.o
+[ 887/1608] cxx: src/lte/test/lte-test-mimo.cc -> build/src/lte/test/lte-test-mimo.cc.3.o
+[ 888/1608] cxx: src/lte/test/lte-test-phy-error-model.cc -> build/src/lte/test/lte-test-phy-error-model.cc.3.o
+[ 889/1608] cxx: src/lte/test/test-lte-antenna.cc -> build/src/lte/test/test-lte-antenna.cc.3.o
+[ 890/1608] cxx: src/lte/test/epc-test-gtpu.cc -> build/src/lte/test/epc-test-gtpu.cc.3.o
+[ 891/1608] cxx: src/lte/test/lte-test-rlc-am-e2e.cc -> build/src/lte/test/lte-test-rlc-am-e2e.cc.3.o
+[ 892/1608] cxx: src/lte/test/lte-test-rlc-um-e2e.cc -> build/src/lte/test/lte-test-rlc-um-e2e.cc.3.o
+[ 893/1608] cxx: src/lte/test/lte-test-rlc-am-transmitter.cc -> build/src/lte/test/lte-test-rlc-am-transmitter.cc.3.o
+[ 894/1608] cxx: src/lte/test/lte-simple-helper.cc -> build/src/lte/test/lte-simple-helper.cc.3.o
+[ 895/1608] cxx: src/lte/test/lte-test-spectrum-value-helper.cc -> build/src/lte/test/lte-test-spectrum-value-helper.cc.3.o
+[ 896/1608] cxx: src/lte/test/lte-test-earfcn.cc -> build/src/lte/test/lte-test-earfcn.cc.3.o
+[ 897/1608] cxx: src/lte/test/lte-test-sinr-chunk-processor.cc -> build/src/lte/test/lte-test-sinr-chunk-processor.cc.3.o
+[ 898/1608] cxx: src/lte/test/lte-test-uplink-sinr.cc -> build/src/lte/test/lte-test-uplink-sinr.cc.3.o
+[ 899/1608] cxx: src/lte/test/lte-test-downlink-sinr.cc -> build/src/lte/test/lte-test-downlink-sinr.cc.3.o
+[ 900/1608] cxx: src/lte/model/epc-tft-classifier.cc -> build/src/lte/model/epc-tft-classifier.cc.1.o
+[ 901/1608] cxx: src/lte/model/epc-tft.cc -> build/src/lte/model/epc-tft.cc.1.o
+[ 902/1608] cxx: src/lte/model/epc-sgw-pgw-application.cc -> build/src/lte/model/epc-sgw-pgw-application.cc.1.o
+[ 903/1608] cxx: src/lte/model/pf-ff-mac-scheduler.cc -> build/src/lte/model/pf-ff-mac-scheduler.cc.1.o
+[ 904/1608] cxx: src/lte/model/lte-sinr-chunk-processor.cc -> build/src/lte/model/lte-sinr-chunk-processor.cc.1.o
+[ 905/1608] cxx: src/lte/model/lte-interference.cc -> build/src/lte/model/lte-interference.cc.1.o
+[ 906/1608] cxx: src/lte/model/lte-radio-bearer-tag.cc -> build/src/lte/model/lte-radio-bearer-tag.cc.1.o
+[ 907/1608] cxx: src/lte/model/rr-ff-mac-scheduler.cc -> build/src/lte/model/rr-ff-mac-scheduler.cc.1.o
+[ 908/1608] cxx: src/lte/model/lte-enb-cmac-sap.cc -> build/src/lte/model/lte-enb-cmac-sap.cc.1.o
+[ 909/1608] cxx: src/lte/model/ff-mac-scheduler.cc -> build/src/lte/model/ff-mac-scheduler.cc.1.o
+[ 910/1608] cxx: src/lte/model/ff-mac-csched-sap.cc -> build/src/lte/model/ff-mac-csched-sap.cc.1.o
+[ 911/1608] cxx: src/lte/helper/lte-hex-grid-enb-topology-helper.cc -> build/src/lte/helper/lte-hex-grid-enb-topology-helper.cc.1.o
+[ 912/1608] cxx: src/lte/helper/radio-environment-map-helper.cc -> build/src/lte/helper/radio-environment-map-helper.cc.1.o
+[ 913/1608] cxx: src/lte/helper/radio-bearer-stats-calculator.cc -> build/src/lte/helper/radio-bearer-stats-calculator.cc.1.o
+[ 914/1608] cxx: src/lte/helper/lte-stats-calculator.cc -> build/src/lte/helper/lte-stats-calculator.cc.1.o
+[ 915/1608] cxx: src/lte/helper/lte-helper.cc -> build/src/lte/helper/lte-helper.cc.1.o
+[ 916/1608] cxx: src/lte/model/lte-ue-net-device.cc -> build/src/lte/model/lte-ue-net-device.cc.1.o
+[ 917/1608] cxx: src/lte/model/eps-bearer.cc -> build/src/lte/model/eps-bearer.cc.1.o
+[ 918/1608] cxx: src/lte/model/lte-pdcp.cc -> build/src/lte/model/lte-pdcp.cc.1.o
+[ 919/1608] cxx: src/lte/model/lte-rlc-sdu-status-tag.cc -> build/src/lte/model/lte-rlc-sdu-status-tag.cc.1.o
+[ 920/1608] cxx: src/lte/model/lte-rlc.cc -> build/src/lte/model/lte-rlc.cc.1.o
+[ 921/1608] cxx: src/lte/model/lte-rlc-sap.cc -> build/src/lte/model/lte-rlc-sap.cc.1.o
+[ 922/1608] cxx: src/lte/model/lte-amc.cc -> build/src/lte/model/lte-amc.cc.1.o
+[ 923/1608] cxx: src/lte/model/lte-ue-phy.cc -> build/src/lte/model/lte-ue-phy.cc.1.o
+[ 924/1608] cxx: src/lte/model/lte-enb-phy.cc -> build/src/lte/model/lte-enb-phy.cc.1.o
+[ 925/1608] cxx: src/lte/model/lte-common.cc -> build/src/lte/model/lte-common.cc.1.o
+[ 926/1608] cxx: src/internet/test/ipv6-address-helper-test-suite.cc -> build/src/internet/test/ipv6-address-helper-test-suite.cc.3.o
+[ 928/1608] cxx: src/internet/test/udp-test.cc -> build/src/internet/test/udp-test.cc.3.o
+[ 928/1608] cxx: src/internet/test/tcp-test.cc -> build/src/internet/test/tcp-test.cc.3.o
+[ 929/1608] cxx: src/internet/test/ipv6-test.cc -> build/src/internet/test/ipv6-test.cc.3.o
+[ 930/1608] cxx: src/internet/test/ipv6-packet-info-tag-test-suite.cc -> build/src/internet/test/ipv6-packet-info-tag-test-suite.cc.3.o
+[ 931/1608] cxx: src/internet/test/ipv6-extension-header-test-suite.cc -> build/src/internet/test/ipv6-extension-header-test-suite.cc.3.o
+[ 932/1608] cxx: src/internet/test/error-channel.cc -> build/src/internet/test/error-channel.cc.3.o
+[ 933/1608] cxx: src/internet/test/ipv4-fragmentation-test.cc -> build/src/internet/test/ipv4-fragmentation-test.cc.3.o
+[ 934/1608] cxx: src/internet/test/ipv4-header-test.cc -> build/src/internet/test/ipv4-header-test.cc.3.o
+[ 935/1608] cxx: src/internet/test/ipv4-packet-info-tag-test-suite.cc -> build/src/internet/test/ipv4-packet-info-tag-test-suite.cc.3.o
+[ 936/1608] cxx: src/internet/test/ipv4-list-routing-test-suite.cc -> build/src/internet/test/ipv4-list-routing-test-suite.cc.3.o
+[ 937/1608] cxx: src/internet/test/ipv4-address-helper-test-suite.cc -> build/src/internet/test/ipv4-address-helper-test-suite.cc.3.o
+[ 938/1608] cxx: src/internet/test/ipv4-address-generator-test-suite.cc -> build/src/internet/test/ipv4-address-generator-test-suite.cc.3.o
+[ 939/1608] cxx: src/internet/model/ipv6-address-generator.cc -> build/src/internet/model/ipv6-address-generator.cc.1.o
+[ 940/1608] cxx: src/internet/helper/ipv6-routing-helper.cc -> build/src/internet/helper/ipv6-routing-helper.cc.1.o
+[ 941/1608] cxx: src/internet/helper/ipv6-address-helper.cc -> build/src/internet/helper/ipv6-address-helper.cc.1.o
+[ 942/1608] cxx: src/internet/helper/ipv4-address-helper.cc -> build/src/internet/helper/ipv4-address-helper.cc.1.o
+[ 943/1608] cxx: src/internet/helper/ipv4-global-routing-helper.cc -> build/src/internet/helper/ipv4-global-routing-helper.cc.1.o
+[ 944/1608] cxx: src/internet/model/global-route-manager-impl.cc -> build/src/internet/model/global-route-manager-impl.cc.1.o
+[ 945/1608] cxx: src/internet/model/global-route-manager.cc -> build/src/internet/model/global-route-manager.cc.1.o
+[ 946/1608] cxx: src/internet/helper/ipv6-static-routing-helper.cc -> build/src/internet/helper/ipv6-static-routing-helper.cc.1.o
+[ 947/1608] cxx: src/internet/helper/ipv4-static-routing-helper.cc -> build/src/internet/helper/ipv4-static-routing-helper.cc.1.o
+[ 948/1608] cxx: src/internet/model/ipv6-static-routing.cc -> build/src/internet/model/ipv6-static-routing.cc.1.o
+[ 949/1608] cxx: src/internet/model/ipv4-static-routing.cc -> build/src/internet/model/ipv4-static-routing.cc.1.o
+[ 950/1608] cxx: src/internet/helper/ipv6-list-routing-helper.cc -> build/src/internet/helper/ipv6-list-routing-helper.cc.1.o
+[ 951/1608] cxx: src/internet/model/ipv6-list-routing.cc -> build/src/internet/model/ipv6-list-routing.cc.1.o
+[ 952/1608] cxx: src/internet/model/ipv4-list-routing.cc -> build/src/internet/model/ipv4-list-routing.cc.1.o
+[ 953/1608] cxx: src/internet/model/ipv6-raw-socket-factory.cc -> build/src/internet/model/ipv6-raw-socket-factory.cc.1.o
+[ 954/1608] cxx: src/internet/model/ipv6.cc -> build/src/internet/model/ipv6.cc.1.o
+[ 955/1608] cxx: src/internet/model/ipv6-route.cc -> build/src/internet/model/ipv6-route.cc.1.o
+[ 956/1608] cxx: src/internet/model/ipv6-interface-address.cc -> build/src/internet/model/ipv6-interface-address.cc.1.o
+[ 957/1608] cxx: src/internet/model/ipv6-header.cc -> build/src/internet/model/ipv6-header.cc.1.o
+[ 958/1608] cxx: src/internet/model/ipv4-raw-socket-factory.cc -> build/src/internet/model/ipv4-raw-socket-factory.cc.1.o
+[ 959/1608] cxx: src/internet/model/tcp-socket.cc -> build/src/internet/model/tcp-socket.cc.1.o
+[ 960/1608] cxx: src/internet/model/udp-socket.cc -> build/src/internet/model/udp-socket.cc.1.o
+[ 961/1608] cxx: src/internet/model/ipv4-routing-protocol.cc -> build/src/internet/model/ipv4-routing-protocol.cc.1.o
+[ 962/1608] cxx: src/internet/model/ipv4-header.cc -> build/src/internet/model/ipv4-header.cc.1.o
+[ 963/1608] cxx: src/internet/model/ipv4-address-generator.cc -> build/src/internet/model/ipv4-address-generator.cc.1.o
+[ 964/1608] cxx: src/internet/model/ipv4-interface-address.cc -> build/src/internet/model/ipv4-interface-address.cc.1.o
+[ 965/1608] cxx: src/internet/model/ipv6-packet-info-tag.cc -> build/src/internet/model/ipv6-packet-info-tag.cc.1.o
+[ 966/1608] cxx: src/internet/model/tcp-option-ts.cc -> build/src/internet/model/tcp-option-ts.cc.1.o
+[ 967/1608] cxx: src/internet/model/tcp-option-sack-permitted.cc -> build/src/internet/model/tcp-option-sack-permitted.cc.1.o
+[ 968/1608] cxx: src/internet/model/tcp-option-winscale.cc -> build/src/internet/model/tcp-option-winscale.cc.1.o
+[ 969/1608] cxx: src/internet/model/tcp-option-no-op.cc -> build/src/internet/model/tcp-option-no-op.cc.1.o
+[ 970/1608] cxx: src/internet/model/tcp-option-end.cc -> build/src/internet/model/tcp-option-end.cc.1.o
+[ 971/1608] cxx: src/internet/model/tcp-option.cc -> build/src/internet/model/tcp-option.cc.1.o
+[ 972/1608] cxx: src/internet/model/tcp-tx-buffer.cc -> build/src/internet/model/tcp-tx-buffer.cc.1.o
+[ 973/1608] cxx: src/internet/model/tcp-newreno.cc -> build/src/internet/model/tcp-newreno.cc.1.o
+[ 974/1608] cxx: src/internet/model/tcp-reno.cc -> build/src/internet/model/tcp-reno.cc.1.o
+[ 975/1608] cxx: src/internet/model/tcp-socket-base.cc -> build/src/internet/model/tcp-socket-base.cc.1.o
+[ 976/1608] cxx: src/internet/model/ipv6-option-header.cc -> build/src/internet/model/ipv6-option-header.cc.1.o
+[ 977/1608] cxx: src/internet/model/ipv6-option.cc -> build/src/internet/model/ipv6-option.cc.1.o
+[ 978/1608] cxx: src/internet/model/ipv6-extension-header.cc -> build/src/internet/model/ipv6-extension-header.cc.1.o
+[ 979/1608] cxx: src/internet/model/ipv6-extension.cc -> build/src/internet/model/ipv6-extension.cc.1.o
+[ 980/1608] cxx: src/internet/model/ipv6-autoconfigured-prefix.cc -> build/src/internet/model/ipv6-autoconfigured-prefix.cc.1.o
+[ 981/1608] cxx: src/internet/model/ipv6-raw-socket-impl.cc -> build/src/internet/model/ipv6-raw-socket-impl.cc.1.o
+[ 982/1608] cxx: src/internet/model/ipv6-end-point.cc -> build/src/internet/model/ipv6-end-point.cc.1.o
+[ 983/1608] cxx: src/internet/model/ipv6-interface.cc -> build/src/internet/model/ipv6-interface.cc.1.o
+[ 984/1608] cxx: src/internet/model/ndisc-cache.cc -> build/src/internet/model/ndisc-cache.cc.1.o
+[ 985/1608] cxx: src/internet/model/loopback-net-device.cc -> build/src/internet/model/loopback-net-device.cc.1.o
+[ 986/1608] cxx: src/internet/model/icmpv4-l4-protocol.cc -> build/src/internet/model/icmpv4-l4-protocol.cc.1.o
+[ 987/1608] cxx: src/internet/model/icmpv4.cc -> build/src/internet/model/icmpv4.cc.1.o
+[ 988/1608] cxx: src/internet/model/ipv4-raw-socket-factory-impl.cc -> build/src/internet/model/ipv4-raw-socket-factory-impl.cc.1.o
+[ 989/1608] cxx: src/internet/model/rtt-estimator.cc -> build/src/internet/model/rtt-estimator.cc.1.o
+[ 990/1608] cxx: src/internet/model/pending-data.cc -> build/src/internet/model/pending-data.cc.1.o
+[ 991/1608] cxx: src/internet/model/udp-socket-factory-impl.cc -> build/src/internet/model/udp-socket-factory-impl.cc.1.o
+[ 992/1608] cxx: src/internet/model/arp-l3-protocol.cc -> build/src/internet/model/arp-l3-protocol.cc.1.o
+[ 993/1608] cxx: src/internet/model/arp-cache.cc -> build/src/internet/model/arp-cache.cc.1.o
+[ 994/1608] cxx: src/internet/model/arp-header.cc -> build/src/internet/model/arp-header.cc.1.o
+[ 995/1608] cxx: src/internet/model/tcp-l4-protocol.cc -> build/src/internet/model/tcp-l4-protocol.cc.1.o
+[ 996/1608] cxx: src/internet/model/udp-l4-protocol.cc -> build/src/internet/model/udp-l4-protocol.cc.1.o
+[ 997/1608] cxx: src/internet/model/ipv4-end-point.cc -> build/src/internet/model/ipv4-end-point.cc.1.o
+[ 998/1608] cxx: src/internet/model/ipv4-l3-protocol.cc -> build/src/internet/model/ipv4-l3-protocol.cc.1.o
+[ 999/1608] cxx: src/internet/model/ip-l4-protocol.cc -> build/src/internet/model/ip-l4-protocol.cc.1.o
+[1000/1608] cxx: src/flow-monitor/test/histogram-test-suite.cc -> build/src/flow-monitor/test/histogram-test-suite.cc.3.o
+[1001/1608] cxx: src/flow-monitor/helper/flow-monitor-helper.cc -> build/src/flow-monitor/helper/flow-monitor-helper.cc.1.o
+[1002/1608] cxx: src/flow-monitor/model/histogram.cc -> build/src/flow-monitor/model/histogram.cc.1.o
+[1003/1608] cxx: src/flow-monitor/model/ipv4-flow-classifier.cc -> build/src/flow-monitor/model/ipv4-flow-classifier.cc.1.o
+[1004/1608] cxx: src/flow-monitor/model/flow-probe.cc -> build/src/flow-monitor/model/flow-probe.cc.1.o
+[1005/1608] cxx: src/flow-monitor/model/flow-monitor.cc -> build/src/flow-monitor/model/flow-monitor.cc.1.o
+[1006/1608] cxx: src/energy/test/li-ion-energy-source-test.cc -> build/src/energy/test/li-ion-energy-source-test.cc.3.o
+[1007/1608] cxx: src/energy/test/basic-energy-model-test.cc -> build/src/energy/test/basic-energy-model-test.cc.3.o
+[1008/1608] cxx: src/energy/helper/rv-battery-model-helper.cc -> build/src/energy/helper/rv-battery-model-helper.cc.1.o
+[1009/1608] cxx: src/energy/helper/wifi-radio-energy-model-helper.cc -> build/src/energy/helper/wifi-radio-energy-model-helper.cc.1.o
+[1010/1608] cxx: src/energy/helper/energy-source-container.cc -> build/src/energy/helper/energy-source-container.cc.1.o
+[1011/1608] cxx: src/energy/model/simple-device-energy-model.cc -> build/src/energy/model/simple-device-energy-model.cc.1.o
+[1012/1608] cxx: src/energy/model/device-energy-model-container.cc -> build/src/energy/model/device-energy-model-container.cc.1.o
+[1013/1608] cxx: src/energy/model/basic-energy-source.cc -> build/src/energy/model/basic-energy-source.cc.1.o
+[1014/1608] cxx: src/energy/model/wifi-radio-energy-model.cc -> build/src/energy/model/wifi-radio-energy-model.cc.1.o
+[1015/1608] cxx: src/emu/model/emu-net-device.cc -> build/src/emu/model/emu-net-device.cc.1.o
+[1016/1608] cxx: src/dsr/helper/dsr-main-helper.cc -> build/src/dsr/helper/dsr-main-helper.cc.1.o
+[1017/1608] cxx: src/dsr/helper/dsr-helper.cc -> build/src/dsr/helper/dsr-helper.cc.1.o
+[1018/1608] cxx: src/dsr/model/dsr-network-queue.cc -> build/src/dsr/model/dsr-network-queue.cc.1.o
+[1019/1608] cxx: src/dsr/model/dsr-errorbuff.cc -> build/src/dsr/model/dsr-errorbuff.cc.1.o
+[1020/1608] cxx: src/dsr/model/dsr-gratuitous-reply-table.cc -> build/src/dsr/model/dsr-gratuitous-reply-table.cc.1.o
+[1021/1608] cxx: src/dsr/model/dsr-rreq-table.cc -> build/src/dsr/model/dsr-rreq-table.cc.1.o
+[1022/1608] cxx: src/dsr/model/dsr-rcache.cc -> build/src/dsr/model/dsr-rcache.cc.1.o
+[1023/1608] cxx: src/dsr/model/dsr-maintain-buff.cc -> build/src/dsr/model/dsr-maintain-buff.cc.1.o
+[1024/1608] cxx: src/dsr/model/dsr-options.cc -> build/src/dsr/model/dsr-options.cc.1.o
+[1025/1608] cxx: src/dsr/model/dsr-routing.cc -> build/src/dsr/model/dsr-routing.cc.1.o
+[1026/1608] cxx: src/dsdv/helper/dsdv-helper.cc -> build/src/dsdv/helper/dsdv-helper.cc.1.o
+[1027/1608] cxx: src/dsdv/model/dsdv-routing-protocol.cc -> build/src/dsdv/model/dsdv-routing-protocol.cc.1.o
+[1028/1608] cxx: src/dsdv/model/dsdv-packet.cc -> build/src/dsdv/model/dsdv-packet.cc.1.o
+[1029/1608] cxx: src/dsdv/model/dsdv-rtable.cc -> build/src/dsdv/model/dsdv-rtable.cc.1.o
+[1030/1608] cxx: src/csma-layout/model/csma-star-helper.cc -> build/src/csma-layout/model/csma-star-helper.cc.1.o
+[1031/1608] cxx: src/core/test/simulator-test-suite.cc -> build/src/core/test/simulator-test-suite.cc.3.o
+[1032/1608] cxx: src/core/test/sample-test-suite.cc -> build/src/core/test/sample-test-suite.cc.3.o
+[1033/1608] cxx: src/core/test/random-variable-test-suite.cc -> build/src/core/test/random-variable-test-suite.cc.3.o
+[1034/1608] cxx: src/core/test/names-test-suite.cc -> build/src/core/test/names-test-suite.cc.3.o
+[1035/1608] cxx: src/core/test/int64x64-test-suite.cc -> build/src/core/test/int64x64-test-suite.cc.3.o
+[1036/1608] cxx: src/core/test/callback-test-suite.cc -> build/src/core/test/callback-test-suite.cc.3.o
+[1037/1608] cxx: src/core/test/attribute-test-suite.cc -> build/src/core/test/attribute-test-suite.cc.3.o
+[1038/1608] cxx: src/core/model/unix-system-condition.cc -> build/src/core/model/unix-system-condition.cc.1.o
+[1039/1608] cxx: src/core/model/unix-system-mutex.cc -> build/src/core/model/unix-system-mutex.cc.1.o
+[1040/1608] cxx: src/core/model/system-thread.cc -> build/src/core/model/system-thread.cc.1.o
+[1041/1608] cxx: src/core/model/wall-clock-synchronizer.cc -> build/src/core/model/wall-clock-synchronizer.cc.1.o
+[1042/1608] cxx: src/core/model/realtime-simulator-impl.cc -> build/src/core/model/realtime-simulator-impl.cc.1.o
+[1043/1608] cxx: src/core/model/hash.cc -> build/src/core/model/hash.cc.1.o
+[1044/1608] cxx: src/core/model/hash-fnv.cc -> build/src/core/model/hash-fnv.cc.1.o
+[1045/1608] cxx: src/core/model/hash-function.cc -> build/src/core/model/hash-function.cc.1.o
+[1046/1608] cxx: src/core/model/config.cc -> build/src/core/model/config.cc.1.o
+[1047/1608] cxx: src/core/model/global-value.cc -> build/src/core/model/global-value.cc.1.o
+[1048/1608] cxx: src/core/model/object-ptr-container.cc -> build/src/core/model/object-ptr-container.cc.1.o
+[1049/1608] cxx: src/core/model/string.cc -> build/src/core/model/string.cc.1.o
+[1050/1608] cxx: src/core/model/double.cc -> build/src/core/model/double.cc.1.o
+[1051/1608] cxx: src/core/model/enum.cc -> build/src/core/model/enum.cc.1.o
+[1052/1608] cxx: src/core/model/boolean.cc -> build/src/core/model/boolean.cc.1.o
+[1053/1608] cxx: src/core/model/attribute.cc -> build/src/core/model/attribute.cc.1.o
+[1054/1608] cxx: src/core/model/type-name.cc -> build/src/core/model/type-name.cc.1.o
+[1055/1608] cxx: src/core/model/command-line.cc -> build/src/core/model/command-line.cc.1.o
+[1056/1608] cxx: src/core/model/rng-seed-manager.cc -> build/src/core/model/rng-seed-manager.cc.1.o
+[1057/1608] cxx: src/core/model/random-variable.cc -> build/src/core/model/random-variable.cc.1.o
+[1058/1608] cxx: src/core/model/attribute-construction-list.cc -> build/src/core/model/attribute-construction-list.cc.1.o
+[1059/1608] cxx: src/core/model/type-id.cc -> build/src/core/model/type-id.cc.1.o
+[1060/1608] cxx: src/core/model/breakpoint.cc -> build/src/core/model/breakpoint.cc.1.o
+[1061/1608] cxx: src/core/model/make-event.cc -> build/src/core/model/make-event.cc.1.o
+[1062/1608] cxx: src/core/model/watchdog.cc -> build/src/core/model/watchdog.cc.1.o
+[1063/1608] cxx: src/core/model/simulator.cc -> build/src/core/model/simulator.cc.1.o
+[1064/1608] cxx: src/core/model/event-impl.cc -> build/src/core/model/event-impl.cc.1.o
+[1065/1608] cxx: src/core/model/calendar-scheduler.cc -> build/src/core/model/calendar-scheduler.cc.1.o
+[1066/1608] cxx: src/core/model/list-scheduler.cc -> build/src/core/model/list-scheduler.cc.1.o
+[1067/1608] cxx: src/core/model/scheduler.cc -> build/src/core/model/scheduler.cc.1.o
+[1068/1608] cxx: src/core/model/event-id.cc -> build/src/core/model/event-id.cc.1.o
+[1069/1608] cxx: src/core/model/time.cc -> build/src/core/model/time.cc.1.o
+[1070/1608] cxx: src/buildings/test/buildings-pathloss-test.cc -> build/src/buildings/test/buildings-pathloss-test.cc.3.o
+[1071/1608] cxx: src/buildings/test/building-position-allocator-test.cc -> build/src/buildings/test/building-position-allocator-test.cc.3.o
+[1072/1608] cxx: src/buildings/test/buildings-helper-test.cc -> build/src/buildings/test/buildings-helper-test.cc.3.o
+[1073/1608] cxx: src/buildings/helper/buildings-helper.cc -> build/src/buildings/helper/buildings-helper.cc.1.o
+[1074/1608] cxx: src/buildings/helper/building-allocator.cc -> build/src/buildings/helper/building-allocator.cc.1.o
+[1075/1608] cxx: src/buildings/helper/building-position-allocator.cc -> build/src/buildings/helper/building-position-allocator.cc.1.o
+[1076/1608] cxx: src/buildings/helper/building-container.cc -> build/src/buildings/helper/building-container.cc.1.o
+[1077/1608] cxx: src/buildings/model/hybrid-buildings-propagation-loss-model.cc -> build/src/buildings/model/hybrid-buildings-propagation-loss-model.cc.1.o
+[1078/1608] cxx: src/bridge/model/bridge-channel.cc -> build/src/bridge/model/bridge-channel.cc.1.o
+[1079/1608] cxx: src/bridge/model/bridge-net-device.cc -> build/src/bridge/model/bridge-net-device.cc.1.o
+[1080/1608] cxx: src/applications/helper/udp-echo-helper.cc -> build/src/applications/helper/udp-echo-helper.cc.1.o
+[1081/1608] cxx: src/applications/helper/on-off-helper.cc -> build/src/applications/helper/on-off-helper.cc.1.o
+[1082/1608] cxx: src/applications/model/udp-echo-server.cc -> build/src/applications/model/udp-echo-server.cc.1.o
+[1083/1608] cxx: src/applications/model/udp-echo-client.cc -> build/src/applications/model/udp-echo-client.cc.1.o
+[1084/1608] cxx: src/applications/model/packet-loss-counter.cc -> build/src/applications/model/packet-loss-counter.cc.1.o
+[1085/1608] cxx: src/applications/model/udp-server.cc -> build/src/applications/model/udp-server.cc.1.o
+[1086/1608] cxx: src/applications/model/udp-client.cc -> build/src/applications/model/udp-client.cc.1.o
+[1087/1608] cxx: src/applications/model/radvd.cc -> build/src/applications/model/radvd.cc.1.o
+[1088/1608] cxx: src/aodv/test/loopback.cc -> build/src/aodv/test/loopback.cc.3.o
+[1089/1608] cxx: src/aodv/test/aodv-regression.cc -> build/src/aodv/test/aodv-regression.cc.3.o
+[1090/1608] cxx: src/aodv/test/aodv-id-cache-test-suite.cc -> build/src/aodv/test/aodv-id-cache-test-suite.cc.3.o
+[1091/1608] cxx: src/aodv/helper/aodv-helper.cc -> build/src/aodv/helper/aodv-helper.cc.1.o
+[1092/1608] cxx: src/aodv/model/aodv-routing-protocol.cc -> build/src/aodv/model/aodv-routing-protocol.cc.1.o
+[1093/1608] cxx: src/aodv/model/aodv-neighbor.cc -> build/src/aodv/model/aodv-neighbor.cc.1.o
+[1094/1608] cxx: src/aodv/model/aodv-packet.cc -> build/src/aodv/model/aodv-packet.cc.1.o
+[1095/1608] cxx: src/aodv/model/aodv-dpd.cc -> build/src/aodv/model/aodv-dpd.cc.1.o
+[1096/1608] cxx: src/aodv/model/aodv-id-cache.cc -> build/src/aodv/model/aodv-id-cache.cc.1.o
+[1097/1608] cxx: src/antenna/test/test-parabolic-antenna.cc -> build/src/antenna/test/test-parabolic-antenna.cc.3.o
+[1098/1608] cxx: src/antenna/test/test-cosine-antenna.cc -> build/src/antenna/test/test-cosine-antenna.cc.3.o
+[1099/1608] cxx: src/antenna/test/test-isotropic-antenna.cc -> build/src/antenna/test/test-isotropic-antenna.cc.3.o
+[1100/1608] cxx: src/antenna/test/test-angles.cc -> build/src/antenna/test/test-angles.cc.3.o
+[1101/1608] cxx: src/antenna/model/cosine-antenna-model.cc -> build/src/antenna/model/cosine-antenna-model.cc.1.o
+[1102/1608] cxx: src/antenna/model/antenna-model.cc -> build/src/antenna/model/antenna-model.cc.1.o
+[1103/1608] cxx: src/antenna/model/angles.cc -> build/src/antenna/model/angles.cc.1.o
+[1104/1608] cxx: src/antenna/model/isotropic-antenna-model.cc -> build/src/antenna/model/isotropic-antenna-model.cc.1.o
+[1105/1608] cxx: src/antenna/model/parabolic-antenna-model.cc -> build/src/antenna/model/parabolic-antenna-model.cc.1.o
+[1106/1608] cxx: src/antenna/test/test-degrees-radians.cc -> build/src/antenna/test/test-degrees-radians.cc.3.o
+[1107/1608] cxx: src/aodv/model/aodv-rtable.cc -> build/src/aodv/model/aodv-rtable.cc.1.o
+[1108/1608] cxx: src/aodv/model/aodv-rqueue.cc -> build/src/aodv/model/aodv-rqueue.cc.1.o
+[1109/1608] cxx: src/aodv/test/aodv-test-suite.cc -> build/src/aodv/test/aodv-test-suite.cc.3.o
+[1110/1608] cxx: src/aodv/test/bug-772.cc -> build/src/aodv/test/bug-772.cc.3.o
+[1111/1608] cxx: src/applications/model/bulk-send-application.cc -> build/src/applications/model/bulk-send-application.cc.1.o
+[1112/1608] cxx: src/applications/model/onoff-application.cc -> build/src/applications/model/onoff-application.cc.1.o
+[1113/1608] cxx: src/applications/model/packet-sink.cc -> build/src/applications/model/packet-sink.cc.1.o
+[1114/1608] cxx: src/applications/model/ping6.cc -> build/src/applications/model/ping6.cc.1.o
+[1115/1608] cxx: src/applications/model/radvd-interface.cc -> build/src/applications/model/radvd-interface.cc.1.o
+[1116/1608] cxx: src/applications/model/radvd-prefix.cc -> build/src/applications/model/radvd-prefix.cc.1.o
+[1117/1608] cxx: src/applications/model/udp-trace-client.cc -> build/src/applications/model/udp-trace-client.cc.1.o
+[1118/1608] cxx: src/applications/model/v4ping.cc -> build/src/applications/model/v4ping.cc.1.o
+[1119/1608] cxx: src/applications/helper/bulk-send-helper.cc -> build/src/applications/helper/bulk-send-helper.cc.1.o
+[1120/1608] cxx: src/applications/helper/packet-sink-helper.cc -> build/src/applications/helper/packet-sink-helper.cc.1.o
+[1121/1608] cxx: src/applications/helper/ping6-helper.cc -> build/src/applications/helper/ping6-helper.cc.1.o
+[1122/1608] cxx: src/applications/helper/udp-client-server-helper.cc -> build/src/applications/helper/udp-client-server-helper.cc.1.o
+[1123/1608] cxx: src/applications/helper/v4ping-helper.cc -> build/src/applications/helper/v4ping-helper.cc.1.o
+[1124/1608] cxx: src/applications/model/rdma-client.cc -> build/src/applications/model/rdma-client.cc.1.o
+[1125/1608] cxx: src/applications/helper/rdma-client-helper.cc -> build/src/applications/helper/rdma-client-helper.cc.1.o
+[1126/1608] cxx: src/applications/test/udp-client-server-test.cc -> build/src/applications/test/udp-client-server-test.cc.3.o
+[1127/1608] cxx: src/bridge/helper/bridge-helper.cc -> build/src/bridge/helper/bridge-helper.cc.1.o
+[1128/1608] cxx: src/buildings/model/building.cc -> build/src/buildings/model/building.cc.1.o
+[1129/1608] cxx: src/buildings/model/building-list.cc -> build/src/buildings/model/building-list.cc.1.o
+[1130/1608] cxx: src/buildings/model/buildings-mobility-model.cc -> build/src/buildings/model/buildings-mobility-model.cc.1.o
+[1131/1608] cxx: src/buildings/model/itu-r-1238-propagation-loss-model.cc -> build/src/buildings/model/itu-r-1238-propagation-loss-model.cc.1.o
+[1132/1608] cxx: src/buildings/model/buildings-propagation-loss-model.cc -> build/src/buildings/model/buildings-propagation-loss-model.cc.1.o
+[1133/1608] cxx: src/buildings/model/oh-buildings-propagation-loss-model.cc -> build/src/buildings/model/oh-buildings-propagation-loss-model.cc.1.o
+[1134/1608] cxx: src/buildings/test/buildings-shadowing-test.cc -> build/src/buildings/test/buildings-shadowing-test.cc.3.o
+[1135/1608] cxx: src/config-store/model/attribute-iterator.cc -> build/src/config-store/model/attribute-iterator.cc.1.o
+[1136/1608] cxx: src/config-store/model/config-store.cc -> build/src/config-store/model/config-store.cc.1.o
+[1137/1608] cxx: src/config-store/model/attribute-default-iterator.cc -> build/src/config-store/model/attribute-default-iterator.cc.1.o
+[1138/1608] cxx: src/config-store/model/file-config.cc -> build/src/config-store/model/file-config.cc.1.o
+[1139/1608] cxx: src/config-store/model/raw-text-config.cc -> build/src/config-store/model/raw-text-config.cc.1.o
+[1140/1608] cxx: src/core/model/map-scheduler.cc -> build/src/core/model/map-scheduler.cc.1.o
+[1141/1608] cxx: src/core/model/heap-scheduler.cc -> build/src/core/model/heap-scheduler.cc.1.o
+[1142/1608] cxx: src/core/model/simulator-impl.cc -> build/src/core/model/simulator-impl.cc.1.o
+[1143/1608] cxx: src/core/model/default-simulator-impl.cc -> build/src/core/model/default-simulator-impl.cc.1.o
+[1144/1608] cxx: src/core/model/timer.cc -> build/src/core/model/timer.cc.1.o
+[1145/1608] cxx: src/core/model/synchronizer.cc -> build/src/core/model/synchronizer.cc.1.o
+[1146/1608] cxx: src/core/model/log.cc -> build/src/core/model/log.cc.1.o
+[1147/1608] cxx: src/core/model/object-base.cc -> build/src/core/model/object-base.cc.1.o
+[1148/1608] cxx: src/core/model/ref-count-base.cc -> build/src/core/model/ref-count-base.cc.1.o
+[1149/1608] cxx: src/core/model/object.cc -> build/src/core/model/object.cc.1.o
+[1150/1608] cxx: src/core/model/test.cc -> build/src/core/model/test.cc.1.o
+[1151/1608] cxx: src/core/model/random-variable-stream.cc -> build/src/core/model/random-variable-stream.cc.1.o
+[1152/1608] cxx: src/core/model/rng-stream.cc -> build/src/core/model/rng-stream.cc.1.o
+[1153/1608] cxx: src/core/model/integer.cc -> build/src/core/model/integer.cc.1.o
+[1154/1608] cxx: src/core/model/uinteger.cc -> build/src/core/model/uinteger.cc.1.o
+[1155/1608] cxx: src/core/model/int64x64.cc -> build/src/core/model/int64x64.cc.1.o
+[1156/1608] cxx: src/core/model/pointer.cc -> build/src/core/model/pointer.cc.1.o
+[1157/1608] cxx: src/core/model/object-factory.cc -> build/src/core/model/object-factory.cc.1.o
+[1158/1608] cxx: src/core/model/trace-source-accessor.cc -> build/src/core/model/trace-source-accessor.cc.1.o
+[1159/1608] cxx: src/core/model/callback.cc -> build/src/core/model/callback.cc.1.o
+[1160/1608] cxx: src/core/model/names.cc -> build/src/core/model/names.cc.1.o
+[1161/1608] cxx: src/core/model/vector.cc -> build/src/core/model/vector.cc.1.o
+[1162/1608] cxx: src/core/model/fatal-impl.cc -> build/src/core/model/fatal-impl.cc.1.o
+[1163/1608] cxx: src/core/model/system-path.cc -> build/src/core/model/system-path.cc.1.o
+[1164/1608] cxx: src/core/model/hash-murmur3.cc -> build/src/core/model/hash-murmur3.cc.1.o
+[1165/1608] cxx: src/core/model/unix-system-wall-clock-ms.cc -> build/src/core/model/unix-system-wall-clock-ms.cc.1.o
+[1166/1608] cxx: src/core/model/int64x64-128.cc -> build/src/core/model/int64x64-128.cc.1.o
+[1167/1608] cxx: src/core/model/unix-fd-reader.cc -> build/src/core/model/unix-fd-reader.cc.1.o
+[1168/1608] cxx: src/core/test/command-line-test-suite.cc -> build/src/core/test/command-line-test-suite.cc.3.o
+[1169/1608] cxx: src/core/test/config-test-suite.cc -> build/src/core/test/config-test-suite.cc.3.o
+[1170/1608] cxx: src/core/test/global-value-test-suite.cc -> build/src/core/test/global-value-test-suite.cc.3.o
+[1171/1608] cxx: src/core/test/object-test-suite.cc -> build/src/core/test/object-test-suite.cc.3.o
+[1172/1608] cxx: src/core/test/ptr-test-suite.cc -> build/src/core/test/ptr-test-suite.cc.3.o
+[1173/1608] cxx: src/core/test/time-test-suite.cc -> build/src/core/test/time-test-suite.cc.3.o
+[1174/1608] cxx: src/core/test/timer-test-suite.cc -> build/src/core/test/timer-test-suite.cc.3.o
+[1175/1608] cxx: src/core/test/traced-callback-test-suite.cc -> build/src/core/test/traced-callback-test-suite.cc.3.o
+[1176/1608] cxx: src/core/test/type-traits-test-suite.cc -> build/src/core/test/type-traits-test-suite.cc.3.o
+[1177/1608] cxx: src/core/test/watchdog-test-suite.cc -> build/src/core/test/watchdog-test-suite.cc.3.o
+[1178/1608] cxx: src/core/test/threaded-test-suite.cc -> build/src/core/test/threaded-test-suite.cc.3.o
+[1179/1608] cxx: src/csma/model/backoff.cc -> build/src/csma/model/backoff.cc.1.o
+[1180/1608] cxx: src/csma/model/csma-net-device.cc -> build/src/csma/model/csma-net-device.cc.1.o
+../src/core/test/command-line-test-suite.cc: In member function 'void ns3::CommandLineTestCaseBase::Parse(const ns3::CommandLine&, int, ...)':
+../src/core/test/command-line-test-suite.cc:64:24: warning: passing 'const ns3::CommandLine' as 'this' argument discards qualifiers [-fpermissive]
+   cmd.Parse (argc, args);
+                        ^
+In file included from ../src/core/test/command-line-test-suite.cc:20:0:
+./ns3/command-line.h:224:8: note:   in call to 'void ns3::CommandLine::Parse(int, char**)'
+   void Parse (int argc, char *argv[]);
+        ^
+[1181/1608] cxx: src/csma/model/csma-channel.cc -> build/src/csma/model/csma-channel.cc.1.o
+[1182/1608] cxx: src/csma/helper/csma-helper.cc -> build/src/csma/helper/csma-helper.cc.1.o
+[1183/1608] cxx: src/dsdv/model/dsdv-packet-queue.cc -> build/src/dsdv/model/dsdv-packet-queue.cc.1.o
+[1184/1608] cxx: src/dsdv/test/dsdv-testcase.cc -> build/src/dsdv/test/dsdv-testcase.cc.3.o
+[1185/1608] cxx: src/dsr/model/dsr-fs-header.cc -> build/src/dsr/model/dsr-fs-header.cc.1.o
+[1186/1608] cxx: src/dsr/model/dsr-option-header.cc -> build/src/dsr/model/dsr-option-header.cc.1.o
+[1187/1608] cxx: src/dsr/model/dsr-rsendbuff.cc -> build/src/dsr/model/dsr-rsendbuff.cc.1.o
+[1188/1608] cxx: src/dsr/test/dsr-test-suite.cc -> build/src/dsr/test/dsr-test-suite.cc.3.o
+[1189/1608] cxx: src/emu/model/emu-encode-decode.cc -> build/src/emu/model/emu-encode-decode.cc.1.o
+[1190/1608] cxx: src/emu/helper/emu-helper.cc -> build/src/emu/helper/emu-helper.cc.1.o
+[1191/1608] cxx: src/energy/model/energy-source.cc -> build/src/energy/model/energy-source.cc.1.o
+[1192/1608] cxx: src/energy/model/li-ion-energy-source.cc -> build/src/energy/model/li-ion-energy-source.cc.1.o
+[1193/1608] cxx: src/energy/model/rv-battery-model.cc -> build/src/energy/model/rv-battery-model.cc.1.o
+[1194/1608] cxx: src/energy/model/device-energy-model.cc -> build/src/energy/model/device-energy-model.cc.1.o
+[1195/1608] cxx: src/energy/helper/energy-model-helper.cc -> build/src/energy/helper/energy-model-helper.cc.1.o
+[1196/1608] cxx: src/energy/helper/basic-energy-source-helper.cc -> build/src/energy/helper/basic-energy-source-helper.cc.1.o
+[1197/1608] cxx: src/energy/test/rv-battery-model-test.cc -> build/src/energy/test/rv-battery-model-test.cc.3.o
+[1198/1608] cxx: src/flow-monitor/model/flow-classifier.cc -> build/src/flow-monitor/model/flow-classifier.cc.1.o
+[1199/1608] cxx: src/flow-monitor/model/ipv4-flow-probe.cc -> build/src/flow-monitor/model/ipv4-flow-probe.cc.1.o
+[1200/1608] cxx: src/internet/model/udp-header.cc -> build/src/internet/model/udp-header.cc.1.o
+[1201/1608] cxx: src/internet/model/tcp-header.cc -> build/src/internet/model/tcp-header.cc.1.o
+[1202/1608] cxx: src/internet/model/ipv4-interface.cc -> build/src/internet/model/ipv4-interface.cc.1.o
+[1203/1608] cxx: src/internet/model/udp-socket-impl.cc -> build/src/internet/model/udp-socket-impl.cc.1.o
+[1204/1608] cxx: src/internet/model/ipv4-end-point-demux.cc -> build/src/internet/model/ipv4-end-point-demux.cc.1.o
+[1205/1608] cxx: src/internet/model/tcp-socket-factory-impl.cc -> build/src/internet/model/tcp-socket-factory-impl.cc.1.o
+[1206/1608] cxx: src/internet/model/ipv4-raw-socket-impl.cc -> build/src/internet/model/ipv4-raw-socket-impl.cc.1.o
+[1207/1608] cxx: src/internet/model/icmpv6-header.cc -> build/src/internet/model/icmpv6-header.cc.1.o
+[1208/1608] cxx: src/internet/model/ipv6-l3-protocol.cc -> build/src/internet/model/ipv6-l3-protocol.cc.1.o
+[1209/1608] cxx: src/internet/model/ipv6-end-point-demux.cc -> build/src/internet/model/ipv6-end-point-demux.cc.1.o
+[1210/1608] cxx: src/internet/model/ipv6-raw-socket-factory-impl.cc -> build/src/internet/model/ipv6-raw-socket-factory-impl.cc.1.o
+[1211/1608] cxx: src/internet/model/ipv6-extension-demux.cc -> build/src/internet/model/ipv6-extension-demux.cc.1.o
+[1212/1608] cxx: src/internet/model/ipv6-option-demux.cc -> build/src/internet/model/ipv6-option-demux.cc.1.o
+[1213/1608] cxx: src/internet/model/icmpv6-l4-protocol.cc -> build/src/internet/model/icmpv6-l4-protocol.cc.1.o
+[1214/1608] cxx: src/internet/model/tcp-rfc793.cc -> build/src/internet/model/tcp-rfc793.cc.1.o
+[1215/1608] cxx: src/internet/model/tcp-tahoe.cc -> build/src/internet/model/tcp-tahoe.cc.1.o
+[1216/1608] cxx: src/internet/model/tcp-rx-buffer.cc -> build/src/internet/model/tcp-rx-buffer.cc.1.o
+[1217/1608] cxx: src/internet/model/tcp-option-mss.cc -> build/src/internet/model/tcp-option-mss.cc.1.o
+[1218/1608] cxx: src/internet/model/tcp-option-sack.cc -> build/src/internet/model/tcp-option-sack.cc.1.o
+[1219/1608] cxx: src/internet/model/ipv4-packet-info-tag.cc -> build/src/internet/model/ipv4-packet-info-tag.cc.1.o
+[1220/1608] cxx: src/internet/model/ipv4-route.cc -> build/src/internet/model/ipv4-route.cc.1.o
+[1221/1608] cxx: src/internet/model/udp-socket-factory.cc -> build/src/internet/model/udp-socket-factory.cc.1.o
+[1222/1608] cxx: src/internet/model/tcp-socket-factory.cc -> build/src/internet/model/tcp-socket-factory.cc.1.o
+[1223/1608] cxx: src/internet/model/ipv4.cc -> build/src/internet/model/ipv4.cc.1.o
+[1224/1608] cxx: src/internet/model/ipv6-routing-protocol.cc -> build/src/internet/model/ipv6-routing-protocol.cc.1.o
+[1225/1608] cxx: src/internet/helper/ipv4-list-routing-helper.cc -> build/src/internet/helper/ipv4-list-routing-helper.cc.1.o
+[1226/1608] cxx: src/internet/model/ipv4-routing-table-entry.cc -> build/src/internet/model/ipv4-routing-table-entry.cc.1.o
+[1227/1608] cxx: src/internet/model/ipv6-routing-table-entry.cc -> build/src/internet/model/ipv6-routing-table-entry.cc.1.o
+[1228/1608] cxx: src/internet/model/global-router-interface.cc -> build/src/internet/model/global-router-interface.cc.1.o
+[1229/1608] cxx: src/internet/model/candidate-queue.cc -> build/src/internet/model/candidate-queue.cc.1.o
+[1230/1608] cxx: src/internet/model/ipv4-global-routing.cc -> build/src/internet/model/ipv4-global-routing.cc.1.o
+[1231/1608] cxx: src/internet/helper/internet-stack-helper.cc -> build/src/internet/helper/internet-stack-helper.cc.1.o
+[1232/1608] cxx: src/internet/helper/internet-trace-helper.cc -> build/src/internet/helper/internet-trace-helper.cc.1.o
+[1233/1608] cxx: src/internet/helper/ipv4-interface-container.cc -> build/src/internet/helper/ipv4-interface-container.cc.1.o
+[1234/1608] cxx: src/internet/helper/ipv4-routing-helper.cc -> build/src/internet/helper/ipv4-routing-helper.cc.1.o
+[1235/1608] cxx: src/internet/helper/ipv6-interface-container.cc -> build/src/internet/helper/ipv6-interface-container.cc.1.o
+[1236/1608] cxx: src/internet/model/seq-ts-header.cc -> build/src/internet/model/seq-ts-header.cc.1.o
+[1237/1608] cxx: src/internet/test/global-route-manager-impl-test-suite.cc -> build/src/internet/test/global-route-manager-impl-test-suite.cc.3.o
+[1238/1608] cxx: src/internet/test/ipv4-raw-test.cc -> build/src/internet/test/ipv4-raw-test.cc.3.o
+[1239/1608] cxx: src/internet/test/error-net-device.cc -> build/src/internet/test/error-net-device.cc.3.o
+[1240/1608] cxx: src/internet/test/ipv4-test.cc -> build/src/internet/test/ipv4-test.cc.3.o
+[1242/1608] cxx: src/internet/test/ipv6-address-generator-test-suite.cc -> build/src/internet/test/ipv6-address-generator-test-suite.cc.3.o
+[1242/1608] cxx: src/internet/test/ipv6-list-routing-test-suite.cc -> build/src/internet/test/ipv6-list-routing-test-suite.cc.3.o
+[1243/1608] cxx: src/internet/test/ipv6-dual-stack-test-suite.cc -> build/src/internet/test/ipv6-dual-stack-test-suite.cc.3.o
+[1244/1608] cxx: src/internet/test/ipv6-fragmentation-test.cc -> build/src/internet/test/ipv6-fragmentation-test.cc.3.o
+[1245/1608] cxx: src/lte/model/lte-spectrum-phy.cc -> build/src/lte/model/lte-spectrum-phy.cc.1.o
+[1246/1608] cxx: src/lte/model/lte-spectrum-signal-parameters.cc -> build/src/lte/model/lte-spectrum-signal-parameters.cc.1.o
+[1247/1608] cxx: src/lte/model/lte-phy.cc -> build/src/lte/model/lte-phy.cc.1.o
+[1248/1608] cxx: src/lte/model/lte-spectrum-value-helper.cc -> build/src/lte/model/lte-spectrum-value-helper.cc.1.o
+[1249/1608] cxx: src/lte/model/lte-enb-rrc.cc -> build/src/lte/model/lte-enb-rrc.cc.1.o
+[1250/1608] cxx: src/lte/model/lte-ue-rrc.cc -> build/src/lte/model/lte-ue-rrc.cc.1.o
+[1251/1608] cxx: src/lte/model/lte-rlc-sequence-number.cc -> build/src/lte/model/lte-rlc-sequence-number.cc.1.o
+[1252/1608] cxx: src/lte/model/lte-rlc-header.cc -> build/src/lte/model/lte-rlc-header.cc.1.o
+[1253/1608] cxx: src/lte/model/lte-rlc-am-header.cc -> build/src/lte/model/lte-rlc-am-header.cc.1.o
+[1254/1608] cxx: src/lte/model/lte-rlc-um.cc -> build/src/lte/model/lte-rlc-um.cc.1.o
+[1255/1608] cxx: src/lte/model/lte-rlc-am.cc -> build/src/lte/model/lte-rlc-am.cc.1.o
+[1256/1608] cxx: src/lte/model/lte-rlc-tag.cc -> build/src/lte/model/lte-rlc-tag.cc.1.o
+[1257/1608] cxx: src/lte/model/lte-pdcp-sap.cc -> build/src/lte/model/lte-pdcp-sap.cc.1.o
+[1258/1608] cxx: src/lte/model/lte-pdcp-header.cc -> build/src/lte/model/lte-pdcp-header.cc.1.o
+[1259/1608] cxx: src/lte/model/lte-pdcp-tag.cc -> build/src/lte/model/lte-pdcp-tag.cc.1.o
+[1260/1608] cxx: src/lte/model/lte-radio-bearer-info.cc -> build/src/lte/model/lte-radio-bearer-info.cc.1.o
+[1261/1608] cxx: src/lte/model/lte-net-device.cc -> build/src/lte/model/lte-net-device.cc.1.o
+[1262/1608] cxx: src/lte/model/lte-enb-net-device.cc -> build/src/lte/model/lte-enb-net-device.cc.1.o
+[1263/1608] cxx: src/lte/model/ideal-control-messages.cc -> build/src/lte/model/ideal-control-messages.cc.1.o
+[1264/1608] cxx: src/lte/helper/epc-helper.cc -> build/src/lte/helper/epc-helper.cc.1.o
+[1265/1608] cxx: src/lte/helper/mac-stats-calculator.cc -> build/src/lte/helper/mac-stats-calculator.cc.1.o
+[1266/1608] cxx: src/lte/model/rem-spectrum-phy.cc -> build/src/lte/model/rem-spectrum-phy.cc.1.o
+[1267/1608] cxx: src/lte/model/ff-mac-sched-sap.cc -> build/src/lte/model/ff-mac-sched-sap.cc.1.o
+[1268/1608] cxx: src/lte/model/lte-mac-sap.cc -> build/src/lte/model/lte-mac-sap.cc.1.o
+[1269/1608] cxx: src/lte/model/lte-ue-cmac-sap.cc -> build/src/lte/model/lte-ue-cmac-sap.cc.1.o
+[1270/1608] cxx: src/lte/model/lte-enb-mac.cc -> build/src/lte/model/lte-enb-mac.cc.1.o
+[1271/1608] cxx: src/lte/model/lte-ue-mac.cc -> build/src/lte/model/lte-ue-mac.cc.1.o
+[1272/1608] cxx: src/lte/model/lte-phy-tag.cc -> build/src/lte/model/lte-phy-tag.cc.1.o
+[1273/1608] cxx: src/lte/model/lte-enb-phy-sap.cc -> build/src/lte/model/lte-enb-phy-sap.cc.1.o
+[1274/1608] cxx: src/lte/model/lte-ue-phy-sap.cc -> build/src/lte/model/lte-ue-phy-sap.cc.1.o
+[1275/1608] cxx: src/lte/model/epc-gtpu-header.cc -> build/src/lte/model/epc-gtpu-header.cc.1.o
+[1276/1608] cxx: src/lte/model/trace-fading-loss-model.cc -> build/src/lte/model/trace-fading-loss-model.cc.1.o
+[1277/1608] cxx: src/lte/model/epc-enb-application.cc -> build/src/lte/model/epc-enb-application.cc.1.o
+[1278/1608] cxx: src/lte/model/lte-mi-error-model.cc -> build/src/lte/model/lte-mi-error-model.cc.1.o
+[1279/1608] cxx: src/lte/test/lte-test-link-adaptation.cc -> build/src/lte/test/lte-test-link-adaptation.cc.3.o
+[1280/1608] cxx: src/lte/test/lte-test-interference.cc -> build/src/lte/test/lte-test-interference.cc.3.o
+[1281/1608] cxx: src/lte/test/lte-test-ue-phy.cc -> build/src/lte/test/lte-test-ue-phy.cc.3.o
+[1282/1608] cxx: src/lte/test/lte-test-rr-ff-mac-scheduler.cc -> build/src/lte/test/lte-test-rr-ff-mac-scheduler.cc.3.o
+[1283/1608] cxx: src/lte/test/lte-test-pf-ff-mac-scheduler.cc -> build/src/lte/test/lte-test-pf-ff-mac-scheduler.cc.3.o
+[1284/1608] cxx: src/lte/test/lte-test-pathloss-model.cc -> build/src/lte/test/lte-test-pathloss-model.cc.3.o
+[1285/1608] cxx: src/lte/test/lte-test-entities.cc -> build/src/lte/test/lte-test-entities.cc.3.o
+[1286/1608] cxx: src/lte/test/lte-simple-net-device.cc -> build/src/lte/test/lte-simple-net-device.cc.3.o
+[1287/1608] cxx: src/lte/test/lte-test-rlc-um-transmitter.cc -> build/src/lte/test/lte-test-rlc-um-transmitter.cc.3.o
+[1288/1608] cxx: src/lte/test/test-epc-tft-classifier.cc -> build/src/lte/test/test-epc-tft-classifier.cc.3.o
+[1289/1608] cxx: src/lte/test/epc-test-s1u-downlink.cc -> build/src/lte/test/epc-test-s1u-downlink.cc.3.o
+[1290/1608] cxx: src/lte/test/epc-test-s1u-uplink.cc -> build/src/lte/test/epc-test-s1u-uplink.cc.3.o
+[1291/1608] cxx: src/lte/test/test-lte-epc-e2e-data.cc -> build/src/lte/test/test-lte-epc-e2e-data.cc.3.o
+[1292/1608] cxx: src/mesh/model/mesh-l2-routing-protocol.cc -> build/src/mesh/model/mesh-l2-routing-protocol.cc.1.o
+[1293/1608] cxx: src/mesh/model/dot11s/ie-dot11s-beacon-timing.cc -> build/src/mesh/model/dot11s/ie-dot11s-beacon-timing.cc.1.o
+[1294/1608] cxx: src/mesh/model/dot11s/ie-dot11s-id.cc -> build/src/mesh/model/dot11s/ie-dot11s-id.cc.1.o
+[1295/1608] cxx: src/mesh/model/dot11s/ie-dot11s-preq.cc -> build/src/mesh/model/dot11s/ie-dot11s-preq.cc.1.o
+[1296/1608] cxx: src/mesh/model/dot11s/ie-dot11s-prep.cc -> build/src/mesh/model/dot11s/ie-dot11s-prep.cc.1.o
+[1297/1608] cxx: src/mesh/model/dot11s/peer-management-protocol.cc -> build/src/mesh/model/dot11s/peer-management-protocol.cc.1.o
+[1298/1608] cxx: src/mesh/model/dot11s/hwmp-tag.cc -> build/src/mesh/model/dot11s/hwmp-tag.cc.1.o
+[1299/1608] cxx: src/mesh/model/dot11s/hwmp-protocol.cc -> build/src/mesh/model/dot11s/hwmp-protocol.cc.1.o
+[1300/1608] cxx: src/mesh/model/dot11s/airtime-metric.cc -> build/src/mesh/model/dot11s/airtime-metric.cc.1.o
+[1301/1608] cxx: src/mesh/model/flame/flame-header.cc -> build/src/mesh/model/flame/flame-header.cc.1.o
+[1302/1608] cxx: src/mesh/model/flame/flame-rtable.cc -> build/src/mesh/model/flame/flame-rtable.cc.1.o
+[1303/1608] cxx: src/mesh/model/flame/flame-protocol-mac.cc -> build/src/mesh/model/flame/flame-protocol-mac.cc.1.o
+[1304/1608] cxx: src/mesh/helper/flame/flame-installer.cc -> build/src/mesh/helper/flame/flame-installer.cc.1.o
+[1305/1608] cxx: src/mesh/test/mesh-information-element-vector-test-suite.cc -> build/src/mesh/test/mesh-information-element-vector-test-suite.cc.3.o
+[1307/1608] cxx: src/mesh/test/dot11s/pmp-regression.cc -> build/src/mesh/test/dot11s/pmp-regression.cc.3.o
+[1307/1608] cxx: src/mesh/test/dot11s/hwmp-reactive-regression.cc -> build/src/mesh/test/dot11s/hwmp-reactive-regression.cc.3.o
+[1308/1608] cxx: src/mesh/test/dot11s/hwmp-simplest-regression.cc -> build/src/mesh/test/dot11s/hwmp-simplest-regression.cc.3.o
+[1309/1608] cxx: src/mesh/test/flame/regression.cc -> build/src/mesh/test/flame/regression.cc.3.o
+[1310/1608] cxx: src/mobility/model/box.cc -> build/src/mobility/model/box.cc.1.o
+[1311/1608] cxx: src/mobility/model/constant-acceleration-mobility-model.cc -> build/src/mobility/model/constant-acceleration-mobility-model.cc.1.o
+[1312/1608] cxx: src/mobility/model/gauss-markov-mobility-model.cc -> build/src/mobility/model/gauss-markov-mobility-model.cc.1.o
+[1313/1608] cxx: src/mobility/model/hierarchical-mobility-model.cc -> build/src/mobility/model/hierarchical-mobility-model.cc.1.o
+[1314/1608] cxx: src/mobility/model/mobility-model.cc -> build/src/mobility/model/mobility-model.cc.1.o
+[1315/1608] cxx: src/mobility/model/random-walk-2d-mobility-model.cc -> build/src/mobility/model/random-walk-2d-mobility-model.cc.1.o
+[1316/1608] cxx: src/mobility/model/rectangle.cc -> build/src/mobility/model/rectangle.cc.1.o
+[1317/1608] cxx: src/mobility/helper/ns2-mobility-helper.cc -> build/src/mobility/helper/ns2-mobility-helper.cc.1.o
+[1318/1608] cxx: src/mpi/model/distributed-simulator-impl.cc -> build/src/mpi/model/distributed-simulator-impl.cc.1.o
+[1319/1608] cxx: src/netanim/model/animation-interface.cc -> build/src/netanim/model/animation-interface.cc.1.o
+[1320/1608] cxx: src/netanim/helper/animation-interface-helper.cc -> build/src/netanim/helper/animation-interface-helper.cc.1.o
+[1321/1608] cxx: src/netanim/test/netanim-test.cc -> build/src/netanim/test/netanim-test.cc.3.o
+[1322/1608] cxx: src/network/model/address.cc -> build/src/network/model/address.cc.1.o
+[1323/1608] cxx: src/network/model/byte-tag-list.cc -> build/src/network/model/byte-tag-list.cc.1.o
+[1324/1608] cxx: src/network/model/channel.cc -> build/src/network/model/channel.cc.1.o
+[1325/1608] cxx: src/network/model/header.cc -> build/src/network/model/header.cc.1.o
+[1326/1608] cxx: src/network/model/node-list.cc -> build/src/network/model/node-list.cc.1.o
+[1327/1608] cxx: src/network/model/net-device.cc -> build/src/network/model/net-device.cc.1.o
+[1328/1608] cxx: src/network/model/packet.cc -> build/src/network/model/packet.cc.1.o
+[1329/1608] cxx: src/network/model/packet-metadata.cc -> build/src/network/model/packet-metadata.cc.1.o
+[1330/1608] cxx: src/network/model/socket-factory.cc -> build/src/network/model/socket-factory.cc.1.o
+[1331/1608] cxx: src/network/model/tag.cc -> build/src/network/model/tag.cc.1.o
+[1332/1608] cxx: src/network/utils/data-rate.cc -> build/src/network/utils/data-rate.cc.1.o
+[1333/1608] cxx: src/network/utils/flow-id-tag.cc -> build/src/network/utils/flow-id-tag.cc.1.o
+[1334/1608] cxx: src/network/utils/inet-socket-address.cc -> build/src/network/utils/inet-socket-address.cc.1.o
+[1335/1608] cxx: src/network/utils/inet6-socket-address.cc -> build/src/network/utils/inet6-socket-address.cc.1.o
+[1336/1608] cxx: src/network/utils/mac48-address.cc -> build/src/network/utils/mac48-address.cc.1.o
+[1337/1608] cxx: src/network/utils/mac64-address.cc -> build/src/network/utils/mac64-address.cc.1.o
+[1338/1608] cxx: src/network/utils/output-stream-wrapper.cc -> build/src/network/utils/output-stream-wrapper.cc.1.o
+[1339/1608] cxx: src/network/utils/packet-socket.cc -> build/src/network/utils/packet-socket.cc.1.o
+[1340/1608] cxx: src/network/utils/packet-socket-address.cc -> build/src/network/utils/packet-socket-address.cc.1.o
+[1341/1608] cxx: src/network/utils/packet-socket-factory.cc -> build/src/network/utils/packet-socket-factory.cc.1.o
+[1342/1608] cxx: src/network/utils/pcap-file.cc -> build/src/network/utils/pcap-file.cc.1.o
+[1343/1608] cxx: src/network/utils/simple-channel.cc -> build/src/network/utils/simple-channel.cc.1.o
+[1344/1608] cxx: src/network/utils/simple-net-device.cc -> build/src/network/utils/simple-net-device.cc.1.o
+[1345/1608] cxx: src/network/helper/application-container.cc -> build/src/network/helper/application-container.cc.1.o
+[1346/1608] cxx: src/network/helper/node-container.cc -> build/src/network/helper/node-container.cc.1.o
+[1347/1608] cxx: src/network/helper/packet-socket-helper.cc -> build/src/network/helper/packet-socket-helper.cc.1.o
+[1348/1608] cxx: src/network/helper/trace-helper.cc -> build/src/network/helper/trace-helper.cc.1.o
+[1349/1608] cxx: src/network/helper/leaky-bucket-helper.cc -> build/src/network/helper/leaky-bucket-helper.cc.1.o
+[1350/1608] cxx: src/network/utils/leaky-bucket.cc -> build/src/network/utils/leaky-bucket.cc.1.o
+[1351/1608] cxx: src/network/utils/custom-header.cc -> build/src/network/utils/custom-header.cc.1.o
+[1352/1608] cxx: src/network/test/packetbb-test-suite.cc -> build/src/network/test/packetbb-test-suite.cc.3.o
+[1353/1608] cxx: src/network/test/packet-test-suite.cc -> build/src/network/test/packet-test-suite.cc.3.o
+[1354/1608] cxx: src/network/test/pcap-file-test-suite.cc -> build/src/network/test/pcap-file-test-suite.cc.3.o
+[1355/1608] cxx: src/network/test/red-queue-test-suite.cc -> build/src/network/test/red-queue-test-suite.cc.3.o
+[1356/1608] cxx: src/network/test/sequence-number-test-suite.cc -> build/src/network/test/sequence-number-test-suite.cc.3.o
+[1357/1608] cxx: src/nix-vector-routing/model/ipv4-nix-vector-routing.cc -> build/src/nix-vector-routing/model/ipv4-nix-vector-routing.cc.1.o
+[1358/1608] cxx: src/olsr/model/olsr-state.cc -> build/src/olsr/model/olsr-state.cc.1.o
+[1359/1608] cxx: src/olsr/model/olsr-routing-protocol.cc -> build/src/olsr/model/olsr-routing-protocol.cc.1.o
+[1360/1608] cxx: src/olsr/helper/olsr-helper.cc -> build/src/olsr/helper/olsr-helper.cc.1.o
+[1361/1608] cxx: src/olsr/test/bug780-test.cc -> build/src/olsr/test/bug780-test.cc.3.o
+[1362/1608] cxx: src/olsr/test/hello-regression-test.cc -> build/src/olsr/test/hello-regression-test.cc.3.o
+[1363/1608] cxx: src/olsr/test/tc-regression-test.cc -> build/src/olsr/test/tc-regression-test.cc.3.o
+[1364/1608] cxx: src/point-to-point/model/point-to-point-net-device.cc -> build/src/point-to-point/model/point-to-point-net-device.cc.1.o
+[1365/1608] cxx: src/point-to-point/model/point-to-point-remote-channel.cc -> build/src/point-to-point/model/point-to-point-remote-channel.cc.1.o
+[1366/1608] cxx: src/point-to-point/model/ppp-header.cc -> build/src/point-to-point/model/ppp-header.cc.1.o
+[1367/1608] cxx: src/point-to-point/model/qbb-channel.cc -> build/src/point-to-point/model/qbb-channel.cc.1.o
+[1368/1608] cxx: src/point-to-point/model/qbb-remote-channel.cc -> build/src/point-to-point/model/qbb-remote-channel.cc.1.o
+[1369/1608] cxx: src/point-to-point/model/rdma-queue-pair.cc -> build/src/point-to-point/model/rdma-queue-pair.cc.1.o
+[1370/1608] cxx: src/point-to-point/model/switch-node.cc -> build/src/point-to-point/model/switch-node.cc.1.o
+[1371/1608] cxx: src/point-to-point/model/switch-mmu.cc -> build/src/point-to-point/model/switch-mmu.cc.1.o
+[1372/1608] cxx: src/point-to-point/model/pint.cc -> build/src/point-to-point/model/pint.cc.1.o
+[1373/1608] cxx: src/point-to-point/test/point-to-point-test.cc -> build/src/point-to-point/test/point-to-point-test.cc.3.o
+[1374/1608] cxx: src/point-to-point-layout/model/point-to-point-dumbbell.cc -> build/src/point-to-point-layout/model/point-to-point-dumbbell.cc.1.o
+[1375/1608] cxx: src/point-to-point-layout/model/point-to-point-grid.cc -> build/src/point-to-point-layout/model/point-to-point-grid.cc.1.o
+[1376/1608] cxx: src/point-to-point-layout/model/point-to-point-star.cc -> build/src/point-to-point-layout/model/point-to-point-star.cc.1.o
+[1377/1608] cxx: src/propagation/model/propagation-delay-model.cc -> build/src/propagation/model/propagation-delay-model.cc.1.o
+[1378/1608] cxx: src/propagation/model/cost231-propagation-loss-model.cc -> build/src/propagation/model/cost231-propagation-loss-model.cc.1.o
+[1379/1608] cxx: src/propagation/model/itu-r-1411-los-propagation-loss-model.cc -> build/src/propagation/model/itu-r-1411-los-propagation-loss-model.cc.1.o
+[1380/1608] cxx: src/propagation/test/propagation-loss-model-test-suite.cc -> build/src/propagation/test/propagation-loss-model-test-suite.cc.3.o
+[1381/1608] cxx: src/propagation/test/okumura-hata-test-suite.cc -> build/src/propagation/test/okumura-hata-test-suite.cc.3.o
+[1382/1608] cxx: src/propagation/test/itu-r-1411-los-test-suite.cc -> build/src/propagation/test/itu-r-1411-los-test-suite.cc.3.o
+[1383/1608] cxx: src/propagation/test/kun-2600-mhz-test-suite.cc -> build/src/propagation/test/kun-2600-mhz-test-suite.cc.3.o
+[1384/1608] cxx: src/propagation/test/itu-r-1411-nlos-over-rooftop-test-suite.cc -> build/src/propagation/test/itu-r-1411-nlos-over-rooftop-test-suite.cc.3.o
+[1385/1608] cxx: src/spectrum/model/spectrum-signal-parameters.cc -> build/src/spectrum/model/spectrum-signal-parameters.cc.1.o
+[1386/1608] cxx: src/spectrum/model/spectrum-propagation-loss-model.cc -> build/src/spectrum/model/spectrum-propagation-loss-model.cc.1.o
+[1387/1608] cxx: src/spectrum/model/spectrum-phy.cc -> build/src/spectrum/model/spectrum-phy.cc.1.o
+[1388/1608] cxx: src/spectrum/model/spectrum-channel.cc -> build/src/spectrum/model/spectrum-channel.cc.1.o
+[1389/1608] cxx: src/spectrum/model/spectrum-error-model.cc -> build/src/spectrum/model/spectrum-error-model.cc.1.o
+[1390/1608] cxx: src/spectrum/model/spectrum-model-ism2400MHz-res1MHz.cc -> build/src/spectrum/model/spectrum-model-ism2400MHz-res1MHz.cc.1.o
+[1391/1608] cxx: src/spectrum/model/wifi-spectrum-value-helper.cc -> build/src/spectrum/model/wifi-spectrum-value-helper.cc.1.o
+[1392/1608] cxx: src/spectrum/model/waveform-generator.cc -> build/src/spectrum/model/waveform-generator.cc.1.o
+[1393/1608] cxx: src/spectrum/model/aloha-noack-mac-header.cc -> build/src/spectrum/model/aloha-noack-mac-header.cc.1.o
+[1394/1608] cxx: src/spectrum/model/half-duplex-ideal-phy.cc -> build/src/spectrum/model/half-duplex-ideal-phy.cc.1.o
+[1395/1608] cxx: src/spectrum/model/half-duplex-ideal-phy-signal-parameters.cc -> build/src/spectrum/model/half-duplex-ideal-phy-signal-parameters.cc.1.o
+[1396/1608] cxx: src/spectrum/model/non-communicating-net-device.cc -> build/src/spectrum/model/non-communicating-net-device.cc.1.o
+[1397/1608] cxx: src/spectrum/model/microwave-oven-spectrum-value-helper.cc -> build/src/spectrum/model/microwave-oven-spectrum-value-helper.cc.1.o
+[1398/1608] cxx: src/spectrum/helper/spectrum-helper.cc -> build/src/spectrum/helper/spectrum-helper.cc.1.o
+[1399/1608] cxx: src/spectrum/helper/spectrum-analyzer-helper.cc -> build/src/spectrum/helper/spectrum-analyzer-helper.cc.1.o
+[1400/1608] cxx: src/spectrum/test/spectrum-interference-test.cc -> build/src/spectrum/test/spectrum-interference-test.cc.3.o
+[1401/1608] cxx: src/spectrum/test/spectrum-value-test.cc -> build/src/spectrum/test/spectrum-value-test.cc.3.o
+[1402/1608] cxx: src/stats/model/time-data-calculators.cc -> build/src/stats/model/time-data-calculators.cc.1.o
+[1403/1608] cxx: src/stats/model/data-output-interface.cc -> build/src/stats/model/data-output-interface.cc.1.o
+[1404/1608] cxx: src/stats/test/basic-data-calculators-test-suite.cc -> build/src/stats/test/basic-data-calculators-test-suite.cc.3.o
+[1405/1608] cxx: src/tap-bridge/model/tap-bridge.cc -> build/src/tap-bridge/model/tap-bridge.cc.1.o
+[1406/1608] cxx: src/tap-bridge/helper/tap-bridge-helper.cc -> build/src/tap-bridge/helper/tap-bridge-helper.cc.1.o
+[1407/1608] cxx: src/test/global-routing-test-suite.cc -> build/src/test/global-routing-test-suite.cc.4.o
+[1408/1608] cxx: src/test/error-model-test-suite.cc -> build/src/test/error-model-test-suite.cc.4.o
+[1409/1608] cxx: src/test/ns3tcp/ns3tcp-cwnd-test-suite.cc -> build/src/test/ns3tcp/ns3tcp-cwnd-test-suite.cc.4.o
+[1410/1608] cxx: src/test/ns3tcp/ns3tcp-no-delay-test-suite.cc -> build/src/test/ns3tcp/ns3tcp-no-delay-test-suite.cc.4.o
+[1411/1608] cxx: src/test/ns3tcp/ns3tcp-socket-writer.cc -> build/src/test/ns3tcp/ns3tcp-socket-writer.cc.4.o
+[1412/1608] cxx: src/tools/model/gnuplot.cc -> build/src/tools/model/gnuplot.cc.1.o
+[1413/1608] cxx: src/tools/test/average-test-suite.cc -> build/src/tools/test/average-test-suite.cc.3.o
+[1414/1608] cxx: src/tools/test/event-garbage-collector-test-suite.cc -> build/src/tools/test/event-garbage-collector-test-suite.cc.3.o
+[1415/1608] cxx: src/topology-read/model/inet-topology-reader.cc -> build/src/topology-read/model/inet-topology-reader.cc.1.o
+[1416/1608] cxx: src/topology-read/model/orbis-topology-reader.cc -> build/src/topology-read/model/orbis-topology-reader.cc.1.o
+[1417/1608] cxx: src/uan/model/uan-channel.cc -> build/src/uan/model/uan-channel.cc.1.o
+[1418/1608] cxx: src/uan/model/uan-phy-gen.cc -> build/src/uan/model/uan-phy-gen.cc.1.o
+[1419/1608] cxx: src/uan/model/uan-transducer-hd.cc -> build/src/uan/model/uan-transducer-hd.cc.1.o
+[1420/1608] cxx: src/uan/model/uan-net-device.cc -> build/src/uan/model/uan-net-device.cc.1.o
+[1421/1608] cxx: src/uan/model/uan-tx-mode.cc -> build/src/uan/model/uan-tx-mode.cc.1.o
+[1422/1608] cxx: src/uan/model/uan-prop-model-ideal.cc -> build/src/uan/model/uan-prop-model-ideal.cc.1.o
+[1423/1608] cxx: src/uan/model/uan-mac-aloha.cc -> build/src/uan/model/uan-mac-aloha.cc.1.o
+[1424/1608] cxx: src/uan/model/uan-noise-model-default.cc -> build/src/uan/model/uan-noise-model-default.cc.1.o
+[1425/1608] cxx: src/uan/model/uan-prop-model-thorp.cc -> build/src/uan/model/uan-prop-model-thorp.cc.1.o
+[1426/1608] cxx: src/uan/model/uan-phy-dual.cc -> build/src/uan/model/uan-phy-dual.cc.1.o
+[1427/1608] cxx: src/uan/model/uan-mac-rc-gw.cc -> build/src/uan/model/uan-mac-rc-gw.cc.1.o
+[1428/1608] cxx: src/uan/model/uan-phy.cc -> build/src/uan/model/uan-phy.cc.1.o
+[1429/1608] cxx: src/uan/model/uan-noise-model.cc -> build/src/uan/model/uan-noise-model.cc.1.o
+[1430/1608] cxx: src/uan/helper/acoustic-modem-energy-model-helper.cc -> build/src/uan/helper/acoustic-modem-energy-model-helper.cc.1.o
+[1431/1608] cxx: src/wifi/model/wifi-phy.cc -> build/src/wifi/model/wifi-phy.cc.1.o
+[1432/1608] cxx: src/wifi/model/yans-wifi-phy.cc -> build/src/wifi/model/yans-wifi-phy.cc.1.o
+[1433/1608] cxx: src/wifi/model/yans-wifi-channel.cc -> build/src/wifi/model/yans-wifi-channel.cc.1.o
+[1434/1608] cxx: src/wifi/model/wifi-mac-trailer.cc -> build/src/wifi/model/wifi-mac-trailer.cc.1.o
+[1435/1608] cxx: src/wifi/model/mac-low.cc -> build/src/wifi/model/mac-low.cc.1.o
+[1436/1608] cxx: src/wifi/model/mac-rx-middle.cc -> build/src/wifi/model/mac-rx-middle.cc.1.o
+[1437/1608] cxx: src/wifi/model/dca-txop.cc -> build/src/wifi/model/dca-txop.cc.1.o
+[1438/1608] cxx: src/wifi/model/supported-rates.cc -> build/src/wifi/model/supported-rates.cc.1.o
+[1439/1608] cxx: src/wifi/model/status-code.cc -> build/src/wifi/model/status-code.cc.1.o
+[1441/1608] cxx: src/wifi/model/dcf-manager.cc -> build/src/wifi/model/dcf-manager.cc.1.o
+[1441/1608] cxx: src/wifi/model/wifi-mac.cc -> build/src/wifi/model/wifi-mac.cc.1.o
+[1442/1608] cxx: src/wifi/model/regular-wifi-mac.cc -> build/src/wifi/model/regular-wifi-mac.cc.1.o
+[1443/1608] cxx: src/wifi/model/wifi-remote-station-manager.cc -> build/src/wifi/model/wifi-remote-station-manager.cc.1.o
+[1444/1608] cxx: src/wifi/model/ap-wifi-mac.cc -> build/src/wifi/model/ap-wifi-mac.cc.1.o
+[1445/1608] cxx: src/wifi/model/wifi-net-device.cc -> build/src/wifi/model/wifi-net-device.cc.1.o
+[1446/1608] cxx: src/wifi/model/ideal-wifi-manager.cc -> build/src/wifi/model/ideal-wifi-manager.cc.1.o
+[1447/1608] cxx: src/wifi/model/constant-rate-wifi-manager.cc -> build/src/wifi/model/constant-rate-wifi-manager.cc.1.o
+[1448/1608] cxx: src/wifi/model/amrr-wifi-manager.cc -> build/src/wifi/model/amrr-wifi-manager.cc.1.o
+[1449/1608] cxx: src/wifi/model/rraa-wifi-manager.cc -> build/src/wifi/model/rraa-wifi-manager.cc.1.o
+[1450/1608] cxx: src/wifi/model/minstrel-wifi-manager.cc -> build/src/wifi/model/minstrel-wifi-manager.cc.1.o
+[1451/1608] cxx: src/wifi/model/qos-tag.cc -> build/src/wifi/model/qos-tag.cc.1.o
+[1452/1608] cxx: src/wifi/model/qos-utils.cc -> build/src/wifi/model/qos-utils.cc.1.o
+[1453/1608] cxx: src/wifi/model/edca-txop-n.cc -> build/src/wifi/model/edca-txop-n.cc.1.o
+[1454/1608] cxx: src/wifi/model/msdu-aggregator.cc -> build/src/wifi/model/msdu-aggregator.cc.1.o
+[1455/1608] cxx: src/wifi/model/ctrl-headers.cc -> build/src/wifi/model/ctrl-headers.cc.1.o
+[1456/1608] cxx: src/wifi/model/block-ack-agreement.cc -> build/src/wifi/model/block-ack-agreement.cc.1.o
+[1457/1608] cxx: src/wifi/model/block-ack-cache.cc -> build/src/wifi/model/block-ack-cache.cc.1.o
+[1458/1608] cxx: src/wifi/helper/nqos-wifi-mac-helper.cc -> build/src/wifi/helper/nqos-wifi-mac-helper.cc.1.o
+[1459/1608] cxx: src/wifi/helper/qos-wifi-mac-helper.cc -> build/src/wifi/helper/qos-wifi-mac-helper.cc.1.o
+[1460/1608] cxx: src/wifi/test/block-ack-test-suite.cc -> build/src/wifi/test/block-ack-test-suite.cc.3.o
+[1461/1608] cxx: src/wifi/test/tx-duration-test.cc -> build/src/wifi/test/tx-duration-test.cc.3.o
+[1462/1608] cxx: src/wifi/test/wifi-test.cc -> build/src/wifi/test/wifi-test.cc.3.o
+[1463/1608] cxx: src/wimax/model/cid.cc -> build/src/wimax/model/cid.cc.1.o
+[1464/1608] cxx: src/wimax/model/cid-factory.cc -> build/src/wimax/model/cid-factory.cc.1.o
+[1465/1608] cxx: src/wimax/model/wimax-net-device.cc -> build/src/wimax/model/wimax-net-device.cc.1.o
+[1466/1608] cxx: src/wimax/model/bs-net-device.cc -> build/src/wimax/model/bs-net-device.cc.1.o
+[1467/1608] cxx: src/wimax/model/ss-net-device.cc -> build/src/wimax/model/ss-net-device.cc.1.o
+[1468/1608] cxx: src/wimax/model/wimax-mac-header.cc -> build/src/wimax/model/wimax-mac-header.cc.1.o
+[1469/1608] cxx: src/wimax/model/wimax-channel.cc -> build/src/wimax/model/wimax-channel.cc.1.o
+[1470/1608] cxx: src/wimax/model/ofdm-downlink-frame-prefix.cc -> build/src/wimax/model/ofdm-downlink-frame-prefix.cc.1.o
+[1471/1608] cxx: src/wimax/model/wimax-connection.cc -> build/src/wimax/model/wimax-connection.cc.1.o
+[1472/1608] cxx: src/wimax/model/ss-record.cc -> build/src/wimax/model/ss-record.cc.1.o
+[1473/1608] cxx: src/wimax/model/ul-mac-messages.cc -> build/src/wimax/model/ul-mac-messages.cc.1.o
+[1474/1608] cxx: src/wimax/model/simple-ofdm-wimax-phy.cc -> build/src/wimax/model/simple-ofdm-wimax-phy.cc.1.o
+[1475/1608] cxx: src/wimax/model/connection-manager.cc -> build/src/wimax/model/connection-manager.cc.1.o
+[1476/1608] cxx: src/wimax/model/bs-uplink-scheduler.cc -> build/src/wimax/model/bs-uplink-scheduler.cc.1.o
+[1477/1608] cxx: src/wimax/model/bs-uplink-scheduler-simple.cc -> build/src/wimax/model/bs-uplink-scheduler-simple.cc.1.o
+[1478/1608] cxx: src/wimax/model/bs-uplink-scheduler-mbqos.cc -> build/src/wimax/model/bs-uplink-scheduler-mbqos.cc.1.o
+[1479/1608] cxx: src/wimax/model/bs-scheduler-simple.cc -> build/src/wimax/model/bs-scheduler-simple.cc.1.o
+[1480/1608] cxx: src/wimax/model/burst-profile-manager.cc -> build/src/wimax/model/burst-profile-manager.cc.1.o
+[1481/1608] cxx: src/wimax/model/ss-scheduler.cc -> build/src/wimax/model/ss-scheduler.cc.1.o
+[1482/1608] cxx: src/wimax/model/service-flow-manager.cc -> build/src/wimax/model/service-flow-manager.cc.1.o
+[1483/1608] cxx: src/wimax/model/bs-link-manager.cc -> build/src/wimax/model/bs-link-manager.cc.1.o
+[1484/1608] cxx: src/wimax/model/ul-job.cc -> build/src/wimax/model/ul-job.cc.1.o
+[1485/1608] cxx: src/wimax/model/snr-to-block-error-rate-record.cc -> build/src/wimax/model/snr-to-block-error-rate-record.cc.1.o
+[1486/1608] cxx: src/wimax/model/simple-ofdm-send-param.cc -> build/src/wimax/model/simple-ofdm-send-param.cc.1.o
+[1487/1608] cxx: src/wimax/model/ss-service-flow-manager.cc -> build/src/wimax/model/ss-service-flow-manager.cc.1.o
+[1488/1608] cxx: src/wimax/model/bs-service-flow-manager.cc -> build/src/wimax/model/bs-service-flow-manager.cc.1.o
+[1489/1608] cxx: src/wimax/model/ipcs-classifier.cc -> build/src/wimax/model/ipcs-classifier.cc.1.o
+[1490/1608] cxx: src/wimax/model/ipcs-classifier-record.cc -> build/src/wimax/model/ipcs-classifier-record.cc.1.o
+[1491/1608] cxx: src/wimax/model/wimax-tlv.cc -> build/src/wimax/model/wimax-tlv.cc.1.o
+[1492/1608] cxx: src/wimax/model/cs-parameters.cc -> build/src/wimax/model/cs-parameters.cc.1.o
+[1493/1608] cxx: src/wimax/helper/wimax-helper.cc -> build/src/wimax/helper/wimax-helper.cc.1.o
+[1494/1608] cxx: src/wimax/test/wimax-tlv-test.cc -> build/src/wimax/test/wimax-tlv-test.cc.3.o
+[1495/1608] cxx: src/wimax/test/mac-messages-test.cc -> build/src/wimax/test/mac-messages-test.cc.3.o
+[1496/1608] cxx: src/wimax/test/phy-test.cc -> build/src/wimax/test/phy-test.cc.3.o
+[1497/1608] cxx: src/wimax/test/qos-test.cc -> build/src/wimax/test/qos-test.cc.3.o
+[1498/1608] cxxshlib: build/src/core/model/time.cc.1.o build/src/core/model/event-id.cc.1.o build/src/core/model/scheduler.cc.1.o build/src/core/model/list-scheduler.cc.1.o build/src/core/model/map-scheduler.cc.1.o build/src/core/model/heap-scheduler.cc.1.o build/src/core/model/calendar-scheduler.cc.1.o build/src/core/model/event-impl.cc.1.o build/src/core/model/simulator.cc.1.o build/src/core/model/simulator-impl.cc.1.o build/src/core/model/default-simulator-impl.cc.1.o build/src/core/model/timer.cc.1.o build/src/core/model/watchdog.cc.1.o build/src/core/model/synchronizer.cc.1.o build/src/core/model/make-event.cc.1.o build/src/core/model/log.cc.1.o build/src/core/model/breakpoint.cc.1.o build/src/core/model/type-id.cc.1.o build/src/core/model/attribute-construction-list.cc.1.o build/src/core/model/object-base.cc.1.o build/src/core/model/ref-count-base.cc.1.o build/src/core/model/object.cc.1.o build/src/core/model/test.cc.1.o build/src/core/model/random-variable.cc.1.o build/src/core/model/random-variable-stream.cc.1.o build/src/core/model/rng-seed-manager.cc.1.o build/src/core/model/rng-stream.cc.1.o build/src/core/model/command-line.cc.1.o build/src/core/model/type-name.cc.1.o build/src/core/model/attribute.cc.1.o build/src/core/model/boolean.cc.1.o build/src/core/model/integer.cc.1.o build/src/core/model/uinteger.cc.1.o build/src/core/model/enum.cc.1.o build/src/core/model/double.cc.1.o build/src/core/model/int64x64.cc.1.o build/src/core/model/string.cc.1.o build/src/core/model/pointer.cc.1.o build/src/core/model/object-ptr-container.cc.1.o build/src/core/model/object-factory.cc.1.o build/src/core/model/global-value.cc.1.o build/src/core/model/trace-source-accessor.cc.1.o build/src/core/model/config.cc.1.o build/src/core/model/callback.cc.1.o build/src/core/model/names.cc.1.o build/src/core/model/vector.cc.1.o build/src/core/model/fatal-impl.cc.1.o build/src/core/model/system-path.cc.1.o build/src/core/model/hash-function.cc.1.o build/src/core/model/hash-murmur3.cc.1.o build/src/core/model/hash-fnv.cc.1.o build/src/core/model/hash.cc.1.o build/src/core/model/unix-system-wall-clock-ms.cc.1.o build/src/core/model/int64x64-128.cc.1.o build/src/core/model/realtime-simulator-impl.cc.1.o build/src/core/model/wall-clock-synchronizer.cc.1.o build/src/core/model/system-thread.cc.1.o build/src/core/model/unix-fd-reader.cc.1.o build/src/core/model/unix-system-mutex.cc.1.o build/src/core/model/unix-system-condition.cc.1.o -> build/libns3.18-core-debug.so
+[1499/1608] cxxprogram: build/utils/bench-simulator.cc.2.o -> build/utils/ns3.18-bench-simulator-debug
+[1501/1608] cxxshlib: build/src/core/test/attribute-test-suite.cc.3.o build/src/core/test/callback-test-suite.cc.3.o build/src/core/test/command-line-test-suite.cc.3.o build/src/core/test/config-test-suite.cc.3.o build/src/core/test/global-value-test-suite.cc.3.o build/src/core/test/int64x64-test-suite.cc.3.o build/src/core/test/names-test-suite.cc.3.o build/src/core/test/object-test-suite.cc.3.o build/src/core/test/ptr-test-suite.cc.3.o build/src/core/test/random-variable-test-suite.cc.3.o build/src/core/test/sample-test-suite.cc.3.o build/src/core/test/simulator-test-suite.cc.3.o build/src/core/test/time-test-suite.cc.3.o build/src/core/test/timer-test-suite.cc.3.o build/src/core/test/traced-callback-test-suite.cc.3.o build/src/core/test/type-traits-test-suite.cc.3.o build/src/core/test/watchdog-test-suite.cc.3.o build/src/core/test/threaded-test-suite.cc.3.o -> build/libns3.18-core-test-debug.so
+[1501/1608] cxxshlib: build/src/network/model/address.cc.1.o build/src/network/model/application.cc.1.o build/src/network/model/buffer.cc.1.o build/src/network/model/byte-tag-list.cc.1.o build/src/network/model/channel.cc.1.o build/src/network/model/channel-list.cc.1.o build/src/network/model/chunk.cc.1.o build/src/network/model/header.cc.1.o build/src/network/model/nix-vector.cc.1.o build/src/network/model/node.cc.1.o build/src/network/model/node-list.cc.1.o build/src/network/model/net-device.cc.1.o build/src/network/model/packet.cc.1.o build/src/network/model/packet-metadata.cc.1.o build/src/network/model/packet-tag-list.cc.1.o build/src/network/model/socket.cc.1.o build/src/network/model/socket-factory.cc.1.o build/src/network/model/tag.cc.1.o build/src/network/model/tag-buffer.cc.1.o build/src/network/model/trailer.cc.1.o build/src/network/utils/address-utils.cc.1.o build/src/network/utils/data-rate.cc.1.o build/src/network/utils/drop-tail-queue.cc.1.o build/src/network/utils/error-model.cc.1.o build/src/network/utils/ethernet-header.cc.1.o build/src/network/utils/ethernet-trailer.cc.1.o build/src/network/utils/flow-id-tag.cc.1.o build/src/network/utils/inet-socket-address.cc.1.o build/src/network/utils/inet6-socket-address.cc.1.o build/src/network/utils/ipv4-address.cc.1.o build/src/network/utils/ipv6-address.cc.1.o build/src/network/utils/mac48-address.cc.1.o build/src/network/utils/mac64-address.cc.1.o build/src/network/utils/llc-snap-header.cc.1.o build/src/network/utils/output-stream-wrapper.cc.1.o build/src/network/utils/packetbb.cc.1.o build/src/network/utils/packet-burst.cc.1.o build/src/network/utils/packet-socket.cc.1.o build/src/network/utils/packet-socket-address.cc.1.o build/src/network/utils/packet-socket-factory.cc.1.o build/src/network/utils/pcap-file.cc.1.o build/src/network/utils/pcap-file-wrapper.cc.1.o build/src/network/utils/queue.cc.1.o build/src/network/utils/radiotap-header.cc.1.o build/src/network/utils/red-queue.cc.1.o build/src/network/utils/simple-channel.cc.1.o build/src/network/utils/simple-net-device.cc.1.o build/src/network/utils/broadcom-egress-queue.cc.1.o build/src/network/helper/application-container.cc.1.o build/src/network/helper/net-device-container.cc.1.o build/src/network/helper/node-container.cc.1.o build/src/network/helper/packet-socket-helper.cc.1.o build/src/network/helper/trace-helper.cc.1.o build/src/network/helper/leaky-bucket-helper.cc.1.o build/src/network/utils/leaky-bucket.cc.1.o build/src/network/utils/custom-header.cc.1.o build/src/network/utils/int-header.cc.1.o -> build/libns3.18-network-debug.so
+[1502/1608] cxxshlib: build/src/antenna/model/angles.cc.1.o build/src/antenna/model/antenna-model.cc.1.o build/src/antenna/model/isotropic-antenna-model.cc.1.o build/src/antenna/model/cosine-antenna-model.cc.1.o build/src/antenna/model/parabolic-antenna-model.cc.1.o -> build/libns3.18-antenna-debug.so
+[1539/1608] cxxshlib: build/src/antenna/test/test-angles.cc.3.o build/src/antenna/test/test-degrees-radians.cc.3.o build/src/antenna/test/test-isotropic-antenna.cc.3.o build/src/antenna/test/test-cosine-antenna.cc.3.o build/src/antenna/test/test-parabolic-antenna.cc.3.o -> build/libns3.18-antenna-test-debug.so
+[1541/1608] cxxshlib: build/src/network/test/buffer-test.cc.3.o build/src/network/test/drop-tail-queue-test-suite.cc.3.o build/src/network/test/ipv6-address-test-suite.cc.3.o build/src/network/test/packetbb-test-suite.cc.3.o build/src/network/test/packet-test-suite.cc.3.o build/src/network/test/packet-metadata-test.cc.3.o build/src/network/test/pcap-file-test-suite.cc.3.o build/src/network/test/red-queue-test-suite.cc.3.o build/src/network/test/sequence-number-test-suite.cc.3.o -> build/libns3.18-network-test-debug.so
+[1541/1608] cxxshlib: build/src/emu/model/emu-net-device.cc.1.o build/src/emu/model/emu-encode-decode.cc.1.o build/src/emu/helper/emu-helper.cc.1.o -> build/libns3.18-emu-debug.so
+[1543/1608] cxxshlib: build/src/mobility/model/box.cc.1.o build/src/mobility/model/constant-acceleration-mobility-model.cc.1.o build/src/mobility/model/constant-position-mobility-model.cc.1.o build/src/mobility/model/constant-velocity-helper.cc.1.o build/src/mobility/model/constant-velocity-mobility-model.cc.1.o build/src/mobility/model/gauss-markov-mobility-model.cc.1.o build/src/mobility/model/hierarchical-mobility-model.cc.1.o build/src/mobility/model/mobility-model.cc.1.o build/src/mobility/model/position-allocator.cc.1.o build/src/mobility/model/random-direction-2d-mobility-model.cc.1.o build/src/mobility/model/random-walk-2d-mobility-model.cc.1.o build/src/mobility/model/random-waypoint-mobility-model.cc.1.o build/src/mobility/model/rectangle.cc.1.o build/src/mobility/model/steady-state-random-waypoint-mobility-model.cc.1.o build/src/mobility/model/waypoint.cc.1.o build/src/mobility/model/waypoint-mobility-model.cc.1.o build/src/mobility/helper/mobility-helper.cc.1.o build/src/mobility/helper/ns2-mobility-helper.cc.1.o -> build/libns3.18-mobility-debug.so
+[1545/1608] cxxprogram: build/utils/bench-packets.cc.3.o -> build/utils/ns3.18-bench-packets-debug
+[1545/1608] cxxshlib: build/src/stats/model/data-calculator.cc.1.o build/src/stats/model/packet-data-calculators.cc.1.o build/src/stats/model/time-data-calculators.cc.1.o build/src/stats/model/data-output-interface.cc.1.o build/src/stats/model/omnet-data-output.cc.1.o build/src/stats/model/data-collector.cc.1.o -> build/libns3.18-stats-debug.so
+[1545/1608] cxxshlib: build/src/bridge/model/bridge-net-device.cc.1.o build/src/bridge/model/bridge-channel.cc.1.o build/src/bridge/helper/bridge-helper.cc.1.o -> build/libns3.18-bridge-debug.so
+[1547/1608] cxxshlib: build/src/topology-read/model/topology-reader.cc.1.o build/src/topology-read/model/inet-topology-reader.cc.1.o build/src/topology-read/model/orbis-topology-reader.cc.1.o build/src/topology-read/model/rocketfuel-topology-reader.cc.1.o build/src/topology-read/helper/topology-reader-helper.cc.1.o -> build/libns3.18-topology-read-debug.so
+[1547/1608] cxxshlib: build/src/config-store/model/attribute-iterator.cc.1.o build/src/config-store/model/config-store.cc.1.o build/src/config-store/model/attribute-default-iterator.cc.1.o build/src/config-store/model/file-config.cc.1.o build/src/config-store/model/raw-text-config.cc.1.o -> build/libns3.18-config-store-debug.so
+[1548/1608] cxxshlib: build/src/mpi/model/distributed-simulator-impl.cc.1.o build/src/mpi/model/mpi-interface.cc.1.o build/src/mpi/model/mpi-receiver.cc.1.o -> build/libns3.18-mpi-debug.so
+[1549/1608] cxxshlib: build/src/tools/model/event-garbage-collector.cc.1.o build/src/tools/model/gnuplot.cc.1.o build/src/tools/model/delay-jitter-estimation.cc.1.o -> build/libns3.18-tools-debug.so
+[1550/1608] cxxshlib: build/src/stats/test/basic-data-calculators-test-suite.cc.3.o -> build/libns3.18-stats-test-debug.so
+[1552/1608] cxxshlib: build/src/topology-read/test/rocketfuel-topology-reader-test-suite.cc.3.o -> build/libns3.18-topology-read-test-debug.so
+[1552/1608] cxxshlib: build/src/internet/model/ip-l4-protocol.cc.1.o build/src/internet/model/udp-header.cc.1.o build/src/internet/model/tcp-header.cc.1.o build/src/internet/model/ipv4-interface.cc.1.o build/src/internet/model/ipv4-l3-protocol.cc.1.o build/src/internet/model/ipv4-end-point.cc.1.o build/src/internet/model/udp-l4-protocol.cc.1.o build/src/internet/model/tcp-l4-protocol.cc.1.o build/src/internet/model/arp-header.cc.1.o build/src/internet/model/arp-cache.cc.1.o build/src/internet/model/arp-l3-protocol.cc.1.o build/src/internet/model/udp-socket-impl.cc.1.o build/src/internet/model/ipv4-end-point-demux.cc.1.o build/src/internet/model/udp-socket-factory-impl.cc.1.o build/src/internet/model/tcp-socket-factory-impl.cc.1.o build/src/internet/model/pending-data.cc.1.o build/src/internet/model/rtt-estimator.cc.1.o build/src/internet/model/ipv4-raw-socket-factory-impl.cc.1.o build/src/internet/model/ipv4-raw-socket-impl.cc.1.o build/src/internet/model/icmpv4.cc.1.o build/src/internet/model/icmpv4-l4-protocol.cc.1.o build/src/internet/model/loopback-net-device.cc.1.o build/src/internet/model/ndisc-cache.cc.1.o build/src/internet/model/ipv6-interface.cc.1.o build/src/internet/model/icmpv6-header.cc.1.o build/src/internet/model/ipv6-l3-protocol.cc.1.o build/src/internet/model/ipv6-end-point.cc.1.o build/src/internet/model/ipv6-end-point-demux.cc.1.o build/src/internet/model/ipv6-raw-socket-factory-impl.cc.1.o build/src/internet/model/ipv6-raw-socket-impl.cc.1.o build/src/internet/model/ipv6-autoconfigured-prefix.cc.1.o build/src/internet/model/ipv6-extension.cc.1.o build/src/internet/model/ipv6-extension-header.cc.1.o build/src/internet/model/ipv6-extension-demux.cc.1.o build/src/internet/model/ipv6-option.cc.1.o build/src/internet/model/ipv6-option-header.cc.1.o build/src/internet/model/ipv6-option-demux.cc.1.o build/src/internet/model/icmpv6-l4-protocol.cc.1.o build/src/internet/model/tcp-socket-base.cc.1.o build/src/internet/model/tcp-rfc793.cc.1.o build/src/internet/model/tcp-tahoe.cc.1.o build/src/internet/model/tcp-reno.cc.1.o build/src/internet/model/tcp-newreno.cc.1.o build/src/internet/model/tcp-rx-buffer.cc.1.o build/src/internet/model/tcp-tx-buffer.cc.1.o build/src/internet/model/tcp-option.cc.1.o build/src/internet/model/tcp-option-end.cc.1.o build/src/internet/model/tcp-option-no-op.cc.1.o build/src/internet/model/tcp-option-mss.cc.1.o build/src/internet/model/tcp-option-winscale.cc.1.o build/src/internet/model/tcp-option-sack-permitted.cc.1.o build/src/internet/model/tcp-option-sack.cc.1.o build/src/internet/model/tcp-option-ts.cc.1.o build/src/internet/model/ipv4-packet-info-tag.cc.1.o build/src/internet/model/ipv6-packet-info-tag.cc.1.o build/src/internet/model/ipv4-interface-address.cc.1.o build/src/internet/model/ipv4-address-generator.cc.1.o build/src/internet/model/ipv4-header.cc.1.o build/src/internet/model/ipv4-route.cc.1.o build/src/internet/model/ipv4-routing-protocol.cc.1.o build/src/internet/model/udp-socket.cc.1.o build/src/internet/model/udp-socket-factory.cc.1.o build/src/internet/model/tcp-socket.cc.1.o build/src/internet/model/tcp-socket-factory.cc.1.o build/src/internet/model/ipv4.cc.1.o build/src/internet/model/ipv4-raw-socket-factory.cc.1.o build/src/internet/model/ipv6-header.cc.1.o build/src/internet/model/ipv6-interface-address.cc.1.o build/src/internet/model/ipv6-route.cc.1.o build/src/internet/model/ipv6.cc.1.o build/src/internet/model/ipv6-raw-socket-factory.cc.1.o build/src/internet/model/ipv6-routing-protocol.cc.1.o build/src/internet/model/ipv4-list-routing.cc.1.o build/src/internet/model/ipv6-list-routing.cc.1.o build/src/internet/helper/ipv4-list-routing-helper.cc.1.o build/src/internet/helper/ipv6-list-routing-helper.cc.1.o build/src/internet/model/ipv4-static-routing.cc.1.o build/src/internet/model/ipv4-routing-table-entry.cc.1.o build/src/internet/model/ipv6-static-routing.cc.1.o build/src/internet/model/ipv6-routing-table-entry.cc.1.o build/src/internet/helper/ipv4-static-routing-helper.cc.1.o build/src/internet/helper/ipv6-static-routing-helper.cc.1.o build/src/internet/model/global-router-interface.cc.1.o build/src/internet/model/global-route-manager.cc.1.o build/src/internet/model/global-route-manager-impl.cc.1.o build/src/internet/model/candidate-queue.cc.1.o build/src/internet/model/ipv4-global-routing.cc.1.o build/src/internet/helper/ipv4-global-routing-helper.cc.1.o build/src/internet/helper/internet-stack-helper.cc.1.o build/src/internet/helper/internet-trace-helper.cc.1.o build/src/internet/helper/ipv4-address-helper.cc.1.o build/src/internet/helper/ipv4-interface-container.cc.1.o build/src/internet/helper/ipv4-routing-helper.cc.1.o build/src/internet/helper/ipv6-address-helper.cc.1.o build/src/internet/helper/ipv6-interface-container.cc.1.o build/src/internet/helper/ipv6-routing-helper.cc.1.o build/src/internet/model/ipv6-address-generator.cc.1.o build/src/internet/model/seq-ts-header.cc.1.o -> build/libns3.18-internet-debug.so
+[1553/1608] cxxshlib: build/src/tools/test/average-test-suite.cc.3.o build/src/tools/test/event-garbage-collector-test-suite.cc.3.o -> build/libns3.18-tools-test-debug.so
+[1555/1608] cxxshlib: build/src/propagation/model/propagation-delay-model.cc.1.o build/src/propagation/model/propagation-loss-model.cc.1.o build/src/propagation/model/jakes-propagation-loss-model.cc.1.o build/src/propagation/model/jakes-process.cc.1.o build/src/propagation/model/cost231-propagation-loss-model.cc.1.o build/src/propagation/model/okumura-hata-propagation-loss-model.cc.1.o build/src/propagation/model/itu-r-1411-los-propagation-loss-model.cc.1.o build/src/propagation/model/itu-r-1411-nlos-over-rooftop-propagation-loss-model.cc.1.o build/src/propagation/model/kun-2600-mhz-propagation-loss-model.cc.1.o -> build/libns3.18-propagation-debug.so
+[1555/1608] cxxshlib: build/src/mobility/test/ns2-mobility-helper-test-suite.cc.3.o build/src/mobility/test/steady-state-random-waypoint-mobility-model-test.cc.3.o build/src/mobility/test/waypoint-mobility-model-test.cc.3.o -> build/libns3.18-mobility-test-debug.so
+[1556/1608] cxxshlib: build/src/propagation/test/propagation-loss-model-test-suite.cc.3.o build/src/propagation/test/okumura-hata-test-suite.cc.3.o build/src/propagation/test/itu-r-1411-los-test-suite.cc.3.o build/src/propagation/test/kun-2600-mhz-test-suite.cc.3.o build/src/propagation/test/itu-r-1411-nlos-over-rooftop-test-suite.cc.3.o -> build/libns3.18-propagation-test-debug.so
+[1558/1608] cxxshlib: build/src/buildings/model/building.cc.1.o build/src/buildings/model/building-list.cc.1.o build/src/buildings/model/buildings-mobility-model.cc.1.o build/src/buildings/model/itu-r-1238-propagation-loss-model.cc.1.o build/src/buildings/model/buildings-propagation-loss-model.cc.1.o build/src/buildings/model/hybrid-buildings-propagation-loss-model.cc.1.o build/src/buildings/model/oh-buildings-propagation-loss-model.cc.1.o build/src/buildings/helper/building-container.cc.1.o build/src/buildings/helper/building-position-allocator.cc.1.o build/src/buildings/helper/building-allocator.cc.1.o build/src/buildings/helper/buildings-helper.cc.1.o -> build/libns3.18-buildings-debug.so
+[1558/1608] cxxshlib: build/src/wifi/model/wifi-information-element.cc.1.o build/src/wifi/model/wifi-information-element-vector.cc.1.o build/src/wifi/model/wifi-channel.cc.1.o build/src/wifi/model/wifi-mode.cc.1.o build/src/wifi/model/ssid.cc.1.o build/src/wifi/model/wifi-phy.cc.1.o build/src/wifi/model/wifi-phy-state-helper.cc.1.o build/src/wifi/model/error-rate-model.cc.1.o build/src/wifi/model/yans-error-rate-model.cc.1.o build/src/wifi/model/nist-error-rate-model.cc.1.o build/src/wifi/model/dsss-error-rate-model.cc.1.o build/src/wifi/model/interference-helper.cc.1.o build/src/wifi/model/yans-wifi-phy.cc.1.o build/src/wifi/model/yans-wifi-channel.cc.1.o build/src/wifi/model/wifi-mac-header.cc.1.o build/src/wifi/model/wifi-mac-trailer.cc.1.o build/src/wifi/model/mac-low.cc.1.o build/src/wifi/model/wifi-mac-queue.cc.1.o build/src/wifi/model/mac-tx-middle.cc.1.o build/src/wifi/model/mac-rx-middle.cc.1.o build/src/wifi/model/dca-txop.cc.1.o build/src/wifi/model/supported-rates.cc.1.o build/src/wifi/model/capability-information.cc.1.o build/src/wifi/model/status-code.cc.1.o build/src/wifi/model/mgt-headers.cc.1.o build/src/wifi/model/random-stream.cc.1.o build/src/wifi/model/dcf-manager.cc.1.o build/src/wifi/model/wifi-mac.cc.1.o build/src/wifi/model/regular-wifi-mac.cc.1.o build/src/wifi/model/wifi-remote-station-manager.cc.1.o build/src/wifi/model/ap-wifi-mac.cc.1.o build/src/wifi/model/sta-wifi-mac.cc.1.o build/src/wifi/model/adhoc-wifi-mac.cc.1.o build/src/wifi/model/wifi-net-device.cc.1.o build/src/wifi/model/arf-wifi-manager.cc.1.o build/src/wifi/model/aarf-wifi-manager.cc.1.o build/src/wifi/model/ideal-wifi-manager.cc.1.o build/src/wifi/model/constant-rate-wifi-manager.cc.1.o build/src/wifi/model/amrr-wifi-manager.cc.1.o build/src/wifi/model/onoe-wifi-manager.cc.1.o build/src/wifi/model/rraa-wifi-manager.cc.1.o build/src/wifi/model/aarfcd-wifi-manager.cc.1.o build/src/wifi/model/cara-wifi-manager.cc.1.o build/src/wifi/model/minstrel-wifi-manager.cc.1.o build/src/wifi/model/qos-tag.cc.1.o build/src/wifi/model/qos-utils.cc.1.o build/src/wifi/model/edca-txop-n.cc.1.o build/src/wifi/model/msdu-aggregator.cc.1.o build/src/wifi/model/amsdu-subframe-header.cc.1.o build/src/wifi/model/msdu-standard-aggregator.cc.1.o build/src/wifi/model/originator-block-ack-agreement.cc.1.o build/src/wifi/model/dcf.cc.1.o build/src/wifi/model/ctrl-headers.cc.1.o build/src/wifi/model/qos-blocked-destinations.cc.1.o build/src/wifi/model/block-ack-agreement.cc.1.o build/src/wifi/model/block-ack-manager.cc.1.o build/src/wifi/model/block-ack-cache.cc.1.o build/src/wifi/helper/athstats-helper.cc.1.o build/src/wifi/helper/wifi-helper.cc.1.o build/src/wifi/helper/yans-wifi-helper.cc.1.o build/src/wifi/helper/nqos-wifi-mac-helper.cc.1.o build/src/wifi/helper/qos-wifi-mac-helper.cc.1.o -> build/libns3.18-wifi-debug.so
+[1559/1608] cxxshlib: build/src/buildings/test/buildings-helper-test.cc.3.o build/src/buildings/test/building-position-allocator-test.cc.3.o build/src/buildings/test/buildings-pathloss-test.cc.3.o build/src/buildings/test/buildings-shadowing-test.cc.3.o -> build/libns3.18-buildings-test-debug.so
+[1560/1608] cxxshlib: build/src/wifi/test/block-ack-test-suite.cc.3.o build/src/wifi/test/dcf-manager-test.cc.3.o build/src/wifi/test/tx-duration-test.cc.3.o build/src/wifi/test/wifi-test.cc.3.o -> build/libns3.18-wifi-test-debug.so
+[1562/1608] cxxshlib: build/src/point-to-point/model/point-to-point-net-device.cc.1.o build/src/point-to-point/model/point-to-point-channel.cc.1.o build/src/point-to-point/model/point-to-point-remote-channel.cc.1.o build/src/point-to-point/model/ppp-header.cc.1.o build/src/point-to-point/helper/point-to-point-helper.cc.1.o build/src/point-to-point/helper/qbb-helper.cc.1.o build/src/point-to-point/model/qbb-net-device.cc.1.o build/src/point-to-point/model/pause-header.cc.1.o build/src/point-to-point/model/cn-header.cc.1.o build/src/point-to-point/model/qbb-header.cc.1.o build/src/point-to-point/model/qbb-channel.cc.1.o build/src/point-to-point/model/qbb-remote-channel.cc.1.o build/src/point-to-point/model/rdma-driver.cc.1.o build/src/point-to-point/model/rdma-queue-pair.cc.1.o build/src/point-to-point/model/rdma-hw.cc.1.o build/src/point-to-point/model/switch-node.cc.1.o build/src/point-to-point/model/switch-mmu.cc.1.o build/src/point-to-point/model/pint.cc.1.o -> build/libns3.18-point-to-point-debug.so
+[1563/1608] cxxshlib: build/src/internet/test/global-route-manager-impl-test-suite.cc.3.o build/src/internet/test/ipv4-address-generator-test-suite.cc.3.o build/src/internet/test/ipv4-address-helper-test-suite.cc.3.o build/src/internet/test/ipv4-list-routing-test-suite.cc.3.o build/src/internet/test/ipv4-packet-info-tag-test-suite.cc.3.o build/src/internet/test/ipv4-raw-test.cc.3.o build/src/internet/test/ipv4-header-test.cc.3.o build/src/internet/test/ipv4-fragmentation-test.cc.3.o build/src/internet/test/error-channel.cc.3.o build/src/internet/test/error-net-device.cc.3.o build/src/internet/test/ipv4-test.cc.3.o build/src/internet/test/ipv6-extension-header-test-suite.cc.3.o build/src/internet/test/ipv6-list-routing-test-suite.cc.3.o build/src/internet/test/ipv6-packet-info-tag-test-suite.cc.3.o build/src/internet/test/ipv6-test.cc.3.o build/src/internet/test/tcp-test.cc.3.o build/src/internet/test/udp-test.cc.3.o build/src/internet/test/ipv6-address-generator-test-suite.cc.3.o build/src/internet/test/ipv6-dual-stack-test-suite.cc.3.o build/src/internet/test/ipv6-fragmentation-test.cc.3.o build/src/internet/test/ipv6-address-helper-test-suite.cc.3.o -> build/libns3.18-internet-test-debug.so
+[1563/1608] cxxshlib: build/src/energy/model/wifi-radio-energy-model.cc.1.o build/src/energy/model/energy-source.cc.1.o build/src/energy/model/basic-energy-source.cc.1.o build/src/energy/model/li-ion-energy-source.cc.1.o build/src/energy/model/rv-battery-model.cc.1.o build/src/energy/model/device-energy-model.cc.1.o build/src/energy/model/device-energy-model-container.cc.1.o build/src/energy/model/simple-device-energy-model.cc.1.o build/src/energy/helper/energy-source-container.cc.1.o build/src/energy/helper/energy-model-helper.cc.1.o build/src/energy/helper/basic-energy-source-helper.cc.1.o build/src/energy/helper/wifi-radio-energy-model-helper.cc.1.o build/src/energy/helper/rv-battery-model-helper.cc.1.o -> build/libns3.18-energy-debug.so
+[1564/1608] cxxshlib: build/src/flow-monitor/model/flow-monitor.cc.1.o build/src/flow-monitor/model/flow-classifier.cc.1.o build/src/flow-monitor/model/flow-probe.cc.1.o build/src/flow-monitor/model/ipv4-flow-classifier.cc.1.o build/src/flow-monitor/model/ipv4-flow-probe.cc.1.o build/src/flow-monitor/model/histogram.cc.1.o build/src/flow-monitor/helper/flow-monitor-helper.cc.1.o -> build/libns3.18-flow-monitor-debug.so
+[1566/1608] cxxshlib: build/src/virtual-net-device/model/virtual-net-device.cc.1.o -> build/libns3.18-virtual-net-device-debug.so
+[1566/1608] cxxshlib: build/src/tap-bridge/model/tap-bridge.cc.1.o build/src/tap-bridge/model/tap-encode-decode.cc.1.o build/src/tap-bridge/helper/tap-bridge-helper.cc.1.o -> build/libns3.18-tap-bridge-debug.so
+[1567/1608] cxxshlib: build/src/nix-vector-routing/model/ipv4-nix-vector-routing.cc.1.o build/src/nix-vector-routing/helper/ipv4-nix-vector-helper.cc.1.o -> build/libns3.18-nix-vector-routing-debug.so
+[1568/1608] cxxshlib: build/src/flow-monitor/test/histogram-test-suite.cc.3.o -> build/libns3.18-flow-monitor-test-debug.so
+[1570/1608] cxxshlib: build/src/uan/model/uan-channel.cc.1.o build/src/uan/model/uan-phy-gen.cc.1.o build/src/uan/model/uan-mac.cc.1.o build/src/uan/model/uan-transducer.cc.1.o build/src/uan/model/uan-transducer-hd.cc.1.o build/src/uan/model/uan-address.cc.1.o build/src/uan/model/uan-net-device.cc.1.o build/src/uan/model/uan-tx-mode.cc.1.o build/src/uan/model/uan-prop-model.cc.1.o build/src/uan/model/uan-prop-model-ideal.cc.1.o build/src/uan/model/uan-mac-aloha.cc.1.o build/src/uan/model/uan-header-common.cc.1.o build/src/uan/model/uan-noise-model-default.cc.1.o build/src/uan/model/uan-mac-cw.cc.1.o build/src/uan/model/uan-prop-model-thorp.cc.1.o build/src/uan/model/uan-phy-dual.cc.1.o build/src/uan/model/uan-header-rc.cc.1.o build/src/uan/model/uan-mac-rc.cc.1.o build/src/uan/model/uan-mac-rc-gw.cc.1.o build/src/uan/model/uan-phy.cc.1.o build/src/uan/model/uan-noise-model.cc.1.o build/src/uan/model/acoustic-modem-energy-model.cc.1.o build/src/uan/helper/uan-helper.cc.1.o build/src/uan/helper/acoustic-modem-energy-model-helper.cc.1.o -> build/libns3.18-uan-debug.so
+[1570/1608] cxxshlib: build/src/energy/test/basic-energy-model-test.cc.3.o build/src/energy/test/rv-battery-model-test.cc.3.o build/src/energy/test/li-ion-energy-source-test.cc.3.o -> build/libns3.18-energy-test-debug.so
+[1571/1608] cxxshlib: build/src/applications/model/bulk-send-application.cc.1.o build/src/applications/model/onoff-application.cc.1.o build/src/applications/model/packet-sink.cc.1.o build/src/applications/model/ping6.cc.1.o build/src/applications/model/radvd.cc.1.o build/src/applications/model/radvd-interface.cc.1.o build/src/applications/model/radvd-prefix.cc.1.o build/src/applications/model/udp-client.cc.1.o build/src/applications/model/udp-server.cc.1.o build/src/applications/model/udp-trace-client.cc.1.o build/src/applications/model/packet-loss-counter.cc.1.o build/src/applications/model/udp-echo-client.cc.1.o build/src/applications/model/udp-echo-server.cc.1.o build/src/applications/model/v4ping.cc.1.o build/src/applications/helper/bulk-send-helper.cc.1.o build/src/applications/helper/on-off-helper.cc.1.o build/src/applications/helper/packet-sink-helper.cc.1.o build/src/applications/helper/ping6-helper.cc.1.o build/src/applications/helper/udp-client-server-helper.cc.1.o build/src/applications/helper/udp-echo-helper.cc.1.o build/src/applications/helper/v4ping-helper.cc.1.o build/src/applications/model/rdma-client.cc.1.o build/src/applications/helper/rdma-client-helper.cc.1.o -> build/libns3.18-applications-debug.so
+[1572/1608] cxxshlib: build/src/point-to-point/test/point-to-point-test.cc.3.o -> build/libns3.18-point-to-point-test-debug.so
+[1573/1608] cxxshlib: build/src/uan/test/uan-test.cc.3.o build/src/uan/test/uan-energy-model-test.cc.3.o -> build/libns3.18-uan-test-debug.so
+[1575/1608] cxxshlib: build/src/applications/test/udp-client-server-test.cc.3.o -> build/libns3.18-applications-test-debug.so
+[1575/1608] cxxshlib: build/src/spectrum/model/spectrum-model.cc.1.o build/src/spectrum/model/spectrum-value.cc.1.o build/src/spectrum/model/spectrum-converter.cc.1.o build/src/spectrum/model/spectrum-signal-parameters.cc.1.o build/src/spectrum/model/spectrum-propagation-loss-model.cc.1.o build/src/spectrum/model/friis-spectrum-propagation-loss.cc.1.o build/src/spectrum/model/constant-spectrum-propagation-loss.cc.1.o build/src/spectrum/model/spectrum-phy.cc.1.o build/src/spectrum/model/spectrum-channel.cc.1.o build/src/spectrum/model/single-model-spectrum-channel.cc.1.o build/src/spectrum/model/multi-model-spectrum-channel.cc.1.o build/src/spectrum/model/spectrum-interference.cc.1.o build/src/spectrum/model/spectrum-error-model.cc.1.o build/src/spectrum/model/spectrum-model-ism2400MHz-res1MHz.cc.1.o build/src/spectrum/model/spectrum-model-300kHz-300GHz-log.cc.1.o build/src/spectrum/model/wifi-spectrum-value-helper.cc.1.o build/src/spectrum/model/waveform-generator.cc.1.o build/src/spectrum/model/spectrum-analyzer.cc.1.o build/src/spectrum/model/aloha-noack-mac-header.cc.1.o build/src/spectrum/model/aloha-noack-net-device.cc.1.o build/src/spectrum/model/half-duplex-ideal-phy.cc.1.o build/src/spectrum/model/half-duplex-ideal-phy-signal-parameters.cc.1.o build/src/spectrum/model/non-communicating-net-device.cc.1.o build/src/spectrum/model/microwave-oven-spectrum-value-helper.cc.1.o build/src/spectrum/helper/spectrum-helper.cc.1.o build/src/spectrum/helper/adhoc-aloha-noack-ideal-phy-helper.cc.1.o build/src/spectrum/helper/waveform-generator-helper.cc.1.o build/src/spectrum/helper/spectrum-analyzer-helper.cc.1.o -> build/libns3.18-spectrum-debug.so
+[1576/1608] cxxshlib: build/src/csma/model/backoff.cc.1.o build/src/csma/model/csma-net-device.cc.1.o build/src/csma/model/csma-channel.cc.1.o build/src/csma/helper/csma-helper.cc.1.o -> build/libns3.18-csma-debug.so
+[1577/1608] cxxshlib: build/src/mesh/model/mesh-information-element-vector.cc.1.o build/src/mesh/model/mesh-point-device.cc.1.o build/src/mesh/model/mesh-l2-routing-protocol.cc.1.o build/src/mesh/model/mesh-wifi-beacon.cc.1.o build/src/mesh/model/mesh-wifi-interface-mac.cc.1.o build/src/mesh/model/dot11s/ie-dot11s-beacon-timing.cc.1.o build/src/mesh/model/dot11s/ie-dot11s-configuration.cc.1.o build/src/mesh/model/dot11s/ie-dot11s-id.cc.1.o build/src/mesh/model/dot11s/ie-dot11s-peer-management.cc.1.o build/src/mesh/model/dot11s/ie-dot11s-preq.cc.1.o build/src/mesh/model/dot11s/ie-dot11s-prep.cc.1.o build/src/mesh/model/dot11s/ie-dot11s-perr.cc.1.o build/src/mesh/model/dot11s/ie-dot11s-rann.cc.1.o build/src/mesh/model/dot11s/ie-dot11s-peering-protocol.cc.1.o build/src/mesh/model/dot11s/ie-dot11s-metric-report.cc.1.o build/src/mesh/model/dot11s/dot11s-mac-header.cc.1.o build/src/mesh/model/dot11s/peer-link-frame.cc.1.o build/src/mesh/model/dot11s/peer-link.cc.1.o build/src/mesh/model/dot11s/peer-management-protocol-mac.cc.1.o build/src/mesh/model/dot11s/peer-management-protocol.cc.1.o build/src/mesh/model/dot11s/hwmp-tag.cc.1.o build/src/mesh/model/dot11s/hwmp-rtable.cc.1.o build/src/mesh/model/dot11s/hwmp-protocol-mac.cc.1.o build/src/mesh/model/dot11s/hwmp-protocol.cc.1.o build/src/mesh/model/dot11s/airtime-metric.cc.1.o build/src/mesh/model/flame/flame-header.cc.1.o build/src/mesh/model/flame/flame-rtable.cc.1.o build/src/mesh/model/flame/flame-protocol-mac.cc.1.o build/src/mesh/model/flame/flame-protocol.cc.1.o build/src/mesh/helper/mesh-helper.cc.1.o build/src/mesh/helper/dot11s/dot11s-installer.cc.1.o build/src/mesh/helper/flame/flame-installer.cc.1.o -> build/libns3.18-mesh-debug.so
+[1578/1608] cxxshlib: build/src/wimax/model/cid.cc.1.o build/src/wimax/model/cid-factory.cc.1.o build/src/wimax/model/wimax-net-device.cc.1.o build/src/wimax/model/bs-net-device.cc.1.o build/src/wimax/model/ss-net-device.cc.1.o build/src/wimax/model/wimax-mac-header.cc.1.o build/src/wimax/model/wimax-phy.cc.1.o build/src/wimax/model/wimax-channel.cc.1.o build/src/wimax/model/ofdm-downlink-frame-prefix.cc.1.o build/src/wimax/model/wimax-connection.cc.1.o build/src/wimax/model/ss-record.cc.1.o build/src/wimax/model/mac-messages.cc.1.o build/src/wimax/model/dl-mac-messages.cc.1.o build/src/wimax/model/ul-mac-messages.cc.1.o build/src/wimax/model/simple-ofdm-wimax-phy.cc.1.o build/src/wimax/model/simple-ofdm-wimax-channel.cc.1.o build/src/wimax/model/send-params.cc.1.o build/src/wimax/model/ss-manager.cc.1.o build/src/wimax/model/connection-manager.cc.1.o build/src/wimax/model/bs-uplink-scheduler.cc.1.o build/src/wimax/model/bs-uplink-scheduler-simple.cc.1.o build/src/wimax/model/bs-uplink-scheduler-mbqos.cc.1.o build/src/wimax/model/bs-uplink-scheduler-rtps.cc.1.o build/src/wimax/model/bs-scheduler.cc.1.o build/src/wimax/model/bs-scheduler-simple.cc.1.o build/src/wimax/model/bs-scheduler-rtps.cc.1.o build/src/wimax/model/wimax-mac-queue.cc.1.o build/src/wimax/model/burst-profile-manager.cc.1.o build/src/wimax/model/ss-scheduler.cc.1.o build/src/wimax/model/service-flow.cc.1.o build/src/wimax/model/service-flow-manager.cc.1.o build/src/wimax/model/service-flow-record.cc.1.o build/src/wimax/model/ss-link-manager.cc.1.o build/src/wimax/model/bs-link-manager.cc.1.o build/src/wimax/model/bandwidth-manager.cc.1.o build/src/wimax/model/crc8.cc.1.o build/src/wimax/model/ul-job.cc.1.o build/src/wimax/model/snr-to-block-error-rate-record.cc.1.o build/src/wimax/model/snr-to-block-error-rate-manager.cc.1.o build/src/wimax/model/simple-ofdm-send-param.cc.1.o build/src/wimax/model/ss-service-flow-manager.cc.1.o build/src/wimax/model/bs-service-flow-manager.cc.1.o build/src/wimax/model/ipcs-classifier.cc.1.o build/src/wimax/model/ipcs-classifier-record.cc.1.o build/src/wimax/model/wimax-tlv.cc.1.o build/src/wimax/model/cs-parameters.cc.1.o build/src/wimax/model/wimax-mac-to-mac-header.cc.1.o build/src/wimax/helper/wimax-helper.cc.1.o -> build/libns3.18-wimax-debug.so
+[1579/1608] cxxshlib: build/src/olsr/model/olsr-header.cc.1.o build/src/olsr/model/olsr-state.cc.1.o build/src/olsr/model/olsr-routing-protocol.cc.1.o build/src/olsr/helper/olsr-helper.cc.1.o -> build/libns3.18-olsr-debug.so
+[1580/1608] cxxshlib: build/src/olsr/test/bug780-test.cc.3.o build/src/olsr/test/hello-regression-test.cc.3.o build/src/olsr/test/olsr-header-test-suite.cc.3.o build/src/olsr/test/regression-test-suite.cc.3.o build/src/olsr/test/olsr-routing-protocol-test-suite.cc.3.o build/src/olsr/test/tc-regression-test.cc.3.o -> build/libns3.18-olsr-test-debug.so
+[1582/1608] cxxshlib: build/src/spectrum/test/spectrum-interference-test.cc.3.o build/src/spectrum/test/spectrum-value-test.cc.3.o build/src/spectrum/test/spectrum-ideal-phy-test.cc.3.o -> build/libns3.18-spectrum-test-debug.so
+[1582/1608] cxxshlib: build/src/lte/model/lte-common.cc.1.o build/src/lte/model/lte-spectrum-phy.cc.1.o build/src/lte/model/lte-spectrum-signal-parameters.cc.1.o build/src/lte/model/lte-phy.cc.1.o build/src/lte/model/lte-enb-phy.cc.1.o build/src/lte/model/lte-ue-phy.cc.1.o build/src/lte/model/lte-spectrum-value-helper.cc.1.o build/src/lte/model/lte-amc.cc.1.o build/src/lte/model/lte-enb-rrc.cc.1.o build/src/lte/model/lte-ue-rrc.cc.1.o build/src/lte/model/lte-rlc-sap.cc.1.o build/src/lte/model/lte-rlc.cc.1.o build/src/lte/model/lte-rlc-sequence-number.cc.1.o build/src/lte/model/lte-rlc-header.cc.1.o build/src/lte/model/lte-rlc-am-header.cc.1.o build/src/lte/model/lte-rlc-um.cc.1.o build/src/lte/model/lte-rlc-am.cc.1.o build/src/lte/model/lte-rlc-tag.cc.1.o build/src/lte/model/lte-rlc-sdu-status-tag.cc.1.o build/src/lte/model/lte-pdcp-sap.cc.1.o build/src/lte/model/lte-pdcp.cc.1.o build/src/lte/model/lte-pdcp-header.cc.1.o build/src/lte/model/lte-pdcp-tag.cc.1.o build/src/lte/model/eps-bearer.cc.1.o build/src/lte/model/lte-radio-bearer-info.cc.1.o build/src/lte/model/lte-net-device.cc.1.o build/src/lte/model/lte-enb-net-device.cc.1.o build/src/lte/model/lte-ue-net-device.cc.1.o build/src/lte/model/ideal-control-messages.cc.1.o build/src/lte/helper/lte-helper.cc.1.o build/src/lte/helper/lte-stats-calculator.cc.1.o build/src/lte/helper/epc-helper.cc.1.o build/src/lte/helper/radio-bearer-stats-calculator.cc.1.o build/src/lte/helper/mac-stats-calculator.cc.1.o build/src/lte/helper/radio-environment-map-helper.cc.1.o build/src/lte/helper/lte-hex-grid-enb-topology-helper.cc.1.o build/src/lte/model/rem-spectrum-phy.cc.1.o build/src/lte/model/ff-mac-csched-sap.cc.1.o build/src/lte/model/ff-mac-sched-sap.cc.1.o build/src/lte/model/lte-mac-sap.cc.1.o build/src/lte/model/ff-mac-scheduler.cc.1.o build/src/lte/model/lte-enb-cmac-sap.cc.1.o build/src/lte/model/lte-ue-cmac-sap.cc.1.o build/src/lte/model/rr-ff-mac-scheduler.cc.1.o build/src/lte/model/lte-enb-mac.cc.1.o build/src/lte/model/lte-ue-mac.cc.1.o build/src/lte/model/lte-radio-bearer-tag.cc.1.o build/src/lte/model/lte-phy-tag.cc.1.o build/src/lte/model/lte-enb-phy-sap.cc.1.o build/src/lte/model/lte-ue-phy-sap.cc.1.o build/src/lte/model/lte-interference.cc.1.o build/src/lte/model/lte-sinr-chunk-processor.cc.1.o build/src/lte/model/pf-ff-mac-scheduler.cc.1.o build/src/lte/model/epc-gtpu-header.cc.1.o build/src/lte/model/trace-fading-loss-model.cc.1.o build/src/lte/model/epc-enb-application.cc.1.o build/src/lte/model/epc-sgw-pgw-application.cc.1.o build/src/lte/model/epc-tft.cc.1.o build/src/lte/model/epc-tft-classifier.cc.1.o build/src/lte/model/lte-mi-error-model.cc.1.o -> build/libns3.18-lte-debug.so
+[1583/1608] cxxshlib: build/src/dsdv/model/dsdv-rtable.cc.1.o build/src/dsdv/model/dsdv-packet-queue.cc.1.o build/src/dsdv/model/dsdv-packet.cc.1.o build/src/dsdv/model/dsdv-routing-protocol.cc.1.o build/src/dsdv/helper/dsdv-helper.cc.1.o -> build/libns3.18-dsdv-debug.so
+[1584/1608] cxxshlib: build/src/mesh/test/mesh-information-element-vector-test-suite.cc.3.o build/src/mesh/test/dot11s/dot11s-test-suite.cc.3.o build/src/mesh/test/dot11s/pmp-regression.cc.3.o build/src/mesh/test/dot11s/hwmp-reactive-regression.cc.3.o build/src/mesh/test/dot11s/hwmp-proactive-regression.cc.3.o build/src/mesh/test/dot11s/hwmp-simplest-regression.cc.3.o build/src/mesh/test/dot11s/hwmp-target-flags-regression.cc.3.o build/src/mesh/test/dot11s/regression.cc.3.o build/src/mesh/test/flame/flame-test-suite.cc.3.o build/src/mesh/test/flame/flame-regression.cc.3.o build/src/mesh/test/flame/regression.cc.3.o -> build/libns3.18-mesh-test-debug.so
+[1586/1608] cxxshlib: build/src/aodv/model/aodv-id-cache.cc.1.o build/src/aodv/model/aodv-dpd.cc.1.o build/src/aodv/model/aodv-rtable.cc.1.o build/src/aodv/model/aodv-rqueue.cc.1.o build/src/aodv/model/aodv-packet.cc.1.o build/src/aodv/model/aodv-neighbor.cc.1.o build/src/aodv/model/aodv-routing-protocol.cc.1.o build/src/aodv/helper/aodv-helper.cc.1.o -> build/libns3.18-aodv-debug.so
+[1586/1608] cxxshlib: build/src/dsr/model/dsr-routing.cc.1.o build/src/dsr/model/dsr-options.cc.1.o build/src/dsr/model/dsr-fs-header.cc.1.o build/src/dsr/model/dsr-option-header.cc.1.o build/src/dsr/model/dsr-maintain-buff.cc.1.o build/src/dsr/model/dsr-rsendbuff.cc.1.o build/src/dsr/model/dsr-rcache.cc.1.o build/src/dsr/model/dsr-rreq-table.cc.1.o build/src/dsr/model/dsr-gratuitous-reply-table.cc.1.o build/src/dsr/model/dsr-errorbuff.cc.1.o build/src/dsr/model/dsr-network-queue.cc.1.o build/src/dsr/helper/dsr-helper.cc.1.o build/src/dsr/helper/dsr-main-helper.cc.1.o -> build/libns3.18-dsr-debug.so
+[1587/1608] cxxshlib: build/src/dsdv/test/dsdv-testcase.cc.3.o -> build/libns3.18-dsdv-test-debug.so
+[1588/1608] cxxshlib: build/src/aodv/test/aodv-id-cache-test-suite.cc.3.o build/src/aodv/test/aodv-test-suite.cc.3.o build/src/aodv/test/aodv-regression.cc.3.o build/src/aodv/test/bug-772.cc.3.o build/src/aodv/test/loopback.cc.3.o -> build/libns3.18-aodv-test-debug.so
+[1589/1608] cxxshlib: build/src/wimax/test/wimax-tlv-test.cc.3.o build/src/wimax/test/mac-messages-test.cc.3.o build/src/wimax/test/wimax-service-flow-test.cc.3.o build/src/wimax/test/ss-mac-test.cc.3.o build/src/wimax/test/phy-test.cc.3.o build/src/wimax/test/qos-test.cc.3.o build/src/wimax/test/wimax-fragmentation-test.cc.3.o -> build/libns3.18-wimax-test-debug.so
+[1590/1608] cxxshlib: build/src/dsr/test/dsr-test-suite.cc.3.o -> build/libns3.18-dsr-test-debug.so
+[1591/1608] cxxshlib: build/src/netanim/model/animation-interface.cc.1.o build/src/netanim/helper/animation-interface-helper.cc.1.o -> build/libns3.18-netanim-debug.so
+[1592/1608] cxxshlib: build/src/lte/test/lte-test-downlink-sinr.cc.3.o build/src/lte/test/lte-test-uplink-sinr.cc.3.o build/src/lte/test/lte-test-link-adaptation.cc.3.o build/src/lte/test/lte-test-interference.cc.3.o build/src/lte/test/lte-test-sinr-chunk-processor.cc.3.o build/src/lte/test/lte-test-ue-phy.cc.3.o build/src/lte/test/lte-test-rr-ff-mac-scheduler.cc.3.o build/src/lte/test/lte-test-pf-ff-mac-scheduler.cc.3.o build/src/lte/test/lte-test-earfcn.cc.3.o build/src/lte/test/lte-test-spectrum-value-helper.cc.3.o build/src/lte/test/lte-test-pathloss-model.cc.3.o build/src/lte/test/lte-test-entities.cc.3.o build/src/lte/test/lte-simple-helper.cc.3.o build/src/lte/test/lte-simple-net-device.cc.3.o build/src/lte/test/lte-test-rlc-um-transmitter.cc.3.o build/src/lte/test/lte-test-rlc-am-transmitter.cc.3.o build/src/lte/test/lte-test-rlc-um-e2e.cc.3.o build/src/lte/test/lte-test-rlc-am-e2e.cc.3.o build/src/lte/test/epc-test-gtpu.cc.3.o build/src/lte/test/test-epc-tft-classifier.cc.3.o build/src/lte/test/epc-test-s1u-downlink.cc.3.o build/src/lte/test/epc-test-s1u-uplink.cc.3.o build/src/lte/test/test-lte-epc-e2e-data.cc.3.o build/src/lte/test/test-lte-antenna.cc.3.o build/src/lte/test/lte-test-phy-error-model.cc.3.o build/src/lte/test/lte-test-mimo.cc.3.o -> build/libns3.18-lte-test-debug.so
+[1593/1608] cxxshlib: build/src/csma-layout/model/csma-star-helper.cc.1.o -> build/libns3.18-csma-layout-debug.so
+[1595/1608] cxxshlib: build/src/netanim/test/netanim-test.cc.3.o -> build/libns3.18-netanim-test-debug.so
+[1595/1608] cxxshlib: build/src/point-to-point-layout/model/point-to-point-dumbbell.cc.1.o build/src/point-to-point-layout/model/point-to-point-grid.cc.1.o build/src/point-to-point-layout/model/point-to-point-star.cc.1.o -> build/libns3.18-point-to-point-layout-debug.so
+[1596/1608] cxxshlib:  -> build/libns3.18-test-debug.so
+[1597/1608] cxxshlib: build/src/test/csma-system-test-suite.cc.4.o build/src/test/global-routing-test-suite.cc.4.o build/src/test/static-routing-test-suite.cc.4.o build/src/test/error-model-test-suite.cc.4.o build/src/test/mobility-test-suite.cc.4.o build/src/test/ns3wifi/wifi-interference-test-suite.cc.4.o build/src/test/ns3wifi/wifi-msdu-aggregator-test-suite.cc.4.o build/src/test/ns3tcp/ns3tcp-cwnd-test-suite.cc.4.o build/src/test/ns3tcp/ns3tcp-interop-test-suite.cc.4.o build/src/test/ns3tcp/ns3tcp-loss-test-suite.cc.4.o build/src/test/ns3tcp/ns3tcp-no-delay-test-suite.cc.4.o build/src/test/ns3tcp/ns3tcp-socket-test-suite.cc.4.o build/src/test/ns3tcp/ns3tcp-state-test-suite.cc.4.o build/src/test/ns3tcp/nsctcp-loss-test-suite.cc.4.o build/src/test/ns3tcp/ns3tcp-socket-writer.cc.4.o -> build/libns3.18-test-test-debug.so
+[1599/1608] cxxprogram: build/scratch/subdir/scratch-simulator-subdir.cc.3.o -> build/scratch/subdir/subdir
+[1599/1608] cxxprogram: build/scratch/third.cc.1.o -> build/scratch/third
+[1600/1608] cxxprogram: build/scratch/scratch-simulator.cc.2.o -> build/scratch/scratch-simulator
+[1601/1608] cxxprogram: build/utils/print-introspected-doxygen.cc.4.o -> build/utils/ns3.18-print-introspected-doxygen-debug
+[1602/1608] cxxprogram: build/utils/test-runner.cc.1.o -> build/utils/ns3.18-test-runner-debug
+[1603/1608] cxx: src/emu/model/emu-sock-creator.cc -> build/src/emu/model/emu-sock-creator.cc.4.o
+[1604/1608] cxx: src/emu/model/emu-encode-decode.cc -> build/src/emu/model/emu-encode-decode.cc.4.o
+[1605/1608] cxxprogram: build/src/emu/model/emu-sock-creator.cc.4.o build/src/emu/model/emu-encode-decode.cc.4.o -> build/src/emu/ns3.18-emu-sock-creator-debug
+[1606/1608] cxx: src/tap-bridge/model/tap-creator.cc -> build/src/tap-bridge/model/tap-creator.cc.4.o
+[1607/1608] cxx: src/tap-bridge/model/tap-encode-decode.cc -> build/src/tap-bridge/model/tap-encode-decode.cc.4.o
+[1608/1608] cxxprogram: build/src/tap-bridge/model/tap-creator.cc.4.o build/src/tap-bridge/model/tap-encode-decode.cc.4.o -> build/src/tap-bridge/ns3.18-tap-creator-debug
+Waf: Leaving directory `/hpcc/simulation/build'
+'build' finished successfully (30.871s)
+
+Modules built:
+antenna                   aodv                      applications             
+bridge                    buildings                 config-store             
+core                      csma                      csma-layout              
+dsdv                      dsr                       emu                      
+energy                    flow-monitor              internet                 
+lte                       mesh                      mobility                 
+mpi                       netanim (no Python)       network                  
+nix-vector-routing        olsr                      point-to-point           
+point-to-point-layout     propagation               spectrum                 
+stats                     tap-bridge                test (no Python)         
+tools                     topology-read             uan                      
+virtual-net-device        wifi                      wimax                    
+
+Modules not built (see ns-3 tutorial for explanation):
+click                     openflow                  visualizer               
+

@@ -1,0 +1,27 @@
+==============================================================================
+Reconfiguration 1 at t = 1002.000 ms -> circuits 2-3 (OCS switching time 50.000 ms)
+==============================================================================
+Stage (ms)                                            NIC 0    NIC 1
+--------------------------------------------------  -------  -------
+New peer                                              NIC 1    NIC 0
+Per-peer link state reused                              yes      yes
+Fault detect (signal lost, link still reported up)   10.119   10.246
+Dark (link down, waiting for light)                 339.881  339.754
+Transceiver                                           5.033    5.016
+NIC PHY lock                                          5.051    4.965
+Auto-negotiation                                      0.000    0.000
+IEEE 802.3 link-up timeouts                           0.000    0.000
+NIC firmware                                          0.000    0.000
+Waiting for the other end                             0.000    0.103
+NIC recovery: signal lost -> link up                360.084  360.084
+RDMA recovery: link up -> data acknowledged           0.002        -
+Total: OCS command -> data acknowledged             360.086        -
+Retransmission timer expiries                             0        0
+Connections failed                                        0        0
+
+==============================================================================
+Reconfiguration 2 at t = 1302.000 ms -> circuits 0-1,2-3 (OCS switching time 50.000 ms)
+==============================================================================
+no NIC lost its circuit
+
+Run totals: abandoned_flows=0, ocs_drops_dark=0, ocs_drops_in_flight=0, qp_errors=0, unfinished_flows=0, wrong_dst_drops=0

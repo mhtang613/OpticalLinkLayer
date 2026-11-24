@@ -1,0 +1,6 @@
+# <time_us> <a>-<b> ...      time 0 is the state at the start of the run
+0        0-1 2-3
+# the 0-1 circuit is cut 2 ms into a transfer; 2-3 is left alone
+1002000  2-3
+# and restored 300 ms later (plus the OCS switching time)
+1302000  0-1 2-3

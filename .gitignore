@@ -1,0 +1,6 @@
+High-Precision-Congestion-Control/simulation/build/
+High-Precision-Congestion-Control/simulation/.waf-*/
+High-Precision-Congestion-Control/simulation/.lock-waf*
+High-Precision-Congestion-Control/simulation/mix/mix.tr
+*.pyc
+.DS_Store

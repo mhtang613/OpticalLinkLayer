@@ -1,0 +1,4 @@
+# <time_us> <a>-<b> ...      time 0 is the state at the start of the run
+0        0-1 2-3
+# one reconfiguration: every NIC is moved to a new peer
+1100000  0-2 1-3

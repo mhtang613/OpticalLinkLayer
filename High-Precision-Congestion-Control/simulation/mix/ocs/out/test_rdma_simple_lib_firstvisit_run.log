@@ -1,0 +1,76 @@
+Waf: Entering directory `/hpcc/simulation/build'
+Waf: Leaving directory `/hpcc/simulation/build'
+'build' finished successfully (0.337s)
+ENABLE_QCN			Yes
+USE_DYNAMIC_PFC_THRESHOLD	Yes
+PACKET_PAYLOAD_SIZE		1000
+TOPOLOGY_FILE			mix/ocs/topology_4host.txt
+TRACE_FILE			mix/trace.txt
+ENABLE_TRACE				0
+CC_MODE		1
+ALPHA_RESUME_INTERVAL		1
+RATE_DECREASE_INTERVAL		4
+CLAMP_TARGET_RATE		No
+RP_TIMER			900
+EWMA_GAIN			0.00390625
+FAST_RECOVERY_TIMES		1
+RATE_AI				50Mb/s
+RATE_HAI			100Mb/s
+MIN_RATE		100Mb/s
+DCTCP_RATE_AI				1000Mb/s
+ERROR_RATE_PER_LINK		0
+L2_CHUNK_SIZE			4000
+L2_ACK_INTERVAL			1
+L2_BACK_TO_ZERO			No
+HAS_WIN		1
+GLOBAL_T		1
+VAR_WIN		0
+FAST_REACT		0
+U_TARGET		0.95
+MI_THRESH		0
+INT_MULTI				1
+MULTI_RATE				0
+SAMPLE_FEEDBACK				0
+RATE_BOUND		1
+ACK_HIGH_PRIO		0
+LINK_DOWN				0 0 0
+KMAX_MAP				 100000000000 1600
+KMIN_MAP				 100000000000 400
+PMAX_MAP				 100000000000 0.2
+BUFFER_SIZE				32
+QLEN_MON_START				2000000000
+QLEN_MON_END				2000000000
+OCS_ENABLE				1
+OCS_PORT_RATE				100Gbps
+OCS_PORT_DELAY				0.001ms
+OCS_SWITCH_TIME_US			50000
+NIC_PROFILE_FILE			mix/ocs/nic_profiles.txt
+RDMA_TIMEOUT				17
+RDMA_RETRY_CNT				7
+RDMA_CONN_SETUP				1
+RDMA_RECONNECT_DELAY_US			50000
+SUSPEND_RESUME				1
+SUSPEND_MODE				lib
+SUSPEND_LIB_CHUNK			1000000
+SUSPEND_GUARD_US			200
+OCS_SCHEDULE_FILE			mix/ocs/schedule_test_rdma_simple.txt
+FLOW_FILE			mix/ocs/flow_test_rdma_simple.txt
+NIC_PROFILE				cx7
+SIMULATOR_STOP_TIME		8
+TRACE_OUTPUT_FILE		mix/ocs/out/test_rdma_simple_lib_firstvisit_tr.txt
+FCT_OUTPUT_FILE		mix/ocs/out/test_rdma_simple_lib_firstvisit_fct.txt
+PFC_OUTPUT_FILE				mix/ocs/out/test_rdma_simple_lib_firstvisit_pfc.txt
+QLEN_MON_FILE				mix/ocs/out/test_rdma_simple_lib_firstvisit_qlen.txt
+LINK_EVENT_FILE				mix/ocs/out/test_rdma_simple_lib_firstvisit_events.txt
+maxRtt=2080 maxBdp=26000
+Running Simulation.
+RdmaHw: node:2 a link down
+RdmaHw: node:0 a link down
+RdmaHw: node:3 a link down
+RdmaHw: node:1 a link down
+RdmaHw: node:2 a link down
+RdmaHw: node:1 a link down
+RdmaHw: node:0 a link down
+RdmaHw: node:3 a link down
+OCS: drops_dark=0 drops_in_flight=0 wrong_dst_drops=0 qp_errors=0 abandoned_flows=0 unfinished_flows=0
+9.215
