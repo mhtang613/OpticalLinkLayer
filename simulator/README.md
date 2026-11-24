@@ -1,12 +1,12 @@
 # OpticalLinkLayer
 
 Simulation work for the proposal *Reconfiguration-Aware Link Layer for Optically
-Switched Data Center Networks* (`Michigan_ReconfigurationAwareLink.pdf`).
+Switched Data Center Networks* (`../Michigan_ReconfigurationAwareLink.pdf`).
 
 We use the [HPCC ns-3 RDMA simulator](https://github.com/alibaba-edu/High-Precision-Congestion-Control)
 as the base. It is built on ns-3.17, which needs GCC 5 and Python 2, so everything
-is built and run inside Docker. The steps below take a fresh checkout to a working
-build and a verified example run.
+is built and run inside Docker. The steps below take a fresh clone of this
+repository to a working build and a verified example run.
 
 ## Prerequisites
 
@@ -15,19 +15,18 @@ build and a verified example run.
   should print server details rather than a connection error. On macOS, start it
   with `open -a Docker`.
 
-All commands below are run from this folder (`OpticalLinkLayer/`) unless stated
+All commands below are run from this folder (`OpticalLinkLayer/simulator/`) unless stated
 otherwise.
 
-## 1. Clone the simulator
+## 1. Get the simulator
 
-Skip this step if `High-Precision-Congestion-Control/` is already present.
+Nothing to do: the simulator is part of this repository, in
+`High-Precision-Congestion-Control/`, with our changes applied. Do not clone
+the upstream repository over it, or those changes are lost.
 
-```sh
-git clone https://github.com/alibaba-edu/High-Precision-Congestion-Control.git
-```
-
-These steps were verified at commit `9f4be2a9ead8a90e8bf732c66bd758c00e58e5be`
-(2021-03-11), the head of `master` at the time of writing.
+It is a copy of upstream commit `9f4be2a9ead8a90e8bf732c66bd758c00e58e5be`
+(2021-03-11) plus our changes. It is not a git submodule, so the upstream
+history is not included.
 
 ## 2. Build the Docker image
 
@@ -165,8 +164,8 @@ docker run --rm -v "$PWD/High-Precision-Congestion-Control":/hpcc hpcc-ns3 \
 ## 8. OCS link-recovery model and tests
 
 Our changes to the simulator add an optical circuit switch, a NIC link state
-machine, and RDMA loss recovery (see `PLAN.md`). They live as uncommitted
-edits inside the `High-Precision-Congestion-Control/` checkout. With none of
+machine, and RDMA loss recovery (see `PLAN.md`). They are committed in this
+repository, inside `High-Precision-Congestion-Control/`. With none of
 the new config keys set, the simulator behaves as before.
 
 Run every scenario and print its per-stage recovery report:
@@ -252,11 +251,13 @@ The RDMA recovery keys:
 
 ## Notes
 
-- **Generated files.** Builds and runs leave untracked files inside the
-  simulator checkout: `simulation/build/` (about 750 MB), `simulation/mix/mix.tr`
+- **Generated files.** Builds and runs leave files inside the simulator
+  folder: `simulation/build/` (about 750 MB), `simulation/mix/mix.tr`
   (about 240 MB per traced run), the generated `config_*`, `fct_*`, `pfc_*`,
   and `qlen_*` files in `simulation/mix/`, and stats files from the unit tests.
-  All of it can be regenerated.
+  All of it can be regenerated. The build folder and `mix.tr` are ignored by
+  git (`../.gitignore`); the scenario outputs in `simulation/mix/ocs/out/` are
+  tracked, so rerunning a scenario shows up as a change.
 - **File ownership.** The container runs as root. On Linux hosts the generated
   files will be owned by root; on Docker Desktop for macOS they are owned by
   your user.

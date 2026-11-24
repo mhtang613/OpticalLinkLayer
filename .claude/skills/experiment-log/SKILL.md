@@ -1,11 +1,11 @@
 ---
 name: experiment-log
-description: Record an experiment as a new entry in LOG.md at the top of the OpticalLinkLayer folder. Use after every simulation or testbed experiment is run, or when the user asks to log, record, or write up results.
+description: Record an experiment as a new entry in simulator/LOG.md in the OpticalLinkLayer folder. Use after every simulation or testbed experiment is run, or when the user asks to log, record, or write up results.
 ---
 
 # Experiment log entry
 
-Every experiment gets one entry in `LOG.md` in the top-level folder. The reader
+Every experiment gets one entry in `simulator/LOG.md`. The reader
 is the user or a collaborator months later, without the conversation: they must
 be able to tell what was run, what came out, how far to trust it, and how to
 run it again.
@@ -13,14 +13,16 @@ run it again.
 ## Before writing
 
 1. **Re-read the outputs.** Take every number from the files the run produced
-   (for the OCS scenarios: `simulation/mix/ocs/out/<scenario>_report.txt`,
+   (for the OCS scenarios: `simulator/High-Precision-Congestion-Control/simulation/mix/ocs/out/<scenario>_report.txt`,
    `_events.txt`, `_fct.txt`). Do not write numbers from memory or from an
    earlier run. If the outputs are stale or missing, rerun first.
 2. **Read the inputs that define the setup** (config, profile, schedule, and
    flow files) so the setup table states what was actually used.
-3. **Record the code version:** the simulator commit (`git -C
-   High-Precision-Congestion-Control rev-parse --short HEAD`) and whether
-   there are uncommitted changes (`git status --short`).
+3. **Record the code version:** this repository's commit (`git rev-parse
+   --short HEAD`, run in the OpticalLinkLayer folder) and whether there are
+   uncommitted changes under `simulator/` (`git status --short`). The
+   simulator is a copy of upstream HPCC commit `9f4be2a` plus our changes and
+   has no git history of its own.
 4. **Read the existing `LOG.md`** to match its format and to see which earlier
    entry this one should be compared with.
 

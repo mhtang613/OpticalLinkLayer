@@ -148,7 +148,7 @@ Notes on these:
 
 ### How to reproduce
 
-From the `OpticalLinkLayer` folder, with Docker running. Steps 1–3 of
+From the `OpticalLinkLayer/simulator` folder, with Docker running. Steps 1–3 of
 `README.md` cover building the image and the simulator.
 
 Run all eight scenarios and print their reports:
@@ -281,7 +281,7 @@ Observations:
 
 ### How to reproduce
 
-From the `OpticalLinkLayer` folder, with Docker running and the simulator
+From the `OpticalLinkLayer/simulator` folder, with Docker running and the simulator
 built (steps 1–3 of `README.md`):
 
 ```sh
@@ -511,7 +511,7 @@ Observations:
 
 ### How to reproduce
 
-From the `OpticalLinkLayer` folder, with Docker running and the simulator
+From the `OpticalLinkLayer/simulator` folder, with Docker running and the simulator
 built (steps 1–3 of `README.md`):
 
 ```sh
