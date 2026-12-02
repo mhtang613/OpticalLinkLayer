@@ -471,6 +471,56 @@ after link-up; "wire" is simulated, the rest are the inputs above):
 Reconfiguration 2 in the suspend scenarios is the peer probe (22.016 µs) plus
 the first data packet and its acknowledgement (2.166 µs): 24.182 µs.
 
+Where the saving on reconfiguration 2 comes from (host 0's connection to
+host 1; in both runs the link to host 1 comes back up at 4373.521 ms).
+
+A connection with unacknowledged data resends only when the receiver tells it
+something (an acknowledgement, or a reply saying a packet was skipped) or when
+its retransmission timer expires. After the cut neither side has anything to
+say: the sender's in-flight packets were lost and its window is full. Standard
+RDMA does not tell a connection about link state, so link-up is not an event
+it reacts to. The timer is the only thing that can restart it.
+
+Without suspend (`none`), 484.578 ms. The timer (536.871 ms period) has been
+running since the last packet went out at about 1.100 s:
+
+| Time after link-up | Step |
+|---|---|
+| −52.296 ms | Sixth timer expiry (at 4321.225 ms). The link is still down, so the resend is lost and a retry is spent (1 left). The timer restarts. |
+| 0 | Link comes up to host 1. The connection is not told and does nothing. |
+| 0 to 484.575 ms | Idle wait for the timer: the rest of the period, 536.871 − 52.296. |
+| 484.575 ms | Seventh timer expiry (at 4858.096 ms, 0 retries left). The connection goes back to its oldest unacknowledged byte and resends. |
+| 484.578 ms | First data packet reaches host 1 and its acknowledgement returns. |
+
+Hosts 2 and 3 get their link 34 ms later and wait 450.436 ms; the timer fires
+at the same instant on all four hosts.
+
+With suspend (`nic`), 0.024 ms. The connection was suspended 120 µs before the
+first teardown, which stopped its timer and left nothing in flight. The host
+agent watches the link and restarts the connection itself:
+
+| Time after link-up | Step |
+|---|---|
+| 0 | Link comes up. The host sends a probe asking who is at the other end. |
+| 11.008 µs | Host 1 has received the probe (1 µs on the wire), handled it (10 µs, an input), and sends its reply. |
+| 22.016 µs | Host 0 has received and handled the reply. The peer is confirmed as host 1 and the suspended connection is resumed from its oldest unacknowledged byte. |
+| 24.182 µs | First data packet reaches host 1 and its acknowledgement returns (2.166 µs). |
+
+| Component | Without suspend | With suspend |
+|---|---|---|
+| Waiting for something to restart the connection | 484.575 ms (timer) | 0 (link-up event) |
+| Confirming the peer | none | 0.022 ms |
+| First data packet and acknowledgement | 0.003 ms | 0.002 ms |
+| **Total** | **484.578 ms** | **0.024 ms** |
+
+- The whole saving is the idle wait for the timer.
+- That wait is not a fixed cost. The timer and the NIC run on separate
+  schedules, so the wait is wherever link-up falls in the 536.871 ms period:
+  anywhere from 0 to 537 ms. Here link-up came 52 ms after an expiry, close
+  to the worst case.
+- The timer wait is simulated. Of the 22 µs probe, 20 µs is the two assumed
+  10 µs handling costs and 2 µs is wire time.
+
 Observations:
 
 - **Reconfiguration 1 costs a connection setup either way.** There is no
