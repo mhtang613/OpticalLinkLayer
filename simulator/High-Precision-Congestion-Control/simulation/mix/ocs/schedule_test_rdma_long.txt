@@ -1,0 +1,7 @@
+# <time_us> <a>-<b> ...      time 0 is the state at the start of the run
+0        0-1 2-3
+# reconfiguration 1: every NIC is moved to a new peer
+1100000  0-2 1-3
+# reconfiguration 2: back to the original peers, late enough that a cut QP
+# without suspend has used its 7 retries and failed (about 5.395 s)
+6000000  0-1 2-3
