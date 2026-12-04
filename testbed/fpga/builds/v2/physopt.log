@@ -1,0 +1,222 @@
+#-----------------------------------------------------------
+# Vivado v2022.1 (64-bit)
+# SW Build 3526262 on Mon Apr 18 15:47:01 MDT 2022
+# IP Build 3524634 on Mon Apr 18 20:55:01 MDT 2022
+# Start of session at: Fri Dec  4 07:14:14 2026
+# Process ID: 525974
+# Current directory: /shared/mhtang/build/opennic-lm/v2-artifacts
+# Command line: vivado -mode batch -nojournal -log physopt.log -source physopt.tcl
+# Log file: /shared/mhtang/build/opennic-lm/v2-artifacts/physopt.log
+# Journal file: 
+# Running On: max-dev-5, OS: Linux, CPU Frequency: 2100.000 MHz, CPU Physical cores: 32, Host memory: 67416 MB
+#-----------------------------------------------------------
+source physopt.tcl
+# open_checkpoint /shared/mhtang/build/opennic-lm/au250/open_nic_shell/open_nic_shell.runs/impl_1/open_nic_shell_routed.dcp
+Command: open_checkpoint /shared/mhtang/build/opennic-lm/au250/open_nic_shell/open_nic_shell.runs/impl_1/open_nic_shell_routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.03 . Memory (MB): peak = 2601.695 ; gain = 5.938 ; free physical = 41096 ; free virtual = 69230
+CRITICAL WARNING: [Board 49-67] The board_part definition was not found for xilinx.com:au250:part0:1.3. This can happen sometimes when you use custom board part. You can resolve this issue by setting 'board.repoPaths' parameter, pointing to the location of custom board files. Valid board_part values can be retrieved with the 'get_board_parts' Tcl command.
+CRITICAL WARNING: [Board 49-67] The board_part definition was not found for xilinx.com:au250:part0:1.3. This can happen sometimes when you use custom board part. You can resolve this issue by setting 'board.repoPaths' parameter, pointing to the location of custom board files. Valid board_part values can be retrieved with the 'get_board_parts' Tcl command.
+INFO: [Device 21-403] Loading part xcu250-figd2104-2L-e
+Netlist sorting complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 3294.047 ; gain = 6.000 ; free physical = 40349 ; free virtual = 68514
+INFO: [Netlist 29-17] Analyzing 9923 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2022.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+WARNING: [Constraints 18-550] Could not create 'IBUF_LOW_PWR' constraint because net 'qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/clk_div_inst/clk_in1' is not directly connected to top level port. Synthesis is ignored for IBUF_LOW_PWR but preserved for implementation.
+WARNING: [Constraints 18-550] Could not create 'IBUF_LOW_PWR' constraint because net 'system_config_inst/clk_wiz_cms_inst/clk_in1' is not directly connected to top level port. Synthesis is ignored for IBUF_LOW_PWR but preserved for implementation.
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Power 33-23] Power model is not available for STARTUP_8SERIES_GEN.STARTUP3_8SERIES_inst
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF Files: Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 6432.488 ; gain = 341.914 ; free physical = 37561 ; free virtual = 65727
+Restored from archive | CPU: 9.860000 secs | Memory: 321.024345 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 6432.488 ; gain = 341.914 ; free physical = 37559 ; free virtual = 65724
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 6432.488 ; gain = 0.000 ; free physical = 37597 ; free virtual = 65763
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1949 instances were transformed.
+  DSP48E1 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 4 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 10 instances
+  LUT6_2 => LUT6_2 (LUT5, LUT6): 79 instances
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 25 instances
+  RAM16X1S => RAM32X1S (RAMS32): 512 instances
+  RAM256X1D => RAM256X1D (MUXF7(x4), MUXF8(x2), RAMD64E(x8)): 7 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 65 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 1104 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 59 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 6 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 70 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 8 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2022.1 (64-bit) build 3526262
+open_checkpoint: Time (s): cpu = 00:01:55 ; elapsed = 00:01:30 . Memory (MB): peak = 6432.488 ; gain = 3842.668 ; free physical = 37597 ; free virtual = 65763
+# phys_opt_design -directive AggressiveExplore
+Command: phys_opt_design -directive AggressiveExplore
+Attempting to get a license for feature 'Implementation' and/or device 'xcu250'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcu250'
+INFO: [Vivado_Tcl 4-241] Physical synthesis in post route mode ( 100.0% nets are fully routed)
+INFO: [Vivado_Tcl 4-137] Directive used for phys_opt_design is: AggressiveExplore
+INFO: [Vivado_Tcl 4-1435] PhysOpt_Tcl_Interface Runtime Before Starting Physical Synthesis Task | CPU: 90.43s |  WALL: 21.60s
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.03 . Memory (MB): peak = 6661.918 ; gain = 1.430 ; free physical = 37224 ; free virtual = 65390
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.110 | TNS=-4.111 | WHS=0.008 | THS=0.000 |
+Phase 1 Physical Synthesis Initialization | Checksum: 1d77624d3
+
+Time (s): cpu = 00:00:50 ; elapsed = 00:00:50 . Memory (MB): peak = 8053.121 ; gain = 1391.203 ; free physical = 36510 ; free virtual = 64676
+
+Phase 2 Critical Path Optimization
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.110 | TNS=-4.111 | WHS=0.008 | THS=0.000 |
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[12].
+Nodegraph reading from file.  Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 8053.121 ; gain = 0.000 ; free physical = 35994 ; free virtual = 64159
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/in_axis_tuser_reg_reg[leb_n_0_][0].
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[65][4]_i_1_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[97][4]_i_3_n_0.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 40 pins.
+INFO: [Physopt 32-952] Improved path group WNS = -0.108. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[85][4]_i_15_n_0.
+INFO: [Physopt 32-952] Improved path group WNS = -0.106. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[353].
+INFO: [Physopt 32-952] Improved path group WNS = -0.103. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[332].
+INFO: [Physopt 32-952] Improved path group WNS = -0.102. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[485].
+INFO: [Physopt 32-952] Improved path group WNS = -0.101. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[364].
+INFO: [Physopt 32-952] Improved path group WNS = -0.099. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array_reg[109]_483[4].
+INFO: [Physopt 32-952] Improved path group WNS = -0.099. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[138].
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[85][4]_i_15_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[59][4]_i_2_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[59][4]_i_5_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[63][4]_i_24_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array_nxt[1]_440[4].
+INFO: [Physopt 32-952] Improved path group WNS = -0.097. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[12].
+INFO: [Physopt 32-952] Improved path group WNS = -0.094. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[52].
+INFO: [Physopt 32-952] Improved path group WNS = -0.089. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[60].
+INFO: [Physopt 32-952] Improved path group WNS = -0.088. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array_reg[105]_421[4].
+INFO: [Physopt 32-952] Improved path group WNS = -0.086. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[266].
+INFO: [Physopt 32-952] Improved path group WNS = -0.086. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[2].
+INFO: [Physopt 32-952] Improved path group WNS = -0.085. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[177].
+INFO: [Physopt 32-952] Improved path group WNS = -0.085. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[8].
+INFO: [Physopt 32-952] Improved path group WNS = -0.083. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array_reg[83]_409[4].
+INFO: [Physopt 32-952] Improved path group WNS = -0.083. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[76].
+INFO: [Physopt 32-952] Improved path group WNS = -0.082. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array_reg[69]_449[1].
+INFO: [Physopt 32-952] Improved path group WNS = -0.082. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[284].
+INFO: [Physopt 32-952] Improved path group WNS = -0.075. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[108].
+INFO: [Physopt 32-952] Improved path group WNS = -0.072. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[297].
+INFO: [Physopt 32-952] Improved path group WNS = -0.071. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[49].
+INFO: [Physopt 32-952] Improved path group WNS = -0.070. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[260].
+INFO: [Physopt 32-952] Improved path group WNS = -0.070. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[258].
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[473].
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/in_axis_tuser_reg_reg[leb_n_0_][0].
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[123][1]_i_1_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[107][1]_i_3_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[87][1]_i_17_n_0.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 48 pins.
+INFO: [Physopt 32-952] Improved path group WNS = -0.069. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[5][1]_i_2_n_0.
+INFO: [Physopt 32-952] Improved path group WNS = -0.061. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[460].
+INFO: [Physopt 32-952] Improved path group WNS = -0.060. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array_reg[70]_450[4].
+INFO: [Physopt 32-952] Improved path group WNS = -0.060. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[334].
+INFO: [Physopt 32-952] Improved path group WNS = -0.059. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[74].
+INFO: [Physopt 32-952] Improved path group WNS = -0.059. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[353].
+INFO: [Physopt 32-952] Improved path group WNS = -0.057. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[485].
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[495].
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[125][7]_i_2_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[125][7]_i_6_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[85][7]_i_11_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[30][7]_i_6_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[62][7]_i_12_n_0.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 54 pins.
+INFO: [Physopt 32-952] Improved path group WNS = -0.057. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[62][7]_i_19_n_0.
+INFO: [Physopt 32-952] Improved path group WNS = -0.055. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[332].
+INFO: [Physopt 32-952] Improved path group WNS = -0.051. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[345].
+INFO: [Physopt 32-952] Improved path group WNS = -0.051. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array_reg[101]_393[1].
+INFO: [Physopt 32-952] Improved path group WNS = -0.051. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array_reg[83]_409[4].
+INFO: [Physopt 32-952] Improved path group WNS = -0.050. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[138].
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/m_axis_h2c_tdata[348].
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[107][4]_i_1_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[107][4]_i_2_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[87][4]_i_13_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[55][4]_i_2_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[55][4]_i_5_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array[63][4]_i_24_n_0.
+INFO: [Physopt 32-953] Path group WNS did not improve. Path group: axis_aclk_0. Processed net: qdma_if[0].qdma_subsystem_inst/qdma_wrapper_inst/qdma_inst/inst/rtl_wrapper_inst/dma_wrapper/dma_top/dma_enable.multq_dma/multq_h2c_st_en.mdma_h2c_inst/h2c_data_aligner/u_st_shifter/gb_array_nxt[43]_427[4].
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.050 | TNS=-1.394 | WHS=0.002 | THS=0.000 |
+Phase 2 Critical Path Optimization | Checksum: 1d77624d3
+
+Time (s): cpu = 00:17:55 ; elapsed = 00:16:35 . Memory (MB): peak = 13017.469 ; gain = 6355.551 ; free physical = 35647 ; free virtual = 63813
+
+Phase 3 Hold Fix Optimization
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.050 | TNS=-1.394 | WHS=0.002 | THS=0.000 |
+INFO: [Physopt 32-66] No high hold slack nets found for hold slack optimization.
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.050 | TNS=-1.394 | WHS=0.002 | THS=0.000 |
+Phase 3 Hold Fix Optimization | Checksum: 1d77624d3
+
+Time (s): cpu = 00:17:58 ; elapsed = 00:16:38 . Memory (MB): peak = 13017.469 ; gain = 6355.551 ; free physical = 35643 ; free virtual = 63809
+INFO: [Physopt 32-715] Performed route finalization on the design.
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 13017.469 ; gain = 0.000 ; free physical = 35630 ; free virtual = 63796
+INFO: [Physopt 32-669] Post Physical Optimization Timing Summary | WNS=-0.050 | TNS=-1.394 | WHS=0.002 | THS=0.000 |
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization   |  WNS Gain (ns)  |  TNS Gain (ns)  |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Critical Path  |          0.060  |          2.717  |            0  |              0  |                    37  |           0  |           1  |  00:15:33  |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Summary of Hold Fix Optimizations
+=================================
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization               |  WHS Gain (ns)  |  THS Gain (ns)  |  Added LUTs  |  Added FFs  |  Optimized Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT1 and ZHOLD Insertion   |          0.000  |          0.000  |           0  |          0  |               0  |           0  |           0  |  00:00:00  |
+|  Total                      |          0.000  |          0.000  |           0  |          0  |               0  |           0  |           0  |  00:00:00  |
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 13017.469 ; gain = 0.000 ; free physical = 35629 ; free virtual = 63795
+Ending Physical Synthesis Task | Checksum: 146be131c
+
+Time (s): cpu = 00:18:10 ; elapsed = 00:16:49 . Memory (MB): peak = 13017.469 ; gain = 6355.551 ; free physical = 35618 ; free virtual = 63784
+INFO: [Common 17-83] Releasing license: Implementation
+82 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+phys_opt_design: Time (s): cpu = 00:19:35 ; elapsed = 00:17:11 . Memory (MB): peak = 13017.469 ; gain = 6584.980 ; free physical = 36891 ; free virtual = 65057
+# report_timing_summary -max_paths 10 -file /shared/mhtang/build/opennic-lm/v2-artifacts/timing_physopt.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+WARNING: [Timing 38-436] There are set_bus_skew constraint(s) in this design. Please run report_bus_skew to ensure that bus skew requirements are met.
+report_timing_summary: Time (s): cpu = 00:00:42 ; elapsed = 00:00:12 . Memory (MB): peak = 13017.469 ; gain = 0.000 ; free physical = 36826 ; free virtual = 64996
+# set wns [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -setup]]
+# set whs [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -hold]]
+# puts "PHYSOPT_WNS=$wns WHS=$whs"
+PHYSOPT_WNS=-0.050 WHS=0.002
+# if {$wns >= 0 && $whs >= 0} {
+#   write_checkpoint -force /shared/mhtang/build/opennic-lm/v2-artifacts/open_nic_shell_physopt.dcp
+#   write_bitstream -force /shared/mhtang/build/opennic-lm/v2-artifacts/open_nic_shell.bit
+#   puts "BITSTREAM_WRITTEN"
+# } else {
+#   write_checkpoint -force /shared/mhtang/build/opennic-lm/v2-artifacts/open_nic_shell_physopt.dcp
+#   puts "TIMING_STILL_FAILS"
+# }
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:27 ; elapsed = 00:00:13 . Memory (MB): peak = 13049.484 ; gain = 32.016 ; free physical = 36213 ; free virtual = 64936
+report_design_analysis: Time (s): cpu = 00:00:23 ; elapsed = 00:00:12 . Memory (MB): peak = 13057.488 ; gain = 8.004 ; free physical = 36194 ; free virtual = 64919
+INFO: [Common 17-1381] The checkpoint '/shared/mhtang/build/opennic-lm/v2-artifacts/open_nic_shell_physopt.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:01:01 ; elapsed = 00:00:38 . Memory (MB): peak = 13057.488 ; gain = 40.020 ; free physical = 36096 ; free virtual = 64949
+TIMING_STILL_FAILS
+INFO: [Common 17-206] Exiting Vivado at Fri Dec  4 07:33:50 2026...
+PHYSOPT_EXIT=0

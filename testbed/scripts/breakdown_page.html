@@ -1,0 +1,191 @@
+<title>FPGA NIC Recovery Breakdown</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single lab-notebook column; three small-multiple panels (one per dark time), then the table. */
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --fg: #141413; --fg2: #52514e; --muted: #8a8984; --rule: #e4e3df; --grid: #eeede9;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4;
+  --hl: #f1f5fb;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161615; --surface: #1d1d1c; --fg: #f0efec; --fg2: #c3c2b7; --muted: #8f8e88; --rule: #33332f; --grid: #2a2a27;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --hl: #1f2633; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #161615; --surface: #1d1d1c; --fg: #f0efec; --fg2: #c3c2b7; --muted: #8f8e88; --rule: #33332f; --grid: #2a2a27;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --hl: #1f2633; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 64px; }
+main { max-width: 1040px; margin: 0 auto; display: grid; gap: 28px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+p { margin: 0; max-width: 68ch; color: var(--fg2); }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+header { display: grid; gap: 8px; }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.finding { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; min-width: 0; }
+.finding b { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.finding span { color: var(--fg2); font-size: 13.5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--fg2); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; display: grid; gap: 8px; min-width: 0; }
+.panel .sub { font-size: 13px; color: var(--muted); }
+.chart { overflow-x: auto; }
+svg text { font-family: var(--sans); }
+.row:hover .rowbg { fill: var(--hl); }
+#tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--fg); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 16px rgba(0,0,0,.12); max-width: 300px; z-index: 20; }
+#tip .t { font-weight: 600; margin-bottom: 4px; }
+#tip .r { display: flex; justify-content: space-between; gap: 14px; font-variant-numeric: tabular-nums; }
+#tip i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; }
+table { border-collapse: collapse; font-size: 13px; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 500; color: var(--fg2); background: var(--bg); position: sticky; top: 0; }
+tr.sep td { border-top: 2px solid var(--rule); }
+.notes { display: grid; gap: 10px; }
+.notes li { color: var(--fg2); max-width: 75ch; }
+.notes ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+code { font-family: var(--mono); font-size: 0.92em; }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">Alveo U250 OpenNIC ↔ BlueField-3 · 100G · link cut and restore</div>
+    <h1>Where the FPGA NIC's recovery time goes</h1>
+    <p>Each bar splits one variant's recovery into stages, in ms after the link is restored. Stage lengths are per-stage medians over 20 cuts (as in the proposal's Figure 1). The marker at the end of each bar is the median time until the FPGA host receives its first packet. The default NIC is measured twice: experiment 1 (v1 bitstream) and V0 (v2 bitstream, same build as the variants).</p>
+  </header>
+
+  <section class="findings" id="findings"></section>
+
+  <div class="legend" id="legend"></div>
+  <section id="panels" style="display:grid; gap:16px"></section>
+
+  <section class="notes">
+    <h2>How to read the stages</h2>
+    <ul>
+      <li><b>Wait for BF3 signal</b> is when the BlueField-3 resumes transmitting, estimated at <span id="peer"></span> ms as the median first FEC lock of the variants that lock immediately (V2b, V3a). The FPGA can't shorten it.</li>
+      <li><b>Stuck (CMAC watchdog)</b> is time the FPGA receiver spends wedged after a 100 ms cut, until the CMAC's hidden 750 ms watchdog resets it. It only appears in groups where most runs got stuck; the table gives the count.</li>
+      <li><b>CDR hold</b> is V3b only: the link monitor holds the clock recovery for 300 ms, past the point where the BF3 is back.</li>
+      <li><b>Relock and align</b> runs from the BF3 signal (or watchdog reset) to the FPGA's <code>rx_status</code>: CDR and equalizer adaptation, FEC lock, lane alignment.</li>
+      <li><b>Link up → first packet</b> runs to the first packet counted by the FPGA host. It is mostly the BF3 declaring its own link up and resuming traffic: across variants the first packet lands near 160–180 ms however early the FPGA is ready.</li>
+      <li>The proposal's commodity NICs need about 1,450 ms. The FPGA NIC has no auto-negotiation, 802.3 link-up timers or firmware, so its default already matches only their PHY-lock stage.</li>
+    </ul>
+    <h2>V-all: why the TX hold stopped working</h2>
+    <ul>
+      <li>V-all releases held TX at the FPGA's own link-up (~134 ms). The BF3 drops everything until it brings its own link up, which shows on the FPGA as the first received frame (145–193 ms). Every 10 ms run lost exactly the packets sent before that frame (304–396). Every 100 ms run lost exactly 317, which looks like a fixed queue limit.</li>
+      <li>In V1 the FPGA's link-up (~169 ms) happened to come after the BF3 was ready, so nothing was lost.</li>
+      <li>Fix for the next build: release the hold on the first frame received from the peer (<code>rx_frame_seen</code>), not on <code>rx_status</code>.</li>
+    </ul>
+  </section>
+
+  <section style="display:grid; gap:8px">
+    <h2>All groups</h2>
+    <div class="tablewrap"><table id="tbl"></table></div>
+  </section>
+</main>
+<div id="tip" hidden></div>
+
+<script>
+const DATA = __DATA__;
+const STAGES = [
+  ["peer_wait", "Wait for BF3 signal", "--s1"],
+  ["stuck", "Stuck (CMAC watchdog)", "--s2"],
+  ["cdr_hold", "CDR hold", "--s3"],
+  ["relock", "Relock and align", "--s4"],
+  ["to_host", "Link up → first packet", "--s5"],
+];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const f1 = v => v == null ? "–" : v.toFixed(1);
+document.getElementById("peer").textContent = DATA.peer_est_ms.toFixed(1);
+
+const G = DATA.groups;
+const find = (k, d) => G.find(g => g.key === k && g.dark === d);
+const lu = (k, d) => (find(k, d) || {}).link_up_med;
+const findings = [
+  [`${f1(lu("V0",100))} → ${f1(lu("V2b",100))} ms`, "Link up after a 100 ms cut, default vs 10 ms fast watchdog (V2b). The stuck receiver is gone."],
+  [`${f1(lu("V0",10))} → ${f1(lu("V3a",10))} ms`, "Link up after a 10 ms cut, default vs LPM equalizer (V3a). Relock drops from ~23 ms to ~1.7 ms."],
+  [`${f1(DATA.peer_est_ms)} ms`, "Left for the BF3 to resume its signal. It is now 98% of the FPGA's link-up time."],
+  [`${(find("V1",10)||{}).rev_lost_med ?? "–"} lost`, "FPGA→BF3 packets lost with the TX hold alone (V1, 10 and 100 ms cuts), vs ~330–545 without it. In V-all the FPGA comes up before the BF3, so the held packets are dropped (~320–370 lost)."],
+];
+document.getElementById("findings").innerHTML = findings.map(([b, s]) => `<div class="finding"><b>${b}</b><span>${s}</span></div>`).join("");
+document.getElementById("legend").innerHTML = STAGES.map(([, l, c]) => `<span><i style="background:var(${c})"></i>${l}</span>`).join("")
+  + `<span><svg width="14" height="12" style="vertical-align:-1px;margin-right:6px"><line x1="7" y1="0" x2="7" y2="12" stroke="var(--fg)" stroke-width="2"/></svg>Host first packet (median)</span>`;
+
+const order = ["exp1","V0","V1","V2a","V2b","V3a","V3b","Vall"];
+const tip = document.getElementById("tip");
+function render() {
+  const panels = document.getElementById("panels"); panels.innerHTML = "";
+  const XMAX = 700, W = 960, LBL = 250, RW = 26, GAP = 8, TOP = 8, BOT = 30;
+  for (const dark of [10, 100, 1000]) {
+    const rows = order.map(k => find(k, dark)).filter(Boolean);
+    const H = TOP + rows.length * (RW + GAP) + BOT;
+    const x = v => LBL + (v / XMAX) * (W - LBL - 20);
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:640px" role="img" aria-label="Recovery stages after a ${dark} ms cut">`;
+    for (let t = 0; t <= XMAX; t += 100) {
+      s += `<line x1="${x(t)}" y1="${TOP}" x2="${x(t)}" y2="${H - BOT + 4}" stroke="${css("--grid")}" stroke-width="1"/>`;
+      s += `<text x="${x(t)}" y="${H - BOT + 20}" font-size="12" fill="${css("--muted")}" text-anchor="middle">${t}${t === XMAX ? " ms" : ""}</text>`;
+    }
+    rows.forEach((g, i) => {
+      const y = TOP + i * (RW + GAP);
+      s += `<g class="row" data-k="${g.key}" data-d="${dark}"><rect class="rowbg" x="0" y="${y - GAP/2}" width="${W}" height="${RW + GAP}" fill="transparent"/>`;
+      s += `<text x="0" y="${y + RW/2 + 4}" font-size="13" fill="${css("--fg")}">${g.label.replace(/ \(.*\)$/, "")}</text>`;
+      if (g.stuck_runs && g.stuck_runs < g.n / 2) {}
+      let acc = 0;
+      const segs = STAGES.map(([k,, c]) => [g.stages[k] || 0, c]).filter(([v]) => v > 0.05);
+      segs.forEach(([v, c], j) => {
+        const x0 = x(acc) + (j ? 1 : 0), x1 = x(acc + v) - (j < segs.length - 1 ? 1 : 0);
+        const w = Math.max(1, x1 - x0), last = j === segs.length - 1;
+        s += last
+          ? `<path d="M${x0},${y} h${Math.max(0, w - 4)} a4,4 0 0 1 4,4 v${RW - 8} a4,4 0 0 1 -4,4 h${-Math.max(0, w - 4)} z" fill="${css(c)}"/>`
+          : `<rect x="${x0}" y="${y}" width="${w}" height="${RW}" fill="${css(c)}"/>`;
+        acc += v;
+      });
+      if (g.host_med != null) {
+        const hx = x(g.host_med);
+        s += `<line x1="${hx}" y1="${y - 3}" x2="${hx}" y2="${y + RW + 3}" stroke="${css("--fg")}" stroke-width="2"/>`;
+        s += `<text x="${Math.min(hx + 6, W - 40)}" y="${y + RW/2 + 4}" font-size="12" fill="${css("--fg2")}">${Math.round(g.host_med)}</text>`;
+      }
+      s += `</g>`;
+    });
+    s += `</svg>`;
+    const el = document.createElement("div"); el.className = "panel";
+    el.innerHTML = `<h2>${dark} ms cut</h2><div class="sub">${dark === 100 ? "With the default NIC most 100 ms cuts leave the receiver stuck until the CMAC's 750 ms watchdog." : dark === 1000 ? "The CMAC watchdog fires during the dark period, so the receiver is already reset when the BF3 returns. V1 and V-all were not run at 1000 ms after a TX-hold run wedged the NIC (V1 n=17)." : "Short cut: no watchdog involvement in most runs."}</div><div class="chart">${s}</div>`;
+    panels.appendChild(el);
+  }
+  panels.querySelectorAll(".row").forEach(r => {
+    r.addEventListener("mousemove", e => {
+      const g = find(r.dataset.k, +r.dataset.d);
+      tip.innerHTML = `<div class="t">${g.label} · ${g.dark} ms · mode ${g.mode}</div>`
+        + STAGES.map(([k, l, c]) => `<div class="r"><span><i style="background:var(${c})"></i>${l}</span><span>${f1(g.stages[k])}</span></div>`).join("")
+        + `<div class="r" style="margin-top:4px"><span>Link up, median</span><span>${f1(g.link_up_med)}</span></div>`
+        + `<div class="r"><span>Host first packet, median</span><span>${f1(g.host_med)}</span></div>`
+        + `<div class="r"><span>Stuck runs</span><span>${g.stuck_runs}/${g.n}</span></div>`
+        + `<div class="r"><span>FPGA→BF3 lost</span><span>${g.rev_lost_med ?? "–"}</span></div>`;
+      tip.hidden = false;
+      const tx = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8);
+      const ty = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8);
+      tip.style.left = tx + "px"; tip.style.top = ty + "px";
+    });
+    r.addEventListener("mouseleave", () => tip.hidden = true);
+  });
+}
+render();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+const hdr = ["Variant", "Mode", "Dark ms", "n", "Wait BF3", "Stuck", "CDR hold", "Relock", "→ host", "Link up med (min–max)", "Host 1st pkt med", "Stuck runs", "FPGA→BF3 lost"];
+let t = `<thead><tr>${hdr.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>`;
+let prev = null;
+for (const k of order) for (const d of [10, 100, 1000]) {
+  const g = find(k, d); if (!g) continue;
+  const s = g.stages;
+  t += `<tr class="${prev && prev !== k ? "sep" : ""}"><td>${g.label}</td><td>${g.mode}</td><td>${d}</td><td>${g.n}</td><td>${f1(s.peer_wait)}</td><td>${f1(s.stuck)}</td><td>${f1(s.cdr_hold)}</td><td>${f1(s.relock)}</td><td>${f1(s.to_host)}</td><td>${f1(g.link_up_med)} (${f1(g.link_up_min)}–${f1(g.link_up_max)})</td><td>${f1(g.host_med)}</td><td>${g.stuck_runs}/${g.n}</td><td>${g.rev_lost_med ?? "–"}</td></tr>`;
+  prev = k;
+}
+document.getElementById("tbl").innerHTML = t + "</tbody>";
+</script>

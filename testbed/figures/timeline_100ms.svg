@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 650" width="1400" height="650" font-family="Helvetica, Arial, sans-serif">
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f1f0ec"/><line x1="0" y1="0" x2="0" y2="8" stroke="#9a9994" stroke-width="3"/></pattern></defs>
+<rect width="1400" height="650" fill="#ffffff"/>
+<text x="30.0" y="44.0" font-size="24" fill="#141413" text-anchor="start" font-weight="bold" >One 100 ms cut, traced on the FPGA: default NIC vs. our NIC (V-all)</text>
+<text x="30.0" y="72.0" font-size="15" fill="#52514e" text-anchor="start" font-weight="normal" >Time in ms after the FPGA re-enables its transmitter (circuit restored, t = 0). Events timestamped by the on-FPGA link monitor at 3.1 ns resolution.</text>
+<rect x="30" y="96" width="16" height="16" rx="3" fill="url(#hatch)"/>
+<text x="52.0" y="109.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >Cut: FPGA transmitter off</text>
+<rect x="235.0" y="96" width="16" height="16" rx="3" fill="#2a78d6"/>
+<text x="257.0" y="109.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >Waiting for BF3 signal</text>
+<rect x="420.2" y="96" width="16" height="16" rx="3" fill="#eb6834"/>
+<text x="442.2" y="109.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >Receiver stuck (CMAC watchdog)</text>
+<rect x="658.2" y="96" width="16" height="16" rx="3" fill="#eda100"/>
+<text x="680.2" y="109.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >Relock and align</text>
+<rect x="803.8000000000001" y="96" width="16" height="16" rx="3" fill="#e87ba4"/>
+<text x="825.8" y="109.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >Link up, waiting for BF3 traffic</text>
+<rect x="1055.0" y="96" width="16" height="16" rx="3" fill="#e6e5e0"/>
+<text x="1077.0" y="109.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >Link up, traffic flowing</text>
+<rect x="1253.4" y="103" width="16" height="5" rx="1" fill="#141413"/>
+<text x="1275.4" y="109.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >TX held</text>
+<line x1="237.1" y1="140" x2="237.1" y2="570" stroke="#dcdbd6" stroke-width="1"/>
+<text x="237.1" y="592.0" font-size="13" fill="#8a8984" text-anchor="middle" font-weight="normal" >-100</text>
+<line x1="378.7" y1="140" x2="378.7" y2="570" stroke="#dcdbd6" stroke-width="1"/>
+<text x="378.7" y="592.0" font-size="13" fill="#8a8984" text-anchor="middle" font-weight="normal" >0</text>
+<line x1="520.3" y1="140" x2="520.3" y2="570" stroke="#dcdbd6" stroke-width="1"/>
+<text x="520.3" y="592.0" font-size="13" fill="#8a8984" text-anchor="middle" font-weight="normal" >100</text>
+<line x1="661.9" y1="140" x2="661.9" y2="570" stroke="#dcdbd6" stroke-width="1"/>
+<text x="661.9" y="592.0" font-size="13" fill="#8a8984" text-anchor="middle" font-weight="normal" >200</text>
+<line x1="803.5" y1="140" x2="803.5" y2="570" stroke="#dcdbd6" stroke-width="1"/>
+<text x="803.5" y="592.0" font-size="13" fill="#8a8984" text-anchor="middle" font-weight="normal" >300</text>
+<line x1="945.2" y1="140" x2="945.2" y2="570" stroke="#dcdbd6" stroke-width="1"/>
+<text x="945.2" y="592.0" font-size="13" fill="#8a8984" text-anchor="middle" font-weight="normal" >400</text>
+<line x1="1086.8" y1="140" x2="1086.8" y2="570" stroke="#dcdbd6" stroke-width="1"/>
+<text x="1086.8" y="592.0" font-size="13" fill="#8a8984" text-anchor="middle" font-weight="normal" >500</text>
+<line x1="1228.4" y1="140" x2="1228.4" y2="570" stroke="#dcdbd6" stroke-width="1"/>
+<text x="1228.4" y="592.0" font-size="13" fill="#8a8984" text-anchor="middle" font-weight="normal" >600</text>
+<line x1="1370.0" y1="140" x2="1370.0" y2="570" stroke="#dcdbd6" stroke-width="1"/>
+<text x="1370.0" y="592.0" font-size="13" fill="#8a8984" text-anchor="middle" font-weight="normal" >700</text>
+<text x="1370.0" y="614.0" font-size="13" fill="#8a8984" text-anchor="end" font-weight="normal" >ms after restore</text>
+<line x1="378.7" y1="140" x2="378.7" y2="570" stroke="#141413" stroke-width="1.5"/>
+<text x="384.7" y="152.0" font-size="13" fill="#141413" text-anchor="start" font-weight="bold" >t = 0: restored</text>
+<line x1="567.0" y1="160" x2="567.0" y2="570" stroke="#2a78d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="573.0" y="172.0" font-size="13" fill="#2a78d6" text-anchor="start" font-weight="bold" >BF3 signal lockable ≈ 133 ms (inferred)</text>
+<text x="30.0" y="295.0" font-size="16" fill="#141413" text-anchor="start" font-weight="bold" >Default NIC (V0)</text>
+<text x="30.0" y="314.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="normal" >stock OpenNIC behavior</text>
+<rect x="230.0" y="280" width="7.7" height="34" fill="#e6e5e0"/>
+<rect x="239.7" y="280" width="138.0" height="34" fill="url(#hatch)"/>
+<rect x="379.7" y="280" width="186.3" height="34" fill="#2a78d6"/>
+<rect x="568.0" y="280" width="734.1" height="34" fill="#eb6834"/>
+<rect x="1304.1" y="280" width="1.5" height="34" fill="#eda100"/>
+<rect x="1307.6" y="280" width="1.5" height="34" fill="#e87ba4"/>
+<rect x="1308.9" y="280" width="61.1" height="34" fill="#e6e5e0"/>
+<text x="935.1" y="302.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" >BF3 is back, but the receiver never locks</text>
+<line x1="238.7" y1="228" x2="238.7" y2="280" stroke="#141413" stroke-width="1.2"/>
+<circle cx="238.7" cy="280" r="3.5" fill="#141413"/>
+<text x="244.7" y="203.0" font-size="13.5" fill="#141413" text-anchor="start" font-weight="bold" >RX lost</text>
+<text x="244.7" y="220.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >1.1 ms after cut</text>
+<line x1="1303.1" y1="228" x2="1303.1" y2="280" stroke="#eb6834" stroke-width="1.2"/>
+<circle cx="1303.1" cy="280" r="3.5" fill="#eb6834"/>
+<text x="1297.1" y="203.0" font-size="13.5" fill="#eb6834" text-anchor="end" font-weight="bold" >CMAC watchdog resets RX at 652.8</text>
+<text x="1297.1" y="220.0" font-size="13.5" fill="#52514e" text-anchor="end" font-weight="normal" >751.7 ms after loss · link up 655.2</text>
+<text x="1293.1" y="302.0" font-size="15" fill="#ffffff" text-anchor="end" font-weight="bold" >link up at 655 ms</text>
+<text x="30.0" y="495.0" font-size="16" fill="#141413" text-anchor="start" font-weight="bold" >Our NIC (V-all)</text>
+<text x="30.0" y="514.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="normal" >TX hold + LPM equalizer</text>
+<text x="30.0" y="531.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="normal" >+ RX reset every 10 ms</text>
+<rect x="230.0" y="480" width="7.7" height="34" fill="#e6e5e0"/>
+<rect x="239.7" y="480" width="138.0" height="34" fill="url(#hatch)"/>
+<rect x="379.7" y="480" width="186.5" height="34" fill="#2a78d6"/>
+<rect x="568.2" y="480" width="1.5" height="34" fill="#eda100"/>
+<rect x="570.6" y="480" width="63.4" height="34" fill="#e87ba4"/>
+<rect x="636.0" y="480" width="734.0" height="34" fill="#e6e5e0"/>
+<line x1="252.9" y1="514" x2="252.9" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="267.0" y1="514" x2="267.0" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="281.2" y1="514" x2="281.2" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="295.4" y1="514" x2="295.4" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="309.5" y1="514" x2="309.5" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="323.7" y1="514" x2="323.7" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="337.9" y1="514" x2="337.9" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="352.0" y1="514" x2="352.0" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="366.2" y1="514" x2="366.2" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="380.4" y1="514" x2="380.4" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="394.5" y1="514" x2="394.5" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="408.7" y1="514" x2="408.7" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="422.9" y1="514" x2="422.9" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="437.0" y1="514" x2="437.0" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="451.2" y1="514" x2="451.2" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="465.4" y1="514" x2="465.4" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="479.5" y1="514" x2="479.5" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="493.7" y1="514" x2="493.7" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="507.9" y1="514" x2="507.9" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="522.0" y1="514" x2="522.0" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="536.2" y1="514" x2="536.2" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="550.4" y1="514" x2="550.4" y2="524" stroke="#141413" stroke-width="1.5"/>
+<line x1="564.5" y1="514" x2="564.5" y2="524" stroke="#141413" stroke-width="1.5"/>
+<rect x="237.1" y="468" width="332.5" height="5" rx="1" fill="#141413"/>
+<text x="384.4" y="462.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="normal" >TX held until link up</text>
+<text x="384.4" y="542.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="normal" >▲ 23 RX resets by the link monitor, one every 10 ms until lock</text>
+<line x1="567.2" y1="398" x2="567.2" y2="468" stroke="#141413" stroke-width="1.2"/>
+<circle cx="567.2" cy="468" r="3.5" fill="#141413"/>
+<text x="573.2" y="373.0" font-size="13.5" fill="#141413" text-anchor="start" font-weight="bold" >FEC lock 133.1, link up 134.8</text>
+<text x="573.2" y="390.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >1.8 ms after the BF3 is back</text>
+<line x1="634.5" y1="460" x2="634.5" y2="480" stroke="#141413" stroke-width="1.2"/>
+<circle cx="634.5" cy="480" r="3.5" fill="#141413"/>
+<text x="640.5" y="435.0" font-size="13.5" fill="#141413" text-anchor="start" font-weight="bold" >BF3's first frame 180.6</text>
+<text x="640.5" y="452.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >host first packet 181.0</text>
+<text x="643.0" y="502.0" font-size="15" fill="#141413" text-anchor="start" font-weight="bold" >link up at 135 ms</text>
+<text x="30.0" y="628.0" font-size="12" fill="#8a8984" text-anchor="start" font-weight="normal" >Runs: results/exp2/V0/d100_r6.json and results/exp2/Vall/d100_r17.json (closest to each group's median link-up time, 20 cuts each). v2 bitstream, link 0. BF3 signal time inferred from the variants that lock immediately.</text>
+</svg>

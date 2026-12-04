@@ -1,0 +1,5 @@
+{
+ "peer_est_ms": 133.03176223030303,
+ "definition": "median first RS-FEC AM lock (fec_am_lock_any, ms after restore) over all V2b and V3a runs (results/exp2/V2b, V3a; 120 cuts), from scripts/breakdown.py",
+ "used_as": "dashed 'BF3 signal lockable' line; end of the blue stage in the default-NIC row"
+}

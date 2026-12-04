@@ -1,0 +1,9 @@
+1796351899224124337 cmd down
+1796351899266860930 monitor [2026-12-04T02:38:19.265776] 3: enp1s0f0np0: <BROADCAST,MULTICAST> mtu 1500 qdisc mq state DOWN group default
+1796351899267677400 monitor link/ether e8:9e:49:c8:dc:20 brd ff:ff:ff:ff:ff:ff
+1796351899367873617 cmd up
+1796351899458053859 monitor [2026-12-04T02:38:19.457309] 3: enp1s0f0np0: <NO-CARRIER,BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state DOWN group default
+1796351899459139623 monitor link/ether e8:9e:49:c8:dc:20 brd ff:ff:ff:ff:ff:ff
+1796351899462316837 carrier 1
+1796351900280214584 monitor [2026-12-04T02:38:20.279486] 3: enp1s0f0np0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default
+1796351900280963902 monitor link/ether e8:9e:49:c8:dc:20 brd ff:ff:ff:ff:ff:ff

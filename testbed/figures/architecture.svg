@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="1400" height="860" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52514e"/></marker></defs>
+<rect width="1400" height="860" fill="#ffffff"/>
+<text x="30.0" y="44.0" font-size="24" fill="#141413" text-anchor="start" font-weight="bold" >FPGA NIC architecture: OpenNIC shell with an in-line link monitor</text>
+<text x="30.0" y="72.0" font-size="15" fill="#52514e" text-anchor="start" font-weight="normal" >Every stage of link recovery is our own logic, so each can be timestamped and changed. Blue: added by us. Gray: stock OpenNIC.</text>
+<rect x="30" y="100" width="1340" height="70" rx="8" fill="#f7f7f5" stroke="#8a8984" stroke-width="1.5"/>
+<text x="42.0" y="122.0" font-size="15" fill="#141413" text-anchor="start" font-weight="bold" >Host (VM max-fpga1)</text>
+<text x="42.0" y="141.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >onic driver (netdevs, QDMA queues)   ·   lm.py (AXI-Lite registers via PCIe BAR2)</text>
+<line x1="330" y1="172" x2="330" y2="222" stroke="#52514e" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="342.0" y="202.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="normal" >PCIe Gen3 x16</text>
+<rect x="30" y="225" width="1340" height="470" rx="10" fill="none" stroke="#8a8984" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="46.0" y="250.0" font-size="14" fill="#8a8984" text-anchor="start" font-weight="bold" >Alveo U250 (OpenNIC shell, one of two identical ports shown)</text>
+<rect x="55" y="280" width="210" height="110" rx="8" fill="#f4f4f1" stroke="#8a8984" stroke-width="1.5"/>
+<text x="67.0" y="302.0" font-size="15" fill="#141413" text-anchor="start" font-weight="bold" >QDMA</text>
+<text x="67.0" y="321.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >PCIe DMA, H2C / C2H</text>
+<text x="67.0" y="338.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >250 MHz</text>
+<rect x="300" y="280" width="210" height="110" rx="8" fill="#f4f4f1" stroke="#8a8984" stroke-width="1.5"/>
+<text x="312.0" y="302.0" font-size="15" fill="#141413" text-anchor="start" font-weight="bold" >250 MHz user box</text>
+<text x="312.0" y="321.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >(pass-through)</text>
+<rect x="545" y="280" width="210" height="110" rx="8" fill="#f4f4f1" stroke="#8a8984" stroke-width="1.5"/>
+<text x="557.0" y="302.0" font-size="15" fill="#141413" text-anchor="start" font-weight="bold" >Packet adapter</text>
+<text x="557.0" y="321.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >250 ↔ 322 MHz</text>
+<text x="557.0" y="338.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >buffering</text>
+<rect x="790" y="280" width="170" height="110" rx="8" fill="#eef4fc" stroke="#2a78d6" stroke-width="1.5"/>
+<text x="802.0" y="302.0" font-size="15" fill="#141413" text-anchor="start" font-weight="bold" >TX gate</text>
+<text x="802.0" y="321.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >holds TX between</text>
+<text x="802.0" y="338.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >packets (tx_hold)</text>
+<rect x="995" y="280" width="200" height="110" rx="8" fill="#f4f4f1" stroke="#8a8984" stroke-width="1.5"/>
+<text x="1007.0" y="302.0" font-size="15" fill="#141413" text-anchor="start" font-weight="bold" >CMAC 100G</text>
+<text x="1007.0" y="321.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >MAC + PCS + RS-FEC</text>
+<text x="1007.0" y="338.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >no AN/LT, 322 MHz</text>
+<rect x="1230" y="280" width="120" height="110" rx="8" fill="#f4f4f1" stroke="#8a8984" stroke-width="1.5"/>
+<text x="1242.0" y="302.0" font-size="15" fill="#141413" text-anchor="start" font-weight="bold" >GTY ×4</text>
+<text x="1242.0" y="321.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >25.78 Gb/s</text>
+<text x="1242.0" y="338.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >per lane</text>
+<line x1="267" y1="325" x2="298" y2="325" stroke="#52514e" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<line x1="512" y1="325" x2="543" y2="325" stroke="#52514e" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<line x1="757" y1="325" x2="788" y2="325" stroke="#52514e" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<line x1="962" y1="325" x2="993" y2="325" stroke="#52514e" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<line x1="1197" y1="325" x2="1228" y2="325" stroke="#52514e" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<line x1="1335" y1="392" x2="1335" y2="712" stroke="#52514e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1325.0" y="708.0" font-size="13" fill="#52514e" text-anchor="end" font-weight="normal" >QSFP28 → DAC → BF3</text>
+<rect x="300" y="460" width="895" height="165" rx="8" fill="#eef4fc" stroke="#2a78d6" stroke-width="1.5"/>
+<text x="312.0" y="482.0" font-size="16" fill="#141413" text-anchor="start" font-weight="bold" >Link monitor (new RTL, cmac_clk 322 MHz)</text>
+<text x="316.0" y="512.0" font-size="13" fill="#141413" text-anchor="start" font-weight="bold" >Observe: 24-bit event vector</text>
+<text x="316.0" y="531.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="normal" >  PCS block lock, lane sync, RS-FEC AM lock,</text>
+<text x="316.0" y="550.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="normal" >  lane alignment, rx_aligned / rx_status,</text>
+<text x="316.0" y="569.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="normal" >  local / remote faults, GT reset done,</text>
+<text x="316.0" y="588.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="normal" >  first RX and TX frame, our own control actions</text>
+<text x="760.0" y="512.0" font-size="13" fill="#141413" text-anchor="start" font-weight="bold" >Record: 48-bit timestamp (3.1 ns) on every change</text>
+<text x="760.0" y="531.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="normal" >  into a 4096-entry FIFO, drained by the host</text>
+<text x="760.0" y="550.0" font-size="13" fill="#141413" text-anchor="start" font-weight="bold" >Cut: GT TX inhibit for an exact number of cycles</text>
+<text x="760.0" y="569.0" font-size="13" fill="#141413" text-anchor="start" font-weight="bold" >Control (MODE register, one bitstream):</text>
+<text x="760.0" y="588.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="normal" >  TX hold · CDR hold · LPM equalizer · RX reset · watchdog</text>
+<line x1="1095" y1="392" x2="1095" y2="458" stroke="#2a78d6" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1103.0" y="430.0" font-size="12.5" fill="#2a78d6" text-anchor="start" font-weight="normal" >status taps</text>
+<line x1="1255" y1="500" x2="1255" y2="394" stroke="#2a78d6" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="1197" y1="500" x2="1255" y2="500" stroke="#2a78d6" stroke-width="2"/>
+<text x="1203.0" y="522.0" font-size="12" fill="#2a78d6" text-anchor="start" font-weight="normal" >TX inhibit,</text>
+<text x="1203.0" y="538.0" font-size="12" fill="#2a78d6" text-anchor="start" font-weight="normal" >CDR hold, LPM,</text>
+<text x="1203.0" y="554.0" font-size="12" fill="#2a78d6" text-anchor="start" font-weight="normal" >RX reset</text>
+<line x1="875" y1="458" x2="875" y2="394" stroke="#2a78d6" stroke-width="2" marker-end="url(#ah)"/>
+<text x="883.0" y="430.0" font-size="12.5" fill="#2a78d6" text-anchor="start" font-weight="normal" >tx_hold</text>
+<path d="M300,580 H42 V172" fill="none" stroke="#2a78d6" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<text x="60.0" y="550.0" font-size="12.5" fill="#2a78d6" text-anchor="start" font-weight="normal" >AXI-Lite registers</text>
+<text x="60.0" y="567.0" font-size="12.5" fill="#2a78d6" text-anchor="start" font-weight="normal" >(host BAR2 + 0xA000)</text>
+<text x="30.0" y="725.0" font-size="15" fill="#141413" text-anchor="start" font-weight="bold" >Recovery variants (MODE bits) tested on the same bitstream</text>
+<text x="30.0" y="751.0" font-size="13.5" fill="#141413" text-anchor="start" font-weight="bold" >V0</text>
+<text x="90.0" y="751.0" font-size="13.5" fill="#8a8984" text-anchor="start" font-weight="normal" font-family="Menlo, monospace">0x00</text>
+<text x="150.0" y="751.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >Stock behavior: wait for the CMAC to relock on its own</text>
+<text x="30.0" y="777.0" font-size="13.5" fill="#141413" text-anchor="start" font-weight="bold" >V1</text>
+<text x="90.0" y="777.0" font-size="13.5" fill="#8a8984" text-anchor="start" font-weight="normal" font-family="Menlo, monospace">0x03</text>
+<text x="150.0" y="777.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >Hold TX during the cut and until the link is back (no loss)</text>
+<text x="30.0" y="803.0" font-size="13.5" fill="#141413" text-anchor="start" font-weight="bold" >V2a</text>
+<text x="90.0" y="803.0" font-size="13.5" fill="#8a8984" text-anchor="start" font-weight="normal" font-family="Menlo, monospace">0x10</text>
+<text x="150.0" y="803.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >Reset the RX datapath when the cut ends</text>
+<text x="30.0" y="829.0" font-size="13.5" fill="#141413" text-anchor="start" font-weight="bold" >V2b</text>
+<text x="90.0" y="829.0" font-size="13.5" fill="#8a8984" text-anchor="start" font-weight="normal" font-family="Menlo, monospace">0x40</text>
+<text x="150.0" y="829.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >Fast watchdog: reset RX every 10 ms while down (CMAC's own: ~750 ms)</text>
+<text x="720.0" y="751.0" font-size="13.5" fill="#141413" text-anchor="start" font-weight="bold" >V3a</text>
+<text x="780.0" y="751.0" font-size="13.5" fill="#8a8984" text-anchor="start" font-weight="normal" font-family="Menlo, monospace">0x08</text>
+<text x="840.0" y="751.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >LPM equalizer instead of DFE (adapts faster)</text>
+<text x="720.0" y="777.0" font-size="13.5" fill="#141413" text-anchor="start" font-weight="bold" >V3b</text>
+<text x="780.0" y="777.0" font-size="13.5" fill="#8a8984" text-anchor="start" font-weight="normal" font-family="Menlo, monospace">0x20</text>
+<text x="840.0" y="777.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >Hold the CDR until lock or 300 ms</text>
+<text x="720.0" y="803.0" font-size="13.5" fill="#141413" text-anchor="start" font-weight="bold" >V-all</text>
+<text x="780.0" y="803.0" font-size="13.5" fill="#8a8984" text-anchor="start" font-weight="normal" font-family="Menlo, monospace">0x4B</text>
+<text x="840.0" y="803.0" font-size="13.5" fill="#52514e" text-anchor="start" font-weight="normal" >V1 + V2b + V3a</text>
+</svg>

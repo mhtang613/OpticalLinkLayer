@@ -8,6 +8,60 @@ as the base. It is built on ns-3.17, which needs GCC 5 and Python 2, so everythi
 is built and run inside Docker. The steps below take a fresh clone of this
 repository to a working build and a verified example run.
 
+## Simulation environment
+
+**Simulator.** HPCC, Alibaba's ns-3 RDMA simulator from the HPCC paper
+(SIGCOMM 2019; upstream commit `9f4be2a`, ns-3.17), run in a Docker container
+(`hpcc-ns3`). It models RoCE RDMA NICs with packet-level queues, PFC, and
+congestion control. Our runs use DCQCN (`CC_MODE 1`) and 1000-byte packets.
+
+**Network under test.** Four hosts, each with one 100 Gb/s NIC port, connected
+to a single optical circuit switch (OCS) with 1 µs of delay per OCS port. The
+OCS pairs hosts up:
+
+- it starts as 0–1 and 2–3;
+- it moves to 0–2 and 1–3 at 1.1 s;
+- it returns to 0–1 and 2–3 later (3.0 s in the main runs).
+
+Each reconfiguration takes 50 ms of switching time. Each host sends 200 MB
+flows to its current peer.
+
+**What we added to HPCC.** Section 8 has the details.
+
+- **OCS model.** Circuits are torn down and rebuilt on a schedule. Light is
+  lost during switching, and packets in flight or sent into a dark circuit are
+  dropped.
+- **NIC link recovery.** Each NIC runs a state machine through fault
+  detection, transceiver, PHY lock, link training, and firmware before
+  declaring the link up. Stage times come from a NIC profile (`cx7`). They are
+  placeholders, not testbed measurements.
+- **RDMA loss recovery.** Each queue pair (QP) has a retransmission timer
+  (4.096 µs × 2^timeout), 7 retries, and go-back-N resend. A QP that runs out
+  of retries goes to error.
+- **Connection setup.** The address-resolution and connection-manager
+  handshake is simulated as control packets on the circuit. Per-step host
+  processing times, such as creating a QP, are placeholders taken from
+  published measurements.
+- **The proposal's suspend/resume.**
+  1. The controller warns hosts 200 µs before teardown, and the hosts suspend
+     their QPs.
+  2. At link-up, a host probes to confirm who its new peer is.
+  3. It then resumes the QPs to that peer.
+
+  There are two forms: a per-QP suspend bit in the NIC, and a host library on
+  a commodity NIC.
+
+**What we measure.** For each reconfiguration, we measure two times:
+
+- **NIC recovery:** from the circuit being lost to the link being up.
+- **RDMA recovery:** from the link being up to the first data being
+  acknowledged.
+
+We compare runs with and without suspend/resume at two retransmission
+timeouts: 537 ms (the fast one) and 4.3 s (NCCL's default). Results are in
+`LOG.md`, in entries `11-24-26_rdma_qp_resume` (fast timeout) and
+`12-03-26_rdma_timeout20` (NCCL timeout).
+
 ## Prerequisites
 
 - Git

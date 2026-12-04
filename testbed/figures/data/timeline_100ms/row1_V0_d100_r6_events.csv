@@ -1,0 +1,27 @@
+ms_after_restore,timestamp_cycles,vector_hex,changed
+-110.087519,125364252475,0x5070ff,+rx_status +rx_aligned +block_lock_all +block_lock_any +synced_all +fec_am_lock_all +fec_am_lock_any +fec_lane_align -local_fault -remote_fault -internal_local_fault -received_local_fault +gt_rxresetdone +gt_txresetdone +rx_frame_seen -cut_active -tx_hold -rsfec_hi_ser -rx_aligned_err -rx_hi_ber +gt_powergood -rx_reset_pulse +tx_frame_seen -cdr_hold
+-99.999998,125367503336,0x50f0ff,+cut_active
+-99.999995,125367503337,0x10b0ff,-rx_frame_seen -tx_frame_seen
+-99.135730,125367781860,0x10b2ff,+remote_fault
+-98.883699,125367863081,0x10b29f,-fec_am_lock_all -fec_am_lock_any
+-98.883693,125367863083,0x10b09f,-remote_fault
+-98.883690,125367863084,0x10b01f,-fec_lane_align
+-98.883578,125367863120,0x18b01e,-rx_status +rx_hi_ber
+-98.883575,125367863121,0x18b51e,+local_fault +internal_local_fault
+-98.882923,125367863331,0x1cb518,-rx_aligned -block_lock_all +rx_aligned_err
+-98.882920,125367863332,0x14b518,-rx_hi_ber
+-98.882914,125367863334,0x14b508,-synced_all
+-98.882799,125367863371,0x14b500,-block_lock_any
+0.000000,125399729898,0x143500,-cut_active
+0.195510,125399792904,0x543500,+tx_frame_seen
+652.786679,125610100605,0x503500,-rx_aligned_err
+652.786731,125610100622,0x502500,-gt_rxresetdone
+653.232457,125610244264,0x503500,+gt_rxresetdone
+653.524126,125610338259,0x503540,+fec_am_lock_any
+653.524464,125610338368,0x503560,+fec_am_lock_all
+653.525836,125610338810,0x5035e0,+fec_lane_align
+653.526720,125610339095,0x5035ec,+block_lock_all +block_lock_any
+653.942461,125610473074,0x5035fc,+synced_all
+655.200749,125610878577,0x5035ff,+rx_status +rx_aligned
+655.200752,125610878578,0x5030ff,-local_fault -internal_local_fault
+655.994216,125611134284,0x5070ff,+rx_frame_seen

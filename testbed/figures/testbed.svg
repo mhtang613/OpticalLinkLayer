@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" width="1400" height="760" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52514e"/></marker></defs>
+<rect width="1400" height="760" fill="#ffffff"/>
+<text x="30.0" y="44.0" font-size="24" fill="#141413" text-anchor="start" font-weight="bold" >Testbed: AMD Alveo U250 (OpenNIC) ↔ NVIDIA BlueField-3 over 100G</text>
+<text x="30.0" y="72.0" font-size="15" fill="#52514e" text-anchor="start" font-weight="normal" >Two servers in a Proxmox cluster; each NIC is passed through to its own VM. The FPGA cuts the link itself, so every event is timed on one clock.</text>
+<rect x="30" y="110" width="500" height="520" rx="8" fill="#f7f7f5" stroke="#8a8984" stroke-width="1.5"/>
+<text x="42.0" y="132.0" font-size="15" fill="#141413" text-anchor="start" font-weight="bold" >Server nga3</text>
+<rect x="55" y="150" width="450" height="150" rx="8" fill="#ffffff" stroke="#52514e" stroke-width="1.5"/>
+<text x="67.0" y="172.0" font-size="15" fill="#141413" text-anchor="start" font-weight="bold" >VM max-fpga1 (Ubuntu)</text>
+<text x="67.0" y="191.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >onic driver: two 100G netdevs, 10.99.0.3 / 10.99.1.3</text>
+<text x="67.0" y="208.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >lm.py: sets MODE, triggers timed cuts, drains event log</text>
+<text x="67.0" y="225.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >udp_blast.py: FPGA→BF3 stream, 2 kpps, sequence-numbered</text>
+<text x="67.0" y="242.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >host rx_packets polling: first packet after restore</text>
+<text x="67.0" y="259.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >health checks between variants (RX rate + ping)</text>
+<rect x="55" y="400" width="450" height="205" rx="8" fill="#eef4fc" stroke="#2a78d6" stroke-width="1.5"/>
+<text x="67.0" y="422.0" font-size="15" fill="#141413" text-anchor="start" font-weight="bold" >AMD Alveo U250</text>
+<text x="67.0" y="441.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >OpenNIC shell (QDMA + CMAC UltraScale+ 100G)</text>
+<text x="67.0" y="458.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >RS-FEC on; no auto-negotiation or link training</text>
+<text x="67.0" y="475.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >+ link monitor (our RTL, 322 MHz, 3.1 ns timestamps):</text>
+<text x="67.0" y="492.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >   cuts TX, logs 24 link-state signals, recovery knobs</text>
+<text x="67.0" y="509.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >Two QSFP28 ports</text>
+<line x1="280" y1="302" x2="280" y2="397" stroke="#52514e" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="292.0" y="355.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="normal" >PCIe Gen3 x16 (passthrough)</text>
+<rect x="870" y="110" width="500" height="520" rx="8" fill="#f7f7f5" stroke="#8a8984" stroke-width="1.5"/>
+<text x="882.0" y="132.0" font-size="15" fill="#141413" text-anchor="start" font-weight="bold" >Server nga4</text>
+<rect x="895" y="150" width="450" height="150" rx="8" fill="#ffffff" stroke="#52514e" stroke-width="1.5"/>
+<text x="907.0" y="172.0" font-size="15" fill="#141413" text-anchor="start" font-weight="bold" >VM max-dev-4 (Ubuntu)</text>
+<text x="907.0" y="191.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >mlx5_core: two 100G ports, 10.99.0.4 / 10.99.1.4</text>
+<text x="907.0" y="208.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >udp_blast.py: BF3→FPGA stream, 100 kpps</text>
+<text x="907.0" y="225.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >seq_rx.py: receives the FPGA→BF3 stream,</text>
+<text x="907.0" y="242.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >   reports gaps and lost sequence numbers</text>
+<text x="907.0" y="259.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >static neighbor entries both ways</text>
+<rect x="895" y="400" width="450" height="205" rx="8" fill="#fdf1ea" stroke="#eb6834" stroke-width="1.5"/>
+<text x="907.0" y="422.0" font-size="15" fill="#141413" text-anchor="start" font-weight="bold" >NVIDIA BlueField-3</text>
+<text x="907.0" y="441.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >Commodity NIC, stock firmware</text>
+<text x="907.0" y="458.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >Auto-negotiation on, FEC auto (RS-FEC active)</text>
+<text x="907.0" y="475.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >Recovers with its normal link-up sequence</text>
+<text x="907.0" y="492.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal" >Two QSFP ports</text>
+<line x1="1120" y1="302" x2="1120" y2="397" stroke="#52514e" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="1132.0" y="355.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="normal" >PCIe (passthrough)</text>
+<line x1="505" y1="470" x2="895" y2="470" stroke="#141413" stroke-width="4"/>
+<rect x="497" y="461" width="12" height="18" rx="2" fill="#141413"/><rect x="891" y="461" width="12" height="18" rx="2" fill="#141413"/>
+<text x="700.0" y="458.0" font-size="13" fill="#141413" text-anchor="middle" font-weight="bold" >Link 0 (all experiments)</text>
+<line x1="505" y1="545" x2="895" y2="545" stroke="#8a8984" stroke-width="2.5"/>
+<rect x="497" y="536" width="12" height="18" rx="2" fill="#8a8984"/><rect x="891" y="536" width="12" height="18" rx="2" fill="#8a8984"/>
+<text x="700.0" y="533.0" font-size="13" fill="#8a8984" text-anchor="middle" font-weight="normal" >Link 1 (spare)</text>
+<text x="700.0" y="585.0" font-size="13" fill="#52514e" text-anchor="middle" font-weight="normal" >2 m passive copper DAC (100GBASE-CR4)</text>
+<text x="700.0" y="603.0" font-size="12.5" fill="#8a8984" text-anchor="middle" font-weight="normal" >no optics: the cut is the FPGA's GT TX inhibit</text>
+<text x="700.0" y="190.0" font-size="13.5" fill="#141413" text-anchor="middle" font-weight="bold" >Test traffic</text>
+<line x1="880" y1="230" x2="520" y2="230" stroke="#2a78d6" stroke-width="2" marker-end="url(#ah)"/>
+<text x="700.0" y="222.0" font-size="13" fill="#52514e" text-anchor="middle" font-weight="normal" >BF3 → FPGA: 100 kpps UDP</text>
+<text x="700.0" y="250.0" font-size="12" fill="#8a8984" text-anchor="middle" font-weight="normal" >probes when the link is usable</text>
+<line x1="520" y1="290" x2="880" y2="290" stroke="#eb6834" stroke-width="2" marker-end="url(#ah)"/>
+<text x="700.0" y="282.0" font-size="13" fill="#52514e" text-anchor="middle" font-weight="normal" >FPGA → BF3: 2 kpps, numbered</text>
+<text x="700.0" y="310.0" font-size="12" fill="#8a8984" text-anchor="middle" font-weight="normal" >measures packet loss</text>
+<rect x="30" y="660" width="270" height="76" rx="8" fill="#ffffff" stroke="#8a8984" stroke-width="1.5"/>
+<text x="42.0" y="682.0" font-size="13.5" fill="#141413" text-anchor="start" font-weight="bold" >Build host max-dev-5</text>
+<text x="42.0" y="701.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="normal" >Vivado 2022.1, bitstream builds</text>
+<rect x="320" y="660" width="210" height="76" rx="8" fill="#ffffff" stroke="#8a8984" stroke-width="1.5"/>
+<text x="332.0" y="682.0" font-size="13.5" fill="#141413" text-anchor="start" font-weight="bold" >JTAG hw_server</text>
+<text x="332.0" y="701.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="normal" >programs the U250 (no flash)</text>
+<line x1="300" y1="698" x2="318" y2="698" stroke="#52514e" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M425,660 V608" fill="none" stroke="#52514e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<text x="1370.0" y="735.0" font-size="12.5" fill="#8a8984" text-anchor="end" font-weight="normal" >Experiments are driven over SSH (exp_run.sh); 20 cuts per setting.</text>
+</svg>

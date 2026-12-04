@@ -1,0 +1,488 @@
+{
+ "peer_est_ms": 133.03176223030303,
+ "groups": [
+  {
+   "key": "exp1",
+   "label": "Exp 1 default (v1 bitstream)",
+   "mode": "0x0",
+   "dark": 10,
+   "n": 20,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 22.3,
+    "to_host": 16.5
+   },
+   "link_up_med": 155.3,
+   "link_up_min": 136.4,
+   "link_up_max": 188.0,
+   "host_med": 166.3,
+   "host_n": 8,
+   "rev_lost_med": null
+  },
+  {
+   "key": "exp1",
+   "label": "Exp 1 default (v1 bitstream)",
+   "mode": "0x0",
+   "dark": 100,
+   "n": 20,
+   "stuck_runs": 10,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 259.9,
+    "cdr_hold": 0.0,
+    "relock": 9.1,
+    "to_host": null
+   },
+   "link_up_med": 423.4,
+   "link_up_min": 148.6,
+   "link_up_max": 655.5,
+   "host_med": null,
+   "host_n": 0,
+   "rev_lost_med": null
+  },
+  {
+   "key": "exp1",
+   "label": "Exp 1 default (v1 bitstream)",
+   "mode": "0x0",
+   "dark": 1000,
+   "n": 20,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 14.3,
+    "to_host": null
+   },
+   "link_up_med": 147.3,
+   "link_up_min": 146.6,
+   "link_up_max": 152.1,
+   "host_med": null,
+   "host_n": 0,
+   "rev_lost_med": null
+  },
+  {
+   "key": "V0",
+   "label": "V0 default (v2 bitstream)",
+   "mode": "0x0",
+   "dark": 10,
+   "n": 20,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 23.0,
+    "to_host": 2.6
+   },
+   "link_up_med": 156.0,
+   "link_up_min": 136.2,
+   "link_up_max": 193.4,
+   "host_med": 181.6,
+   "host_n": 20,
+   "rev_lost_med": 332.0
+  },
+  {
+   "key": "V0",
+   "label": "V0 default (v2 bitstream)",
+   "mode": "0x0",
+   "dark": 100,
+   "n": 20,
+   "stuck_runs": 18,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 519.8,
+    "cdr_hold": 0.0,
+    "relock": 2.4,
+    "to_host": 0.6
+   },
+   "link_up_med": 655.2,
+   "link_up_min": 148.2,
+   "link_up_max": 655.5,
+   "host_med": 655.7,
+   "host_n": 16,
+   "rev_lost_med": 545.0
+  },
+  {
+   "key": "V0",
+   "label": "V0 default (v2 bitstream)",
+   "mode": "0x0",
+   "dark": 1000,
+   "n": 20,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 14.2,
+    "to_host": 21.2
+   },
+   "link_up_med": 147.3,
+   "link_up_min": 146.2,
+   "link_up_max": 147.6,
+   "host_med": 168.7,
+   "host_n": 20,
+   "rev_lost_med": 2324.0
+  },
+  {
+   "key": "V1",
+   "label": "V1 TX hold during cut",
+   "mode": "0x3",
+   "dark": 10,
+   "n": 20,
+   "stuck_runs": 3,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 22.4,
+    "to_host": 3.1
+   },
+   "link_up_med": 168.9,
+   "link_up_min": 154.0,
+   "link_up_max": 745.3,
+   "host_med": 182.8,
+   "host_n": 19,
+   "rev_lost_med": 0.0
+  },
+  {
+   "key": "V1",
+   "label": "V1 TX hold during cut",
+   "mode": "0x3",
+   "dark": 100,
+   "n": 20,
+   "stuck_runs": 15,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 519.8,
+    "cdr_hold": 0.0,
+    "relock": 2.5,
+    "to_host": 0.8
+   },
+   "link_up_med": 655.2,
+   "link_up_min": 152.6,
+   "link_up_max": 655.5,
+   "host_med": 655.8,
+   "host_n": 16,
+   "rev_lost_med": 0.0
+  },
+  {
+   "key": "V1",
+   "label": "V1 TX hold during cut",
+   "mode": "0x3",
+   "dark": 1000,
+   "n": 17,
+   "stuck_runs": 1,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 14.1,
+    "to_host": 18.1
+   },
+   "link_up_med": 147.3,
+   "link_up_min": 146.3,
+   "link_up_max": 507.0,
+   "host_med": 166.2,
+   "host_n": 15,
+   "rev_lost_med": 317
+  },
+  {
+   "key": "V2a",
+   "label": "V2a RX reset on restore",
+   "mode": "0x10",
+   "dark": 10,
+   "n": 20,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 13.6,
+    "to_host": 22.2
+   },
+   "link_up_med": 146.7,
+   "link_up_min": 146.4,
+   "link_up_max": 147.4,
+   "host_med": 169.4,
+   "host_n": 19,
+   "rev_lost_med": 346.0
+  },
+  {
+   "key": "V2a",
+   "label": "V2a RX reset on restore",
+   "mode": "0x10",
+   "dark": 100,
+   "n": 20,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 14.2,
+    "to_host": 17.6
+   },
+   "link_up_med": 147.3,
+   "link_up_min": 146.0,
+   "link_up_max": 147.7,
+   "host_med": 164.6,
+   "host_n": 18,
+   "rev_lost_med": 517.0
+  },
+  {
+   "key": "V2a",
+   "label": "V2a RX reset on restore",
+   "mode": "0x10",
+   "dark": 1000,
+   "n": 19,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 14.1,
+    "to_host": 26.4
+   },
+   "link_up_med": 147.2,
+   "link_up_min": 146.5,
+   "link_up_max": 148.0,
+   "host_med": 173.5,
+   "host_n": 19,
+   "rev_lost_med": 2336
+  },
+  {
+   "key": "V2b",
+   "label": "V2b 10 ms fast watchdog",
+   "mode": "0x40",
+   "dark": 10,
+   "n": 20,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 132.5,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 1.8,
+    "to_host": 27.1
+   },
+   "link_up_med": 134.4,
+   "link_up_min": 134.0,
+   "link_up_max": 135.0,
+   "host_med": 161.8,
+   "host_n": 19,
+   "rev_lost_med": 334.0
+  },
+  {
+   "key": "V2b",
+   "label": "V2b 10 ms fast watchdog",
+   "mode": "0x40",
+   "dark": 100,
+   "n": 20,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 1.8,
+    "to_host": 34.2
+   },
+   "link_up_med": 134.8,
+   "link_up_min": 134.0,
+   "link_up_max": 136.5,
+   "host_med": 169.1,
+   "host_n": 20,
+   "rev_lost_med": 525.0
+  },
+  {
+   "key": "V2b",
+   "label": "V2b 10 ms fast watchdog",
+   "mode": "0x40",
+   "dark": 1000,
+   "n": 20,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 1.7,
+    "to_host": 25.5
+   },
+   "link_up_med": 134.8,
+   "link_up_min": 134.6,
+   "link_up_max": 135.4,
+   "host_med": 160.3,
+   "host_n": 20,
+   "rev_lost_med": 2308.0
+  },
+  {
+   "key": "V3a",
+   "label": "V3a LPM equalizer",
+   "mode": "0x8",
+   "dark": 10,
+   "n": 20,
+   "stuck_runs": 1,
+   "stages": {
+    "peer_wait": 132.4,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 1.7,
+    "to_host": 32.0
+   },
+   "link_up_med": 134.1,
+   "link_up_min": 133.9,
+   "link_up_max": 745.4,
+   "host_med": 167.3,
+   "host_n": 20,
+   "rev_lost_med": 342.0
+  },
+  {
+   "key": "V3a",
+   "label": "V3a LPM equalizer",
+   "mode": "0x8",
+   "dark": 100,
+   "n": 20,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 1.7,
+    "to_host": 35.0
+   },
+   "link_up_med": 134.8,
+   "link_up_min": 133.8,
+   "link_up_max": 136.5,
+   "host_med": 169.9,
+   "host_n": 20,
+   "rev_lost_med": 528.0
+  },
+  {
+   "key": "V3a",
+   "label": "V3a LPM equalizer",
+   "mode": "0x8",
+   "dark": 1000,
+   "n": 20,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 132.9,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 1.7,
+    "to_host": 36.9
+   },
+   "link_up_med": 134.6,
+   "link_up_min": 133.9,
+   "link_up_max": 134.9,
+   "host_med": 171.1,
+   "host_n": 20,
+   "rev_lost_med": 2330.0
+  },
+  {
+   "key": "V3b",
+   "label": "V3b CDR hold (300 ms)",
+   "mode": "0x20",
+   "dark": 10,
+   "n": 20,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 0.0,
+    "cdr_hold": 167.0,
+    "relock": 2.2,
+    "to_host": 0.5
+   },
+   "link_up_med": 302.2,
+   "link_up_min": 302.1,
+   "link_up_max": 302.3,
+   "host_med": 302.7,
+   "host_n": 20,
+   "rev_lost_med": 348.0
+  },
+  {
+   "key": "V3b",
+   "label": "V3b CDR hold (300 ms)",
+   "mode": "0x20",
+   "dark": 100,
+   "n": 20,
+   "stuck_runs": 17,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 518.6,
+    "cdr_hold": 0.0,
+    "relock": 2.4,
+    "to_host": 0.7
+   },
+   "link_up_med": 654.1,
+   "link_up_min": 302.1,
+   "link_up_max": 654.2,
+   "host_med": 654.8,
+   "host_n": 20,
+   "rev_lost_med": 532.0
+  },
+  {
+   "key": "V3b",
+   "label": "V3b CDR hold (300 ms)",
+   "mode": "0x20",
+   "dark": 1000,
+   "n": 20,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 0.0,
+    "cdr_hold": 167.0,
+    "relock": 2.2,
+    "to_host": 0.4
+   },
+   "link_up_med": 302.2,
+   "link_up_min": 302.1,
+   "link_up_max": 302.3,
+   "host_med": 302.7,
+   "host_n": 20,
+   "rev_lost_med": 2320.0
+  },
+  {
+   "key": "Vall",
+   "label": "V-all: TX hold + LPM + fast watchdog",
+   "mode": "0x4B",
+   "dark": 10,
+   "n": 20,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 132.6,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 1.7,
+    "to_host": 46.6
+   },
+   "link_up_med": 134.3,
+   "link_up_min": 133.8,
+   "link_up_max": 134.9,
+   "host_med": 180.6,
+   "host_n": 20,
+   "rev_lost_med": 369.0
+  },
+  {
+   "key": "Vall",
+   "label": "V-all: TX hold + LPM + fast watchdog",
+   "mode": "0x4B",
+   "dark": 100,
+   "n": 20,
+   "stuck_runs": 0,
+   "stages": {
+    "peer_wait": 133.0,
+    "stuck": 0.0,
+    "cdr_hold": 0.0,
+    "relock": 1.7,
+    "to_host": 41.3
+   },
+   "link_up_med": 134.8,
+   "link_up_min": 134.0,
+   "link_up_max": 135.1,
+   "host_med": 175.4,
+   "host_n": 20,
+   "rev_lost_med": 317.0
+  }
+ ]
+}

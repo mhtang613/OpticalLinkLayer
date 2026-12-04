@@ -4,3 +4,6 @@ simulator/High-Precision-Congestion-Control/simulation/.lock-waf*
 simulator/High-Precision-Congestion-Control/simulation/mix/mix.tr
 *.pyc
 .DS_Store
+
+# VM passwords; never commit
+testbed/SETUP.private.md
