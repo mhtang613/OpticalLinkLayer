@@ -1,0 +1,82 @@
+NIC statistics:
+     stat_tx_total_pkts: 0
+     stat_tx_total_good_pkts: 0
+     stat_tx_total_bytes: 0
+     stat_tx_total_good_bytes: 0
+     stat_tx_pkt_64_bytes: 0
+     stat_tx_pkt_65_127_bytes: 0
+     stat_tx_pkt_128_255_bytes: 0
+     stat_tx_pkt_256_511_bytes: 0
+     stat_tx_pkt_512_1023_bytes: 0
+     stat_tx_pkt_1024_1518_bytes: 0
+     stat_tx_pkt_1519_1522_bytes: 0
+     stat_tx_pkt_1523_1548_bytes: 0
+     stat_tx_pkt_1549_2047_bytes: 0
+     stat_tx_pkt_2048_4095_bytes: 0
+     stat_tx_pkt_4096_8191_bytes: 0
+     stat_tx_pkt_8192_9215_bytes: 0
+     stat_tx_pkt_large: 0
+     stat_tx_pkt_small: 0
+     stat_tx_bad_fcs: 0
+     stat_tx_unicast: 0
+     stat_tx_multicast: 0
+     stat_tx_broadcast: 0
+     stat_tx_vlan: 0
+     stat_tx_pause: 0
+     stat_tx_user_pause: 0
+     stat_rx_total_pkts: 600
+     stat_rx_total_good_pkts: 600
+     stat_rx_total_bytes: 66000
+     stat_rx_total_good_bytes: 66000
+     stat_rx_pkt_64_bytes: 0
+     stat_rx_pkt_65_127_bytes: 600
+     stat_rx_pkt_128_255_bytes: 0
+     stat_rx_pkt_256_511_bytes: 0
+     stat_rx_pkt_512_1023_bytes: 0
+     stat_rx_pkt_1024_1518_bytes: 0
+     stat_rx_pkt_1519_1522_bytes: 0
+     stat_rx_pkt_1523_1548_bytes: 0
+     stat_rx_pkt_1549_2047_bytes: 0
+     stat_rx_pkt_2048_4095_bytes: 0
+     stat_rx_pkt_4096_8191_bytes: 0
+     stat_rx_pkt_8192_9215_bytes: 0
+     stat_rx_pkt_large: 0
+     stat_rx_pkt_small: 0
+     stat_rx_undersize: 0
+     stat_rx_fragment: 0
+     stat_rx_oversize: 0
+     stat_rx_toolong: 0
+     stat_rx_jabber: 0
+     stat_rx_bad_fcs: 0
+     stat_rx_pkt_bad_fcs: 0
+     stat_rx_stomped_fcs: 0
+     stat_rx_unicast: 600
+     stat_rx_multicast: 0
+     stat_rx_broadcast: 0
+     stat_rx_vlan: 0
+     stat_rx_pause: 0
+     stat_rx_user_pause: 0
+     stat_rx_inrangeerr: 0
+     stat_rx_truncated: 0
+     stat_adapt_tx_sent: 3603282
+     stat_adapt_tx_drop: 0
+     stat_adapt_rx_recv: 166686479
+     stat_adapt_rx_drop: 1
+     stat_adapt_rx_error: 1
+     rx_xdp_redirect: 0
+     rx_xdp_pass: 0
+     rx_xdp_drop: 0
+     rx_xdp_tx: 0
+     rx_xdp_tx_errors: 0
+     tx_xdp_xmit: 0
+     tx_xdp_xmit_errors: 0
+3: enp1s0f0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/ether 00:0a:35:47:b7:23 brd ff:ff:ff:ff:ff:ff
+    RX:   bytes   packets errors dropped  missed   mcast           
+    17670095494 166685892      0    6172       0       0 
+    RX errors:     length    crc   frame    fifo overrun           
+                        0      0       0       0       0 
+    TX:   bytes   packets errors dropped carrier collsns           
+      382031196   3603282      0       0       0       0 
+    TX errors:    aborted   fifo  window heartbt transns
+                        0      0       0       0       2 

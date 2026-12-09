@@ -1049,3 +1049,452 @@ While copying the timeline's input data into `figures/data/timeline_100ms/`, I f
 ### Next steps
 - Find the reset's source. For example: read the trace of one V3a run with lm.py's verbose decode, simulate MODE 0x08 with the testbench, and check whether MODE or CMD writes can glitch the CDC pulse for bit 2.
 - If time allows, rerun V3a with the reset removed.
+
+---
+
+## 12-07-26_bf3-pddr-two-sided
+**Type:** experiment (plus BF3 tool install)
+
+### Date and summary
+2026-12-07. First look inside the BF3 during a cut. NVIDIA's port diagnostics register (PDDR), read from max-dev-4 with mstflint, gives the BF3's own link-down reason, its own link-up stage timers (ms), and its state machines. On a default 1000 ms FPGA-side cut, recorded on both machines at once, the BF3 detects our returning signal within 1 ms but its PHY comes up only **132 ms** later. Its PDDR counters show no Clause 73 negotiation attempts and one parallel-detect cycle, and its receiver locks its lanes only at the end of that period. Data then resumes **35–39 ms** after the BF3's PHY is up, in both directions. Trust: firmware timers are 1 ms resolution, polled states are 44 ms resolution, and this is n = 1 for the two-sided run (n = 3 cuts agree on the 131–132 ms).
+
+### Goal
+Fill the BF3 side of the recovery sequence, which earlier entries only inferred (the "PEER ≈ 133 ms" estimate in 12-04-26_exp2-breakdown). See PLAN.md: the BF3 dominates recovery, so its stages must be measured, not inferred.
+
+### Setup
+| Item | Value |
+|---|---|
+| Link | U250 port 0 (max-fpga1 `enp1s0f0`) ↔ BF3 port 0 (max-dev-4 `enp1s0f0np0`), FS QSFP-100G-PC015 passive copper DAC (EEPROM: 100GBASE-CR4, RS-FEC, 2 m), 100G 4x, RS(528,514) |
+| FPGA | link-monitor v2 bitstream as in 12-04-26_variant-reference (lm.py reports `lm_version` 2); MODE 0 (stock behaviour). Bitstream and open-nic-shell commit not re-checked today |
+| BF3 | B3220 (900-9D3B6-00CV-A_Ax), FW 32.43.2402 (secure-fw), PSID MT_0000000884, **DPU mode** (`INTERNAL_CPU_MODEL=EMBEDDED_CPU`), `KEEP_ETH_LINK_UP_P1=True`, AN on, all speeds 1G–200G advertised, FEC auto (active RS), `PHY_AUTO_NEG/FEC_OVERRIDE` device default |
+| BF3 host | Ubuntu 22.04.5, kernel 5.15.0-204, inbox mlx5_core |
+| Tools | mstflint 4.21.0 (Ubuntu apt) on max-dev-4; chrony 4.2 (replaced systemd-timesyncd; offset to NTP ~0.3–0.8 ms) |
+| Cuts | 1000 ms dark, FPGA TXINHIBIT via `lm.py run --mode 0` |
+| Traffic (two-sided run) | BF3→FPGA 100 kpps UDP; FPGA→BF3 2 kpps sequence-numbered UDP, every packet logged with arrival time |
+
+### What was done
+1. Installed `mstflint` (apt) and `chrony` on max-dev-4. Read-only queries: `mstflint query`, `mstconfig query`, `mstlink` (`-c`, `-m`), `ethtool`.
+2. Dumped all 16 PDDR pages once as a baseline (`results/bf3_pddr_baseline/page_*.txt`). Field meanings come from NVIDIA's open register database in the mstflint repository. A readable extract of pages 0, 2, 6, 8 is in `results/bf3_pddr_baseline/PDDR_reference.md`. Pages: 0 operational, 1 troubleshooting, 2 phy info, 3 module, 6 link down, 8 link up.
+3. One 1000 ms cut without traffic, BF3 snapshot afterwards (`bf3_snap.sh`, output in chat only; files not copied back).
+4. One 1000 ms cut recorded on both sides (`rec_d1000`). The BF3 polled PDDR pages 0 and 2 alternately (`bf3_rec.sh`, 44 ms per read), logged the FPGA→BF3 stream (`rx_log.py`), sent BF3→FPGA traffic, and snapshotted at the end. `merge_rec.py` puts both onto one clock (ms after the FPGA restores TX; BF3 times from CLOCK_REALTIME, aligned via lm.py's `wall_start_ns`).
+
+### Results
+
+**BF3 firmware link-up timers (page 8, ms; resolution 1 ms):**
+| Cut | `disable_to_sd` | `sd_to_phy_up` | `phy_up_to_active` | `time_to_link_up` | link-down counter |
+|---|---|---|---|---|---|
+| Max's last exp2 cut (V-all, 100 ms) | 99 | 131 | 0 | 231 | 505 |
+| 1000 ms, no traffic | 1000 | 131 | 0 | 1131 | 506 |
+| 1000 ms, two-sided (`rec_d1000`) | 1000 | 132 | 0 | 1132 | 507 |
+
+The sums check (99+131+0 = 230 vs 231, 1000+131 = 1131, 1000+132 = 1132; 1 ms rounding). Every cut adds exactly 1 to `link_down_events_phy`, so there was no retry or flap during recovery. Link-down reason (page 6), all three cuts: `down_blame` = Local_phy, `local_reason_opcode` = 4 (Alignment_loss), remote = 1 (Unknown). `fast_link_up_status` = 4: "regular link-up flow … non-fastbootable FW version (PCNR is not supported)". `num_of_negotiation_attempts` = 0 and `pd_count` (parallel-detect cycles) = 1 after every link-up.
+
+**Two-sided timeline, `rec_d1000` (ms after the FPGA restores TX):**
+| t | Side | Event | Source |
+|---|---|---|---|
+| −1000 | FPGA | TX off | lm.py, exact |
+| −998.8 | BF3 | stops sending valid 100G (FPGA RX lost 1.17 ms after cut start) | lm.py |
+| −999.1 | BF3 host | last FPGA packet received | rx.csv (sender batches every 1 ms) |
+| [−1034, −990] | BF3 | phy manager Active → Polling | PDDR poll window |
+| [−989, −945] | BF3 | HW link state → `disable` (0x30); all lane locks cleared; parallel detect "entered signal detect" | PDDR poll |
+| −247.2 | FPGA | CMAC 750 ms watchdog resets RX | lm.py |
+| 0 | FPGA | TX restored | exact |
+| ≈0 | BF3 | signal detected (`disable_to_sd` = 1000) | firmware timer |
+| [13, 57] | BF3 | parallel detect "entered rate config" | PDDR poll |
+| [103, 147] | BF3 | parallel detect "activate sub-FSM" + "done"; BF3 receiver block-locked and FEC-locked on all 4 lanes; HW link state back to 0xa0 | PDDR poll |
+| 132 | BF3 | PHY up, port active 0 ms later | firmware timer |
+| 143.3 | FPGA | first RS-FEC lock | lm.py |
+| 147.3 | FPGA | link up (`rx_status`) | lm.py |
+| [149, 193] | BF3 | first poll that reads phy manager = Active (consistent with 132) | PDDR poll |
+| 166.9 | BF3 host | first FPGA packet received (2330 lost) | rx.csv |
+| 171.2 | FPGA | first BF3 frame (host sees it at 171.3) | lm.py |
+
+Observations:
+- **The BF3's ~132 ms is its parallel-detect procedure, triggered by our signal's return.** It is the same at 100 and 1000 ms dark, and the BF3's receiver is not locked during it: lane locks appear only in the [103, 147] window. The BF3 isn't holding an already-locked link for a timer to expire; it configures and locks its receiver late.
+- **The Clause 73 AN state machine never left `ETH_AN_FSM_ENABLE`** in any poll, and the attempt counter stayed 0. The earlier hypothesis that the 133 ms is IEEE AN timers expiring is therefore not supported. With a non-negotiating peer, this firmware appears to run NVIDIA's parallel-detect flow instead. AN excursions shorter than ~44 ms would be missed.
+- **The FPGA locks 11 ms after the BF3's PHY is up** at 1000 ms dark in MODE 0 (vs ~1.5 ms in V2b/V3a, 12-04-26_exp2). That is the FPGA's default DFE behaviour, already known.
+- **Data resumes 35 ms (FPGA→BF3) and 39 ms (BF3→FPGA) after the BF3's PHY is up,** while the port is "active" 0 ms after PHY up. The gap is above the BF3's PHY. The FPGA is not the cause: its CMAC has `ctl_tx_send_rfi`/`send_lfi`/`send_idle` tied to 0 (`cmac_subsystem_cmac_wrapper.sv`), and lm.py sees it transmitting frames from 0.27 ms. So both directions wait ~35–39 ms inside the BF3 after its PHY is up. The DPU-mode eswitch/vport path (Arm side) is the main candidate. Not resolved.
+- **The host VM never sees the link drop:** in DPU mode with `KEEP_ETH_LINK_UP`, the host's carrier stays up. `dmesg` has no "Link down" despite 505 PHY link-downs. Host link events are useless for timing, and RDMA on the host would get no port-down event during a cut.
+
+### Checks
+- The 1-ms firmware timers agree with the FPGA's exact timestamps: BF3 signal detect at restore ±1 ms; BF3 PHY up (132) precedes the FPGA's first lock (143.3) by 11 ms.
+- Polling did not change the firmware result (131 without polling, 132 with).
+- The link came back in every cut; the counter rose by exactly 1 per cut.
+- Not checked: the max-fpga1 clock's NTP offset (cross-host alignment assumed ~1 ms; it doesn't matter at 44 ms poll resolution).
+
+### How to reproduce
+Machines: max-dev-4 (BF3, `sudo`), max-fpga1 (FPGA, `sudo`), the Mac.
+```bash
+# max-dev-4, once
+sudo apt install -y mstflint chrony
+# copy testbed/scripts/{bf3_rec.sh,rx_log.py} to ~ on max-dev-4; bf3_snap.sh is in ~ (see the chat transcript; same IDX as bf3_rec.sh)
+# max-dev-4: start the 15 s recording
+sudo ~/bf3_rec.sh rec_d1000
+# max-fpga1, within ~3 s
+sudo -v; python3 ~/testbed/udp_blast.py --dst 10.99.0.4 --port 9999 --seq --pps 2000 --seconds 10 > /dev/null & sleep 2; sudo python3 ~/testbed/lm.py --port 0 run --dark-ms 1000 --mode 0 --out ~/rec_d1000.json; wait
+# Mac: copy back, then merge
+python3 testbed/scripts/merge_rec.py testbed/results/bf3_pddr_baseline/rec_d1000
+```
+PDDR read (all INDEX fields required by mstreg 4.21):
+`mstreg -d 01:00.0 --reg_name PDDR --get --indexes "local_port=0x1,pnat=0x0,lp_msb=0x0,port_type=0x0,group_opcode=0x0,tracer_mode=0x0,pre_trigger_buff_mode=0x0,trigger_cond_fsm=0x0,trigger_cond_state_or_event=0x0,trigger_cond_state_event_val=0x0,pport=0x0,fsm_mask=0x0,page_select=0x<page>"`
+
+| File | Content |
+|---|---|
+| `testbed/results/bf3_pddr_baseline/page_{0..f}.txt` | PDDR baseline dump, before any cut today (counter 505) |
+| `testbed/results/bf3_pddr_baseline/PDDR_reference.md` | NVIDIA's field definitions for pages 0, 2, 6, 8 |
+| `testbed/results/bf3_pddr_baseline/rec_d1000/` | two-sided run: `fsm.log`, `rx.csv`, `page_{0,2,6,8}.txt`, `rec_d1000.json` (lm.py), counter |
+| `testbed/scripts/bf3_rec.sh`, `rx_log.py`, `merge_rec.py` | recorder (BF3), per-packet logger, merge |
+| max-dev-4 `~/bf3_pddr/`, `~/bf3_snap.sh`; max-fpga1 `~/cut_d1000.json`, `~/rec_d1000.json` | originals on the VMs |
+
+### Limitations and open questions
+- n = 1 two-sided run, at one dark time (1000 ms) and MODE 0. The 131–132 ms timer is consistent across 3 cuts.
+- Poll resolution is 44 ms (`mstreg` process start + register access). It cannot split the 132 ms into "wait before rate config" vs "sub-FSM bring-up" more finely than [13, 57] and [103, 147]. That needs a poller that keeps the device open, or the PDDR hardware tracer (a register write, so not tried).
+- `hw_link_phy_state` 0xa0 decodes as "Force_Sent_Idle" in NVIDIA's (IB-oriented) enum; its Ethernet meaning is unclear. Bit 25 of `pcs_phy_state` (Hi_BER) reads 1 on a link with zero errors, also unexplained.
+- What the BF3 transmits during the 132 ms is still not observed directly.
+- The 35–39 ms data gap after PHY up is unexplained; it lies inside the BF3, above the PHY. The Arm-side eswitch/vport state during recovery is the next thing to look at.
+- The BF3 initiating the cut, and BF3 with AN off, are not yet tested.
+- The PCIe slot reports "insufficient power (27W)" for the BF3 at boot. Not investigated.
+
+---
+
+## 12-07-26_bf3-pddr-fastpoll
+**Type:** implementation (BF3 poller) + experiment
+
+### Date and summary
+2026-12-07. Replaced the 44 ms `mstreg` loop with `pddr_poll.py`, one process that keeps the BF3 open through mstflint's own library (`cmtcr.so`, `maccess_reg` GET only): **6.7 ms per read, 0 errors in 2124 reads**. A repeat of the default 1000 ms two-sided cut (`rec2_d1000`) at this resolution splits the BF3's 132 ms:
+- signal detected and "rate config" entered within 4–10 ms of our signal returning;
+- **~100 ms with no visible change**;
+- then the parallel-detect sub-FSM;
+- PHY up/Active at ~132 ms (firmware timer 132; polled Active in [132.0, 138.9]).
+
+The BF3 itself labels the result "Protocol according to Parallel detect (remote port in force mode)". Data resumed 53–56 ms after PHY up this time (35–39 ms in rec_d1000), again almost simultaneously in both directions. n = 1 at this resolution.
+
+### Goal
+Resolve the BF3's recovery stages more finely than 12-07-26_bf3-pddr-two-sided allowed (44 ms polls).
+
+### Setup
+As in 12-07-26_bf3-pddr-two-sided (MODE 0, 1000 ms dark, same traffic). Poller: pages 0,2,0,2,0,6 round-robin, so page 0 every ~13 ms, page 2 every ~20 ms, page 6 every ~40 ms.
+
+### What was done
+- Parallel `mstreg` tested first (20 processes started ~6 ms apart, no cut). They finished over 279 ms, out of order (one took 251 ms), because they queue on the card's register mailbox. That method was rejected.
+- `pddr_poll.py` v1 had local_port in the wrong byte (every read rejected, nothing written). Fixed: local_port is byte 1 of the big-endian dword 0.
+- Recorded `rec2_d1000` with the updated `bf3_rec.sh`. Field decoding uses `scripts/pddr_fields.json`, extracted from NVIDIA's register database. Offsets were checked against `mstreg --show_reg` (e.g. `phy_mngr_fsm_state` at register byte 0xc bits 31:24, `pd_count` at 0x8c bits 5:0).
+
+### Results (ms after FPGA TX restore; [a, b] = read window)
+
+> Correction (12-08-26_rec4-rec5-forced-100g): the [a, b] windows here are only the duration of the read that first saw the change. The change can lie anywhere from the previous read of the same register to b, so the true windows are wider (by one read cycle of that register).
+| t | BF3 field change | Meaning |
+|---|---|---|
+| [−988.8, −982.2] | `phy_mngr_fsm_state` Active → Polling; `neg_mode_active` Parallel_detect → CL73_Ethernet_negotiated; FEC active RS → none | link down; port re-armed for Clause 73 mode |
+| [−982.1, −975.4] | `hw_link_phy_state` → disable; `pcs_phy_state` → 0 (all lane locks lost); `plu_rx/tx_speed` → 0; `sd_valid` → 1; `pd_debug` → entered_signal_detect | receiver unconfigured, waiting for a signal |
+| −941 … −30 | `plu_rx_pwrup` toggles 0xf/0xc/0x8/0x0 at irregular intervals (~10–270 ms apart) | firmware periodically powers the RX lanes up and down while it looks for a signal |
+| [3.8, 10.5] | `plu_rx_pwrup` → 0xf, `sd_valid` → 0, `pd_debug` → +entered_rate_config | our signal found; parallel detect starts configuring |
+| [10.5, 111.7] | **no change in any decoded page 0/2 field** | ~100 ms wait; `eth_an_fsm_state` stays ENABLE, `num_of_negotiation_attempts` stays 0 |
+| [111.7, 118.5] | `pd_debug` → +entered_activate_subfsm | sub-FSM (lane bring-up) starts |
+| [125.2, 132.0] | `plu_rx_speed` 0 → 1; `pd_debug` → entered_done | speed chosen |
+| 132 | firmware timer `sd_to_phy_up` | PHY up |
+| [132.0, 138.9] | `phy_mngr_fsm_state` → Active; `neg_mode_active` → Protocol_according_to_Parallel_detect (remote port in force mode); FEC → RS | port up |
+| (132.0, 158.9] | `pcs_phy_state` → 0x020f000f (block + FEC lock, 4 lanes); `plu_tx/rx_speed` → 2; `hw_link_phy_state` → 0xa0 | BF3 at full rate (no page-2 read between 132.0 and 152.3) |
+| 143.8 / 147.6 | FPGA first FEC lock / link up | lm.py |
+| 185.2 | first FPGA packet at the BF3 host (2364 lost) | rx.csv |
+| 187.7 | first BF3 frame at the FPGA (host 187.9) | lm.py |
+
+Firmware timers: `disable_to_sd` 1000, `sd_to_phy_up` 132, `phy_up_to_active` 0, `time_to_link_up` 1131 (same as unpolled runs, so 7 ms polling does not perturb it). Link-down reason again Local_phy / Alignment_loss. `plu_tx_pwrup` stayed 0xf and `signal_detected` 0 in every read.
+
+Observations:
+- The ~100 ms wait between "rate config" (≤10 ms) and "activate sub-FSM" (≥112 ms) holds most of the BF3's 132 ms. Nothing in pages 0/2 moves during it. The port is in CL73 negotiation mode but the AN state machine never leaves ENABLE. This looks like a firmware timer or a wait for a negotiation that never comes, before it accepts the parallel-detect result. Not identified.
+- The BF3's TX speed stays 0 until after 132 ms. That fits the FPGA seeing nothing to lock to until 143.8.
+- Data gap after PHY up: 53 ms (BF3 RX) / 56 ms (BF3→FPGA) here vs 35/39 ms in rec_d1000. Both directions resume within ~3 ms of each other in both runs, so one gate inside the BF3 opens at a variable time. That fits the ~50 ms spread in Max's "to host" stage (12-04-26_exp2-breakdown).
+
+### Checks
+- 0 read errors. 14 reads took 25–101 ms (process/VM hiccups), all outside −1000…+170 ms.
+- The firmware timer is unchanged by polling.
+
+### Limitations and open questions
+- `link_down_events_phy` went 507 → 509: one extra FPGA-side cut was made just before this run, without the BF3 recorder running (the operator restarted the recording). So the counter is consistent with one link-down per cut.
+- `plu_*_speed` encoding is not documented in the public database (values 0/1/2 observed).
+- n = 1; the 100 ms wait should be measured over ~20 runs and at 10/100 ms dark.
+- What the BF3 transmits during the wait (TX speed 0, TX lanes powered) is still not observed on the wire.
+
+### How to reproduce
+As 12-07-26_bf3-pddr-two-sided with label `rec2_d1000`. On max-dev-4, `~/pddr_poll.py` and the updated `~/bf3_rec.sh` (from `testbed/scripts/`). Merge: `python3 testbed/scripts/merge_rec.py testbed/results/bf3_pddr_baseline/rec2_d1000`. Poller alone: `sudo python3 ~/pddr_poll.py --seconds 2 --out /tmp/t.csv`.
+
+---
+
+## 12-07-26_all-counters-recorders
+**Type:** implementation
+
+**Date:** 2026-12-07
+
+**Summary:** New recorders that read every port register and counter we can reach on both ends during one cut: 34 BF3 register reads (PDDR pages, 14 PPCNT counter groups, PTYS, PAOS, PPLM, PMLP, SLRG/SLTP per lane) and all 27 CMAC status registers plus 109 CMAC statistics counters on the FPGA, once per 1 ms. `merge_rec.py` puts both on one timeline. Tested only offline (old `rec2_d1000` data and synthetic files); **not yet run on the hardware**.
+
+### Goal
+Answer "what did each side send and receive in the ~140 ms before the link came back" with every counter available without an RTL rebuild (PLAN: BF3 firmware characterisation).
+
+### What was done
+| File | What |
+|---|---|
+| `scripts/gen_bf3_layouts.py` → `scripts/bf3_layouts.json` | Request bytes and field tables for all 34 reads, from NVIDIA's register database in the mstflint repo (commit 7bc7293). SLRG/SLTP get one field table per SerDes generation (picked by the reply's `version`). |
+| `scripts/bf3_regs.py` | `snapshot` (each read once) and `poll` (FAST reads every cycle, one SLOW read round-robin every EVERY cycles). GET only; asserts the PPCNT `clr` bit is 0. Same libmtcr path as `pddr_poll.py`. |
+| `scripts/cmac_stats_poll.py` | Every 1 ms: write CMAC TICK (0x2B0), read 27 status registers (latched LL/LH) and 109 64-bit counters (offsets from open-nic-driver `onic_register.h`). Each row = counts in that 1 ms slice. Config registers once in a header line. |
+| `scripts/bf3_rec.sh` | Now: ethtool before → snapshot → poll (+ rx_log, udp_blast) → snapshot → ethtool after → bf3_snap.sh. |
+| `scripts/fpga_rec.sh` (new) | ethtool before → cmac_stats_poll + udp_blast + `lm.py run` → ethtool after. |
+| `scripts/merge_rec.py` | Decodes all of the above (and the older pddr.csv / fsm.log formats); prints BF3 field changes, before/after differences, FPGA status changes, FPGA counters per phase (before cut / dark / restore→lock / lock→+400 ms / later), `--series` per-ms counters, packet gaps, ethtool deltas. |
+
+### Checks
+- `merge_rec.py` on `rec2_d1000` reproduces the earlier timeline, now with all decoded page 0/2 fields.
+- Synthetic run exercises snapshot diffs, read errors, SLRG version switch, CMAC phases and series.
+- Not checked: real read times for SLRG/SLTP/PPCNT, which reads the host is allowed to make in DPU mode, whether the CMAC 1 ms loop keeps its period while `lm.py` busy-polls, and whether the CMAC counts framing/bad-code errors while unlocked.
+
+### Limitations and open questions
+- TICK is a write to the CMAC (statistics only). While `cmac_stats_poll.py` runs, `ethtool -S` on the onic netdev must not run (it writes TICK too).
+- None of these counters can show the raw waveform the BF3 sends while the FPGA is unlocked (silence vs Clause 73 pages vs training frames). That needs an RX activity detector in the RTL or an ILA.
+
+---
+
+## 12-08-26_recorder-fixes
+**Type:** implementation
+
+**Date:** 2026-12-08
+
+**Summary:** First hardware test of the 12-07-26_all-counters-recorders tools, and three changes. On max-dev-4, `bf3_regs.py snapshot` made 34 reads in 0.19 s (5.7 ms each). The card refused 5 of them with register status 4 ("register not supported", rc 0x203): SLRG lanes 0–3 and PPCNT Per_Traffic_Class_Congestion. On max-fpga1, `cmac_stats_poll.py` ran 2000 cycles in 2 s, so it keeps the 1 ms period.
+
+### What was done
+| File | Change | Why |
+|---|---|---|
+| `scripts/bf3_regs.py` | "all" skips the 5 refused reads (REFUSED set); default slow list drops SLRG | they always fail from the host in DPU mode |
+| `scripts/udp_blast.py` | `--tick` (batch interval, default 1 ms as before) | with 1 ms batches the first packet after a cut is only timed to ~1 ms |
+| `scripts/fpga_rec.sh` | FPGA→BF3 stream 2000 → 10 000 pps, one packet every 100 µs | finer first-packet timing |
+| `scripts/bf3_rec.sh` | BF3→FPGA stream in 100 µs batches; FAST reads add PPCNT IEEE_802_3 (EVERY=3) | time when the BF3 port's own frame counters stop and restart, to place the data gate (port vs host side) |
+| `scripts/merge_rec.py` | traffic counters in the poll are reported as STOPS / STARTS moving | readable start/stop times |
+
+### Checks
+- `udp_blast.py --pps 10000 --tick 0.0001` on the Mac: 10 000 packets in 1.000 s.
+- Merge stop/restart reporting tested on synthetic data only.
+- Cost: with the IEEE counters in the fast list, PDDR0 is sampled about every 20 ms instead of about every 13 ms.
+
+---
+
+## 12-08-26_pddr-page1-decode
+**Type:** implementation
+
+**Date:** 2026-12-08
+
+**Summary:** `bf3_layouts.json` now decodes PDDR page 1 (troubleshooting): `monitor_opcode`, the firmware's own status code (for example 57 = signal not detected, 2–4 = AN failure, 14 = remote fault, 128 = troubleshooting in process), and `status_message`, its ASCII status text (baseline: "No issue was observed"). Before, the generator dropped both: an unresolved nested union and a >32-bit array. Also `advanced_opcode_assumed`: mstreg 4.21 lists an `advanced_opcode` that the public database lacks, assumed to be the dword at page offset 0x8. Tested offline only.
+
+### What was done
+- `scripts/gen_bf3_layouts.py`: picks `pddr_monitor_opcode_ext` for page 1, and adds a `strings` entry for `status_message` (register bytes 20–255).
+- `scripts/merge_rec.py`: decodes `strings` entries as text and prints their changes.
+
+### Limitations
+- The full opcode list is in the `pddr_monitor_opcode_ext` description in mstflint's `register_access_table.adb`. The meaning of `advanced_opcode` is unknown, and so is its offset (assumed).
+
+---
+
+## 12-08-26_rec3-all-counters
+**Type:** experiment
+
+**Date:** 2026-12-08
+
+**Summary:** First two-sided cut recorded with every reachable register: 27 BF3 reads in rotation plus PDDR0/PDDR2 back to back, and all 136 CMAC registers every 1 ms. The PHY timing repeats rec_d1000/rec2_d1000 (BF3 PHY up about 132 ms after our signal returns; FPGA link up at 147.1 ms). New findings:
+- (1) During the dark the BF3 firmware's own status reads "Negotiation failure" (PDDR1 monitor_opcode 2), and PTYS says AN was not performed. The port comes up by parallel detect while AN is enabled.
+- (2) **The data gate is inside the BF3, between port and host.** The BF3 port counted about 70 FPGA frames received by 166–173 ms, but the host got the first one only at 185.6 ms. The port transmitted 0 frames between −629 ms and 166–173 ms while the host sent 100 kpps; the first BF3 frame reached the FPGA at 188.9 ms.
+- (3) After the link dropped, the port discarded 3754 host frames (37.5 ms of traffic at 100 kpps). After that, host frames stopped reaching the port at all. That matches a ~40 ms reaction upstream of the port on the way down as well as on the way up.
+- (4) The FPGA CMAC counts nothing while unlocked: 65 framing errors per lane and 172 bad codes, all in the 1 ms slice of the loss, then 0. Its counters cannot show what the BF3 sends.
+
+n = 1.
+
+### Goal
+PLAN: BF3 firmware characterisation. Find out what each side does in the ~140 ms recovery and the ~40 ms data gate, with all counters available without an RTL change.
+
+### Setup
+| Item | Value |
+|---|---|
+| FPGA | max-fpga1, link_monitor bitstream as in 12-07-26_bf3-pddr-two-sided, MODE 0, `lm.py run --dark-ms 1000` (TX inhibit) |
+| BF3 | max-dev-4, B3220 fw 32.43.2402, DPU mode, AN on (all 11 ext speeds, `ext_eth_proto_admin` 0x3ff2), FEC auto (RS active) |
+| Link | U250 port 0 ↔ BF3 port 0, FS QSFP-100G-PC015 DAC |
+| Recorders | `bf3_rec.sh` (12-07 version: FAST PDDR0,PDDR2, EVERY 2, SLRG still in the slow list), `fpga_rec.sh` with `cmac_stats_poll.py` (1 ms, TICK) |
+| Traffic | BF3→FPGA 100 kpps, FPGA→BF3 2000 pps (`udp_blast.py` pre-`--tick`, 1 ms batches) |
+| Reads | BF3: 2322 reads, 6.46 ms each, 68 errors (SLRG refused); PDDR0/PDDR2 each 929×, others 18–19× (about every 800 ms). FPGA: 11000 slices, period 1.000 ms (max 1.000) |
+
+### Results
+Times in ms after the FPGA TX restore. BF3 read windows are [start, end] of the register access.
+
+> Correction (12-08-26_rec4-rec5-forced-100g): the [a, b] windows here are only the duration of the read that first saw the change. The change can lie anywhere from the previous read of the same register to b, so the true windows are wider (by one read cycle of that register).
+
+| ms | Side | Event |
+|---|---|---|
+| −1000.0 | FPGA | TX inhibited |
+| −998.8 | FPGA | RX lost (block lock, lane sync, FEC status → 0); 65 framing errors/lane, 172 bad codes, 3 uncorrected codewords in that 1 ms slice, then 0 for the rest of the dark |
+| −998.5 | BF3 host | last FPGA packet (seq 4025) |
+| [−1000.7, −994.1] | BF3 | PDDR2: lanes disabled, PCS lock bits 0, TX/RX lanes partly powered down (0xf → 8), pd_count 1 → 0 |
+| [−994.0, −986.9] | BF3 | PDDR1: "No issue was observed" → **"Negotiation failure"** (opcode 2) |
+| [−986.9, −980.2] | BF3 | Active → Polling, neg mode → CL73, FEC off |
+| [−980.2, −973.5] | BF3 | TX lanes powered (0xf), RX off, signal-detect stage, speeds 0 |
+| −913 … −53 | BF3 | RX lanes power on/off 11 times, sometimes 2 or 3 lanes only (0x3, 0x7, 0xc); intervals irregular |
+| [−892.9, −890.6] | BF3 | PAOS oper_status up → down (≥94 ms after the loss: first PAOS read after it) |
+| [−863.7, −860.5] | BF3 | PTYS an_status 3 → 4 "AN was not performed, link is down", speed 0 |
+| −383 … −290 | BF3 | SLTP lanes 0–3 report status 0 (readout invalid), amplitude/taps 0, lane_speed 0; first reads after the cut |
+| −247 | FPGA | RX reset not caused by link_monitor (RS-FEC lane mapping cleared); also at −247 in rec2 |
+| [11.0, 17.7] | BF3 | RX powered, signal found, pd_debug → rate config |
+| 17.7 … 112.2 | BF3 | no change in pages 0/2 |
+| [112.2, 118.9] | BF3 | activate sub-FSM |
+| [125.6, 132.4] | BF3 | rx_speed 0 → 1; pd done |
+| [139.1, 145.8] | BF3 | Active, parallel detect, RS-FEC |
+| 143.3 / 145.4 / 147.1 | FPGA | first FEC lane lock / all lanes, block lock / link up |
+| [145.8, 152.6] | BF3 | PCS locked on 4 lanes; tx/rx speed 2 |
+| [166.2, 173.0] | BF3 | port counters: +70 frames received since −629 (FPGA sent 70 frames in 138–173); **0 frames transmitted since −629** |
+| 183.7 → 185.6 | FPGA → BF3 host | first packet through (seq 6392); lost 2366 |
+| 188.9 | FPGA | first BF3 frame received (host 189.0) |
+| 613 / 714 / 743 | BF3 | slow reads: PDDR1 "No issue", PAOS up, PTYS AN not performed / link up, 100G CR4 |
+
+Firmware timers (PDDR8 before/after): `time_to_link_up` 1131 → 1132 ms.
+
+Before/after counters on the BF3 port:
+- host sent 1,500,000 frames; the port transmitted 1,381,248 OK and counted 3754 `if_out_discards` (`tx_discards_phy`);
+- that leaves 114,998 frames (1.15 s at 100 kpps) dropped before the port without being counted there;
+- 3754 + 114,998 frames = 1.187 s, which equals the outage seen at the FPGA (−998.8 to +188.9 = 1187.7 ms).
+
+On the FPGA, CMAC TX counted 2 frames/ms throughout the dark, so the MAC keeps sending into the inhibited transmitter.
+
+Observations:
+- The gate (~40 ms) is not in the PHY. Both PHYs were locked by about 152 ms and the port counted received frames, yet nothing reached the host before 185.6 ms and the port sent nothing before about 188 ms. In DPU mode host traffic crosses the embedded switch managed by the Arm, and the host never saw the link go down (`KEEP_ETH_LINK_UP`). So the likely place is the eswitch / Arm-side handling of the uplink port's link event. Not identified.
+- "Negotiation failure" during the dark, with AN enabled and AN never performed, supports the idea that the ~100 ms wait belongs to the BF3's AN-then-parallel-detect flow. The status was not sampled inside the 100 ms window (page 1 is read every ~800 ms here).
+
+### Checks
+- The PHY timeline matches rec_d1000 and rec2_d1000 within the ~7 ms read windows (BF3 PHY up at 132 ms, FPGA link up at 147–148 ms).
+- `link_down_events_phy` 509 → 510 (one link-down for one cut).
+- Read errors only for the known-refused SLRG.
+
+### How to reproduce
+Machines: max-dev-4 and max-fpga1 (both `sudo`), the Mac. Scripts from `testbed/scripts/` copied to max-dev-4 `~/` and max-fpga1 `~/testbed/`.
+```bash
+# max-dev-4
+sudo ~/bf3_rec.sh rec3_d1000
+# max-fpga1, when bf3_rec.sh says so
+sudo ~/testbed/fpga_rec.sh rec3_d1000 1000
+# Mac: copy max-dev-4:bf3_pddr/rec3_d1000/* and max-fpga1:fpga_rec/rec3_d1000/* into one folder, then
+python3 testbed/scripts/merge_rec.py testbed/results/bf3_pddr_baseline/rec3_d1000 --to 400
+```
+| File | Content |
+|---|---|
+| `testbed/results/bf3_pddr_baseline/rec3_d1000/` | `regs_poll.csv`, `regs_before/after.csv`, `cmac.csv`, `rec_rec3_d1000.json`, `rx.csv`, `bf3_ethtool_*`, `fpga_ethtool_*`, pages 0/2/6/8, logs |
+
+### Limitations and open questions
+- n = 1. The slow registers (PDDR1, PAOS, PTYS, SLTP, PPCNT) were read only every ~800 ms, so their times are bounded only loosely. The IEEE frame counters bracket the gate between −629 and 166–173 ms.
+- SLTP zeros during the dark are "readout invalid" (status 0), so they do not prove the BF3 TX is silent.
+- `merge_rec.py` now hides `STAT_RX_BIP_OVERRIDE` (it holds the last received BIP byte, which changes every read).
+- Next: run B (PDDR1/2/0 fast, for the 100 ms window); the same with the 12-08 scripts (frame counters fast); AN off / forced 100G on the BF3; Arm-side link-event timestamps for the gate.
+
+---
+
+## 12-08-26_rec4-rec5-forced-100g
+**Type:** experiment
+
+**Date:** 2026-12-08
+
+**Summary:** Two 1000 ms cuts, identical except for the BF3 link mode:
+- rec4: autonegotiation on, as in all earlier runs;
+- rec5: autonegotiation off, forced to 100GBASE-CR4 (`mstlink --speeds 100G_4X --link_mode_force`).
+
+**Forcing removed ~115 ms of the BF3's recovery.**
+- The FPGA's first FEC lock on the BF3 signal (= the BF3 transmits valid 100G again) moved from 143.1 to 28.5 ms after our restore, and FPGA link up from 147.0 to 30.6 ms.
+- The firmware's own timer `time_to_link_up_sd_to_phy_up` (PDDR8) went from 132 ms to 27 ms.
+
+**The data gate behind the PHY did not go away.**
+- rec5: first BF3 frame at the FPGA 41.7 ms after FPGA link up.
+- rec4: 0.0 ms. In earlier runs it was 24, 40 and 42 ms.
+- So the gate varies from 0 to ~42 ms and does not depend on the link mode.
+
+n = 1 per mode, but the AN-on recovery has now repeated to within 0.8 ms over 4 runs.
+
+### Goal
+PLAN: BF3 firmware characterisation. Find out whether the ~100+ ms the BF3 spends before bringing up its link belongs to its negotiation flow. In earlier runs the BF3 reported "AN not performed" and "Negotiation failure", yet came up by parallel detect.
+
+### Setup
+| Item | Value |
+|---|---|
+| FPGA | max-fpga1, link_monitor bitstream as in 12-07-26_bf3-pddr-two-sided, MODE 0, `lm.py run --dark-ms 1000` |
+| BF3 | max-dev-4, B3220 fw 32.43.2402, DPU mode |
+| BF3 link mode | rec4: AN on, `ext_eth_proto_admin` 0x3ff2, `an_disable_admin` 0. rec5: `an_disable_admin` 1, `ext_eth_proto_admin` 0x200 (CAUI-4 / 100GBASE-CR4 only), FEC auto (RS active in both). Read from PTYS in `regs_before.csv` of each run |
+| Link | U250 port 0 ↔ BF3 port 0, FS QSFP-100G-PC015 DAC |
+| Recorders | 12-08 versions. `bf3_rec.sh` with `FAST=PDDR0,PDDR1,PDDR2,PPCNT_IEEE_802_3_Counters EVERY=4`: each fast register read about every 28 ms, others about every 2.5 s. `fpga_rec.sh` with `cmac_stats_poll.py` (1 ms) |
+| Traffic | BF3→FPGA 100 kpps (10 every 100 µs); FPGA→BF3 10 kpps (1 every 100 µs) |
+| Reads | rec4 2235, rec5 2239 BF3 reads, 0 errors, 6.7 ms each; FPGA 11000 slices of 1.0 ms each |
+
+### What was done
+1. rec4 with the BF3 as before.
+2. `sudo mstlink -d 01:00.0 --speeds 100G_4X --link_mode_force --yes` on max-dev-4; mstlink then showed the link up at 100G with RS-FEC.
+3. rec5.
+4. Revert attempted with `mstlink --speeds` and the original 11 speeds. mstlink refuses the five speeds the cable does not support (50G_1X, 100G_2X, 100G_1X, 200G_4X, 200G_2X). AN is ON again (`an_disable_admin` 0). The enabled mask is 0x2f2 instead of the original 0x3ff2. This is the same set once masked by the cable's capability (0x2f2), but it is not byte-identical. Exact restore pending (via `mstreg --set ext_eth_proto_admin=0x3ff2`).
+
+### Results
+Times in ms after the FPGA TX restore. BF3 windows are [start of the previous read of that register, end of the read that saw the change] (merge_rec.py fixed today; see Checks).
+
+FPGA side (link_monitor, 3.1 ns resolution) and first packets:
+
+| Event | rec4 AN on | rec5 forced |
+|---|---|---|
+| FPGA first FEC lock (BF3 sends valid 100G) | 143.06 | 28.53 |
+| FPGA all lanes locked, block lock | 145.37 | 28.95 |
+| FPGA link up (`rx_status`) | 147.05 | 30.62 |
+| First BF3 frame at the FPGA | 147.08 | 72.30 |
+| First FPGA packet at the BF3 host (sent at) | 143.4 (141.3) | 68.8 (66.7) |
+| Data gate (first BF3 frame − FPGA link up) | 0.0 | 41.7 |
+| FPGA→BF3 packets lost (seq) | 11,413 | 10,666 |
+
+BF3 side:
+
+| Event | rec4 AN on | rec5 forced |
+|---|---|---|
+| PDDR8 `time_to_link_up_sd_to_phy_up` (firmware timer, after the cut) | 132 | 27 |
+| PDDR8 `time_to_link_up_disable_to_sd` | 1000 | 1000 |
+| PDDR2 signal detect → + rate config (`pd_debug` 0x20 → 0x60) | [−5.8, 35.8] | – |
+| PDDR2 → + activate sub-FSM (0x60 → 0xe0) | [84.2, 118.6] | – |
+| PDDR2 all bits at once (0x20 → 0x1e0), PCS locked on 4 lanes | – | [−2.4, 37.9] |
+| PDDR2 PCS locked, tx/rx speed 2 | [111.9, 152.2] | [−2.4, 37.9] |
+| PDDR1 "Negotiation failure" → "No issue" | [104.5, 145.5] | [−9.6, 31.2] |
+| PDDR0 Polling/CL73 → Active/parallel detect | [97.8, 138.8] | [17.7, 51.4] |
+| Port `a_frames_received_ok` starts | [118.7, 159.1] | [11.1, 44.7] |
+| Port `a_frames_transmitted_ok` starts | [118.7, 159.1] | [65.0, 99.3] |
+
+Observations:
+- **With AN on, the long wait sits between "rate config" and "activate sub-FSM"** in the BF3's bring-up flow: about 75–100 ms with nothing else changing. With AN off, all bring-up steps finish within the first ~30 ms. So most of the BF3's 132 ms is its negotiate-then-fall-back flow, not lane bring-up.
+- Even in forced mode, during the dark the firmware reports `neg_mode_active` CL73, `phy_mngr_fsm_state` Polling and "Negotiation failure". These labels do not by themselves mean negotiation is running.
+- The remaining ~28 ms in forced mode, from our restore to the BF3 sending valid 100G, is not broken down yet. Signal detect itself (`disable_to_sd`) is at the 1000 ms dark length on the firmware's ms clock.
+- **The gate is independent of the PHY.** rec5: the port counted received frames by 44.7 ms, but the host saw the first packet at 68.8 ms. The BF3's first frame reached the FPGA at 72.3, 41.7 ms after both PHYs were up. In every run so far the first data in the two directions passes within 2.5–4.3 ms of each other (BF3 host first, then the FPGA), which suggests one event opens both.
+- Gate across all five two-sided runs: 23.9 (rec_d1000), 40.1 (rec2), 41.7 (rec3), 0.0 (rec4), 41.7 (rec5) ms.
+
+### Checks
+- Forced mode was really active in rec5: PTYS `an_disable_admin` 1, admin 0x200 in both snapshots. rec4: 0 and 0x3ff2.
+- AN-on recovery repeats: FPGA first FEC lock 143.06–143.79 ms over rec_d1000, rec2, rec3 and rec4.
+- `link_down_events_phy` 510 → 511 (rec4) → 512 (rec5).
+- **merge_rec.py window bug fixed.** Until now a BF3 change was printed with the window of the read that saw it (~7 ms). The true window starts at the previous read of the same register (up to ~28 ms earlier here). Corrections are noted under 12-07-26_bf3-pddr-fastpoll and 12-08-26_rec3-all-counters. All numbers in this entry use the fixed windows.
+- Unexplained, not used: in rec5 the CMAC status registers read "locked" (block lock all lanes, RS-FEC aligned) for the single 1 ms slice at −247.1 ms. That coincides with the FPGA's own periodic RX reset, while link_monitor saw no lock then. Likely a register artifact of the RX reset; not seen in rec3/rec4.
+
+### How to reproduce
+Machines: max-dev-4, max-fpga1 (both `sudo`), the Mac.
+```bash
+# max-dev-4 (rec4), then max-fpga1 when told
+sudo FAST=PDDR0,PDDR1,PDDR2,PPCNT_IEEE_802_3_Counters EVERY=4 ~/bf3_rec.sh rec4_an_on
+sudo ~/testbed/fpga_rec.sh rec4_an_on 1000
+# max-dev-4: force 100G, check, record rec5
+sudo mstlink -d 01:00.0 | tee ~/mstlink_before_force.txt
+sudo mstlink -d 01:00.0 --speeds 100G_4X --link_mode_force --yes
+sudo FAST=PDDR0,PDDR1,PDDR2,PPCNT_IEEE_802_3_Counters EVERY=4 ~/bf3_rec.sh rec5_forced
+sudo ~/testbed/fpga_rec.sh rec5_forced 1000
+# Mac
+python3 testbed/scripts/merge_rec.py testbed/results/bf3_pddr_baseline/rec5_forced --from -30 --to 200
+python3 testbed/scripts/merge_window.py testbed/results/bf3_pddr_baseline/rec4_an_on testbed/results/bf3_pddr_baseline/rec5_forced
+```
+| File | Content |
+|---|---|
+| `testbed/results/bf3_pddr_baseline/rec4_an_on/`, `rec5_forced/` | BF3 + FPGA files as in 12-08-26_rec3-all-counters; rec5 also `mstlink_before_force.txt`, `mstlink_after_revert.txt` |
+| `testbed/scripts/merge_window.py` | new: stacks several runs on one timeline, one line per run with the data gate |
+| `testbed/scripts/bf3_window_loop.sh`, `fpga_window_loop.sh` | new: many cuts, one BF3 register per cut, on shared UTC time slots (for the next experiment) |
+
+### Limitations and open questions
+- n = 1 per mode. The fast registers were sampled every ~28 ms, so the BF3 windows are 30–40 ms wide.
+- The BF3's enabled speed mask is 0x2f2 after the revert, not 0x3ff2. Effectively the same on this cable, but restore it exactly before further AN-on runs.
+- The gate (0–42 ms) is probably in the DPU (eswitch / Arm handling of the port's link event); not identified. The window-loop runs will give ~58 more samples of it.
+- Next: window loop with AN on, one register per cut (~6.7 ms sampling), to resolve the BF3 bring-up steps inside the 100+ ms.
