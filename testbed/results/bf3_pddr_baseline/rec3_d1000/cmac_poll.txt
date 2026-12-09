@@ -1,0 +1,1 @@
+cmac_stats_poll: 11000 cycles of 27 status + 109 counters, period 1.0 ms, out /home/max-fpga1/fpga_rec/rec3_d1000/cmac.csv

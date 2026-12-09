@@ -1,0 +1,1659 @@
+{
+"0": [
+[
+"neg_mode_active",
+0,
+16,
+4,
+{
+"0": "protocol_was_not_negotiated",
+"1": "MLPN_rev0_negotiated",
+"2": "CL73_Ethernet_negotiated",
+"3": "Protocol_according_to_Parallel_detect",
+"4": "Standard_IB_negotiated"
+}
+],
+[
+"proto_active",
+0,
+20,
+4,
+{
+"1": "InfiniBand",
+"4": "Ethernet",
+"8": "NVLink"
+}
+],
+[
+"resilink_fec_ind",
+0,
+28,
+1,
+null
+],
+[
+"ib_phy_fsm_state",
+4,
+8,
+8,
+{
+"0": "IB_AN_FSM_DISABLED",
+"1": "IB_AN_FSM_INITIALY",
+"2": "IB_AN_FSM_RCVR_CFG",
+"3": "IB_AN_FSM_CFG_TEST",
+"4": "IB_AN_FSM_WAIT_RMT_TEST",
+"5": "IB_AN_FSM_WAIT_CFG_ENHANCED",
+"6": "IB_AN_FSM_CFG_IDLE",
+"7": "IB_AN_FSM_LINK_UP",
+"8": "IB_AN_FSM_POLLING"
+}
+],
+[
+"eth_an_fsm_state",
+4,
+16,
+8,
+null
+],
+[
+"phy_mngr_fsm_state",
+4,
+24,
+8,
+{
+"0": "Disabled",
+"1": "Open_port",
+"2": "Polling",
+"3": "Active",
+"4": "Close_port",
+"5": "Phy_up",
+"6": "Sleep",
+"7": "Rx_disable",
+"8": "Signal_detect",
+"9": "Receiver_detect",
+"10": "Sync_peer",
+"11": "Negotiation",
+"12": "Training",
+"13": "SubFSM_active",
+"14": "Protocol_Detect",
+"15": "Unkown",
+"16": "Reserved",
+"17": "Waiting_state"
+}
+],
+[
+"loopback_mode",
+24,
+0,
+12,
+{
+"0": "No_loopback_active",
+"1": "Phy_remote_loopback",
+"2": "Phy_local_loopback",
+"4": "External_local_loopback"
+}
+],
+[
+"pri_or_sec",
+24,
+14,
+2,
+{
+"0": "Not_supported_or_not_chosen_yet",
+"1": "Primary",
+"2": "Secondary"
+}
+],
+[
+"fec_mode_request",
+28,
+0,
+16,
+null
+],
+[
+"fec_mode_active",
+28,
+16,
+16,
+{
+"0": "No_FEC",
+"1": "Firecode_FEC",
+"2": "Standard_RS_FEC",
+"3": "Standard_LL_RS_FEC",
+"4": "Interleaved_Quad_RS_FEC",
+"5": "Interleaved_Quad_RS_FEC_PLR",
+"6": "Interleaved_Standard_RS_FEC",
+"7": "Standard_RS_KP4_FEC",
+"8": "Interleaved_Octet_RS_FEC_PLR",
+"9": "Ethernet_Consortium_LL_50G_RS_FEC",
+"10": "Interleaved_Ethernet_Consortium_LL_50G_RS_FEC",
+"11": "Interleaved_Standard_RS_FEC_PLR",
+"12": "RS_FEC",
+"13": "LL_FEC",
+"14": "Ethernet_Consortium_LL_50G_RS_FEC_PLR",
+"15": "Interleaved_Ethernet_Consortium_LL_50G_RS_FEC_PLR",
+"16": "Interleaved_Double_RS_Half_KP4_FEC_PLR",
+"17": "Interleaved_Quad_RS_Half_KP4_FEC_PLR",
+"18": "Interleaved_Octet_RS_Half_KP4_FEC_PLR"
+}
+],
+[
+"eth_100g_fec_support",
+32,
+0,
+4,
+null
+],
+[
+"eth_25g_50g_fec_support",
+32,
+4,
+4,
+null
+],
+[
+"profile_fec_in_use",
+32,
+16,
+16,
+null
+],
+[
+"eth_an_link_enabled",
+44,
+0,
+32,
+null
+],
+[
+"link_health",
+56,
+0,
+4,
+{
+"0": "disabled",
+"1": "attention",
+"2": "healthy",
+"3": "not_monitored"
+}
+],
+[
+"attention_trigger",
+56,
+5,
+8,
+{
+"0": "N_A",
+"1": "PLR_Tx_BW_Loss",
+"2": "Recovery_BW_Loss",
+"3": "Effective_BER",
+"4": "symbol_error_count",
+"5": "Raw_BER",
+"6": "PLR_Rx_BW_Loss",
+"7": "Port_total_BW_Loss",
+"8": "Link_down_count",
+"9": "Symbol_BER"
+}
+],
+[
+"attention_trigger_metric",
+56,
+13,
+7,
+{
+"0": "N_A",
+"1": "metric1",
+"2": "metric2",
+"3": "metric3",
+"4": "metric4",
+"5": "metric5",
+"6": "metric6",
+"7": "metric7",
+"8": "metric8",
+"9": "metric9",
+"10": "metric10",
+"11": "metric11",
+"12": "metric12",
+"13": "metric13",
+"14": "metric14",
+"15": "metric15"
+}
+],
+[
+"link_health_config_changed",
+56,
+20,
+1,
+null
+],
+[
+"test_mode_fsm_state",
+56,
+24,
+8,
+{
+"0": "Disable",
+"1": "Open_lane",
+"2": "Idle_mode_b",
+"3": "Close_lane",
+"4": "Receiver_detect",
+"5": "Idle_mode_a",
+"6": "Signal_detect",
+"7": "Auto_fix_reversal_polarity",
+"8": "Tuning_in_progress"
+}
+],
+[
+"local_host_class",
+60,
+0,
+3,
+null
+],
+[
+"remote_host_class",
+60,
+4,
+3,
+null
+],
+[
+"channel_diff_loss",
+60,
+8,
+5,
+null
+]
+],
+"2": [
+[
+"port_notifications",
+0,
+0,
+8,
+null
+],
+[
+"negotiation_mask",
+0,
+8,
+8,
+null
+],
+[
+"remote_device_type",
+0,
+24,
+8,
+null
+],
+[
+"lp_ib_revision",
+4,
+0,
+8,
+null
+],
+[
+"ib_revision",
+4,
+8,
+8,
+null
+],
+[
+"num_of_negotiation_attempts",
+4,
+16,
+16,
+null
+],
+[
+"phy_manager_disable_mask",
+8,
+0,
+24,
+null
+],
+[
+"hw_link_phy_state",
+8,
+24,
+8,
+{
+"16": "sleeping_delay",
+"17": "sleeping_quiet",
+"32": "polling_active",
+"33": "polling_quiet",
+"48": "disable",
+"49": "update_retimer",
+"64": "config_debounce",
+"65": "config_receiver",
+"66": "config_wait_remote",
+"67": "config_tx_reverse_lanes",
+"68": "config_enhanced",
+"69": "config_test",
+"70": "confg_wait_remote_test",
+"71": "config_wait_cfg_enhanced",
+"72": "config_idle",
+"80": "linkup",
+"81": "Linkup_Tx_Idle",
+"82": "Linkup_Tx_Empty",
+"96": "recover_retrain",
+"97": "recover_wait_remote",
+"98": "recover_idle",
+"99": "Local_down_cmd",
+"100": "Remote_down_cmd",
+"101": "uphy_recovery_send_ts1",
+"102": "uphy_recovery_send_pam2",
+"103": "uphy_recovery_send_pam4",
+"104": "uphy_recovery_peq",
+"112": "test",
+"128": "Force_send_ts1",
+"144": "Force_send_ts2",
+"160": "Force_Sent_Idle",
+"176": "Force_send_ts_Mlnx",
+"192": "Force_send_ts3",
+"208": "Force_LinkUp",
+"224": "Go_To_Quiet",
+"225": "Retimer_Align",
+"226": "Quiet_Entry",
+"227": "Quiet",
+"228": "Wake",
+"229": "Wake_Tx_Sleep0",
+"230": "Send_Announce",
+"231": "Tx_HS",
+"232": "Wait_For_Cdr_Lock"
+}
+],
+[
+"pcs_phy_state",
+12,
+0,
+32,
+null
+],
+[
+"lp_proto_enabled",
+16,
+0,
+32,
+null
+],
+[
+"lp_fec_mode_request",
+20,
+0,
+16,
+null
+],
+[
+"lp_fec_mode_support",
+20,
+16,
+16,
+null
+],
+[
+"ib_last_link_down_reason",
+24,
+0,
+32,
+null
+],
+[
+"eth_last_link_down_lane",
+28,
+24,
+32,
+null
+],
+[
+"speed_deg_db",
+36,
+0,
+32,
+null
+],
+[
+"degrade_grade_lane0",
+40,
+0,
+24,
+null
+],
+[
+"degrade_grade_lane1",
+44,
+0,
+24,
+null
+],
+[
+"degrade_grade_lane2",
+48,
+0,
+24,
+null
+],
+[
+"degrade_grade_lane3",
+52,
+0,
+24,
+null
+],
+[
+"num_of_presets_tested_lane7",
+56,
+0,
+5,
+null
+],
+[
+"num_of_presets_tested_lane6",
+56,
+8,
+5,
+null
+],
+[
+"num_of_presets_tested_lane5",
+56,
+16,
+5,
+null
+],
+[
+"num_of_presets_tested_lane4",
+56,
+24,
+5,
+null
+],
+[
+"kr_startup_debug_indications_5",
+60,
+0,
+16,
+null
+],
+[
+"kr_startup_debug_indications_4",
+60,
+16,
+16,
+{
+"1": "Local_frame_lock",
+"2": "Remote_frame_lock",
+"4": "Local_Frame_lock_timer_expired",
+"8": "Remote_Frame_lock_timer_expired",
+"16": "Local_receiver_ready",
+"32": "Remote_receiver_ready",
+"64": "max_wait_timer_expired",
+"128": "Wait_timer_done",
+"256": "Hold_off_timer_expired",
+"512": "link_fail_inhibit_timer_expired"
+}
+],
+[
+"kr_startup_debug_indications_7",
+64,
+0,
+16,
+null
+],
+[
+"kr_startup_debug_indications_6",
+64,
+16,
+16,
+{
+"1": "Local_frame_lock",
+"2": "Remote_frame_lock",
+"4": "Local_Frame_lock_timer_expired",
+"8": "Remote_Frame_lock_timer_expired",
+"16": "Local_receiver_ready",
+"32": "Remote_receiver_ready",
+"64": "max_wait_timer_expired",
+"128": "Wait_timer_done",
+"256": "Hold_off_timer_expired",
+"512": "link_fail_inhibit_timer_expired"
+}
+],
+[
+"num_of_presets_tested_lane3",
+68,
+0,
+5,
+null
+],
+[
+"num_of_presets_tested_lane2",
+68,
+8,
+5,
+null
+],
+[
+"num_of_presets_tested_lane1",
+68,
+16,
+5,
+null
+],
+[
+"num_of_presets_tested_lane0",
+68,
+24,
+5,
+null
+],
+[
+"eth_an_debug_indication",
+80,
+0,
+32,
+null
+],
+[
+"ib_phy_fsm_state_trace",
+84,
+0,
+16,
+null
+],
+[
+"rounds_waited_for_peer_to_end_test",
+84,
+16,
+5,
+null
+],
+[
+"eth_an_watchdog_cnt",
+84,
+21,
+2,
+null
+],
+[
+"fall_from_cfg_idle_cdr_cnt",
+84,
+23,
+3,
+null
+],
+[
+"fall_from_cfg_idle_cnt",
+84,
+26,
+3,
+null
+],
+[
+"cdr_not_locked_cnt",
+84,
+29,
+3,
+null
+],
+[
+"kr_startup_debug_indications_1",
+88,
+0,
+16,
+null
+],
+[
+"kr_startup_debug_indications_0",
+88,
+16,
+16,
+{
+"1": "Local_frame_lock",
+"2": "Remote_frame_lock",
+"4": "Local_Frame_lock_timer_expired",
+"8": "Remote_Frame_lock_timer_expired",
+"16": "Local_receiver_ready",
+"32": "Remote_receiver_ready",
+"64": "max_wait_timer_expired",
+"128": "Wait_timer_done",
+"256": "Hold_off_timer_expired",
+"512": "link_fail_inhibit_timer_expired"
+}
+],
+[
+"kr_startup_debug_indications_3",
+92,
+0,
+16,
+null
+],
+[
+"kr_startup_debug_indications_2",
+92,
+16,
+16,
+{
+"1": "Local_frame_lock",
+"2": "Remote_frame_lock",
+"4": "Local_Frame_lock_timer_expired",
+"8": "Remote_Frame_lock_timer_expired",
+"16": "Local_receiver_ready",
+"32": "Remote_receiver_ready",
+"64": "max_wait_timer_expired",
+"128": "Wait_timer_done",
+"256": "Hold_off_timer_expired",
+"512": "link_fail_inhibit_timer_expired"
+}
+],
+[
+"tx_tuning_stages_lane",
+96,
+28,
+32,
+{
+"1": "Single_preset_stage",
+"2": "multiple_preset_stage",
+"4": "LMS"
+}
+],
+[
+"plu_tx_pwrup",
+100,
+0,
+8,
+null
+],
+[
+"plu_rx_pwrup",
+100,
+8,
+8,
+null
+],
+[
+"plu_tx_polarity",
+100,
+16,
+8,
+null
+],
+[
+"plu_rx_polarity",
+100,
+24,
+8,
+null
+],
+[
+"irisc_status",
+104,
+0,
+4,
+null
+],
+[
+"ib_cfg_delay_timeout",
+104,
+4,
+2,
+null
+],
+[
+"sd_valid",
+104,
+6,
+1,
+null
+],
+[
+"plu_tx_speed",
+104,
+8,
+4,
+null
+],
+[
+"plu_rx_speed",
+104,
+12,
+4,
+null
+],
+[
+"signal_detected",
+104,
+24,
+8,
+null
+],
+[
+"stamping_reason",
+108,
+0,
+32,
+{
+"1": "com_codes_is_zero",
+"2": "rx_cdr_check_force_mode",
+"4": "com_code_compliance",
+"8": "eth_56g_stamped",
+"16": "non_mlx_qsfp_transceiver",
+"32": "non_mlx_sfp_transceiver",
+"64": "ib_comp_codes",
+"128": "edr_comp",
+"256": "fdr_comp"
+}
+],
+[
+"kr_frame_lock_tuning_failure_events_count",
+112,
+0,
+32,
+null
+],
+[
+"kr_full_tuning_failure_count",
+116,
+0,
+32,
+null
+],
+[
+"pm_debug_indication",
+120,
+0,
+16,
+{
+"1": "phy_test_mode",
+"2": "force_mode_en"
+}
+],
+[
+"ib_debug_indication",
+120,
+16,
+16,
+{
+"1": "cause_plr_tx_max_outstanding_cells"
+}
+],
+[
+"pm_catastrophic_enum",
+124,
+0,
+7,
+null
+],
+[
+"pm_cat_val",
+124,
+7,
+1,
+null
+],
+[
+"an_catastrophic_enum",
+124,
+8,
+7,
+null
+],
+[
+"an_cat_val",
+124,
+15,
+1,
+null
+],
+[
+"hst_catastrophic_enum",
+124,
+16,
+7,
+null
+],
+[
+"hst_cat_val",
+124,
+23,
+1,
+null
+],
+[
+"pd_catastrophic_enum",
+124,
+24,
+7,
+null
+],
+[
+"pd_cat_val",
+124,
+31,
+1,
+null
+],
+[
+"pd_debug_indication",
+128,
+0,
+32,
+{
+"1": "speed_change_high_speed_module",
+"2": "False_positive_signal_detect",
+"4": "Nv2nv_force",
+"8": "bad_kr_mask",
+"16": "kr_mlx_peer",
+"32": "entered_signal_detect",
+"64": "entered_rate_config",
+"128": "entered_activate_sunfsm",
+"256": "entered_done",
+"512": "entered_subfsm_fail"
+}
+],
+[
+"pd_count",
+132,
+0,
+6,
+null
+],
+[
+"fp_signal_detect_count",
+132,
+8,
+6,
+null
+],
+[
+"hst_mismatch_reason",
+132,
+16,
+2,
+null
+],
+[
+"psi_collision2",
+132,
+22,
+5,
+null
+],
+[
+"psi_collision1",
+132,
+27,
+5,
+null
+],
+[
+"nlpn_debug_ind_mask",
+136,
+0,
+8,
+{
+"1": "nonce_match_fail",
+"2": "timeout",
+"4": "hs_neg",
+"8": "dme_neg"
+}
+],
+[
+"phy2mod_speed_req",
+140,
+0,
+32,
+null
+],
+[
+"phy2mod_deactivate_lanes",
+144,
+0,
+8,
+null
+],
+[
+"phy2mod_ack_lanes",
+144,
+8,
+8,
+null
+],
+[
+"one_pll_mod",
+144,
+29,
+1,
+null
+],
+[
+"no_dme_mod",
+144,
+30,
+1,
+null
+],
+[
+"eeprom_prsnt",
+144,
+31,
+1,
+null
+],
+[
+"rx_bypass_mux_plt0",
+148,
+0,
+2,
+null
+],
+[
+"rx_bypass_mux_plt1",
+148,
+2,
+2,
+null
+],
+[
+"tx_bypass_mux_plt0",
+148,
+4,
+2,
+null
+],
+[
+"tx_bypass_mux_plt1",
+148,
+6,
+2,
+null
+],
+[
+"reconciliation_mux_plt0",
+148,
+8,
+2,
+null
+],
+[
+"reconciliation_mux_plt1",
+148,
+10,
+2,
+null
+],
+[
+"macsec_en_plt0_s0",
+148,
+12,
+1,
+null
+],
+[
+"macsec_en_plt0_s1",
+148,
+13,
+1,
+null
+],
+[
+"macsec_en_plt1_s0",
+148,
+14,
+1,
+null
+],
+[
+"macsec_en_plt1_s1",
+148,
+15,
+1,
+null
+],
+[
+"cnt_rx_frame_received_ok_s0",
+148,
+16,
+4,
+null
+],
+[
+"cnt_rx_frame_received_ok_s1",
+148,
+20,
+4,
+null
+],
+[
+"port_xmit_pkts_inc_s0",
+148,
+24,
+4,
+null
+],
+[
+"port_xmit_pkts_inc_s1",
+148,
+28,
+4,
+null
+],
+[
+"plr_rtt_ndr_4x_kp4_threshold",
+152,
+0,
+16,
+null
+],
+[
+"plr_rtt_hdr_threshold",
+152,
+16,
+16,
+null
+],
+[
+"plr_rtt_ndr_2x_kp4_threshold",
+156,
+0,
+16,
+null
+],
+[
+"plr_rtt_xdr_1x_kp4_threshold",
+156,
+16,
+16,
+null
+],
+[
+"plr_rtt_ndr_2x_ell_threshold",
+160,
+0,
+16,
+null
+],
+[
+"plr_rtt_ndr_4x_ell_threshold",
+160,
+16,
+16,
+null
+],
+[
+"plr_rtt_xdr_1x_ell_threshold",
+164,
+0,
+16,
+null
+],
+[
+"plr_rtt_xdr_2x_kp4_threshold",
+164,
+16,
+16,
+null
+],
+[
+"nv_link_generation",
+168,
+0,
+5,
+{
+"0": "nv_link_5",
+"1": "nv_link_6",
+"2": "nv_link_7",
+"3": "nv_link_8"
+}
+],
+[
+"plr_rtt_xdr_2x_ell_threshold",
+168,
+16,
+16,
+null
+],
+[
+"mode_b_fsm_state_lane_0",
+192,
+0,
+4,
+null
+],
+[
+"mode_b_fsm_state_lane_1",
+192,
+4,
+4,
+null
+],
+[
+"apsu_oper",
+204,
+0,
+2,
+null
+],
+[
+"hop_count_oper",
+204,
+3,
+2,
+null
+],
+[
+"lt_peer_det_oper",
+204,
+6,
+2,
+null
+],
+[
+"nlut_oper",
+204,
+9,
+2,
+null
+],
+[
+"training_en_oper",
+204,
+12,
+2,
+null
+]
+],
+"6": [
+[
+"down_blame",
+0,
+0,
+4,
+{
+"0": "Unknown",
+"1": "Local_phy",
+"2": "Remote_phy"
+}
+],
+[
+"down_intent",
+0,
+4,
+4,
+{
+"0": "Unknown",
+"1": "intentional",
+"2": "unintentional"
+}
+],
+[
+"local_reason_opcode",
+4,
+0,
+8,
+null
+],
+[
+"recovery_entry_reason",
+4,
+16,
+8,
+{
+"0": "No_link_down_indication",
+"1": "Unknown_reason",
+"2": "Hi_BER",
+"3": "Block_Lock_loss",
+"4": "Alignment_loss",
+"5": "FEC_sync_loss",
+"6": "PLL_lock_loss",
+"7": "FIFO_overflow",
+"8": "false_SKIP_condition",
+"9": "Minor_Error_threshold_exceeded",
+"10": "Physical_layer_retransmission_timeout",
+"11": "Heartbeat_errors",
+"12": "Link_Layer_credit_monitoring_watchdog",
+"13": "Link_Layer_integrity_threshold_exceeded",
+"14": "Link_Layer_buffer_overrun",
+"15": "Down_by_outband_command_with_healthy_link",
+"16": "Down_by_outband_command_for_link_with_hi_ber",
+"17": "Down_by_inband_command_with_healthy_link",
+"18": "Down_by_inband_command_for_link_with_hi_ber",
+"19": "Down_by_verification_GW",
+"20": "Received_Remote_Fault",
+"21": "Received_TS1",
+"22": "Down_by_management_command",
+"23": "Cable_was_unplugged",
+"24": "Cable_access_issue",
+"25": "Cable_Thermal_shutdown",
+"26": "Current_issue",
+"27": "Power_budget",
+"28": "Fast_recovery_raw_ber",
+"29": "Fast_recovery_effective_ber",
+"30": "Fast_recovery_symbol_ber",
+"31": "Fast_recovery_credit_watchdog",
+"32": "Peer_side_down_to_sleep_state",
+"33": "Peer_side_down_to_disable_state",
+"34": "Peer_side_down_to_disable_and_port_lock",
+"35": "Peer_side_down_due_to_thermal_event",
+"36": "Peer_side_down_due_to_force_event",
+"37": "Peer_side_down_due_to_reset_event",
+"38": "Reset_no_power_cycle",
+"39": "Fast_recovery_tx_plr_trigger",
+"40": "Down_due_to_HW_force_event",
+"42": "L1_exit_failure",
+"43": "too_many_link_error_recoveries",
+"44": "Down_due_to_contain_mode",
+"45": "BW_loss_threshold_exceeded",
+"46": "ELS_laser_fault",
+"47": "Hi_SER",
+"48": "down_by_nmx_adminstate_cmd",
+"49": "flua_ber_below_threshold_in_guard_time",
+"50": "Received_Local_Fault",
+"51": "Received_Link_Interruption",
+"52": "Manual_debug_mode",
+"53": "command_triggered_recovery",
+"58": "Recovery_BW_loss_threshold_exceeded",
+"59": "Peer_side_down_due_to_contain_mode",
+"60": "module_unexpected_reset_or_low_power",
+"61": "Down_due_to_contain_mode_rx",
+"62": "Down_due_to_contain_mode_tx",
+"64": "serdes_uphy_fatal_indication",
+"65": "serdes_ophy_fatal_indication",
+"66": "down_due_to_rs_fec_consec_bad_cw_threshold_exceeded"
+}
+],
+[
+"remote_reason_opcode",
+8,
+0,
+8,
+null
+],
+[
+"e2e_reason_opcode",
+12,
+0,
+8,
+null
+],
+[
+"ts1_opcode",
+12,
+12,
+4,
+null
+],
+[
+"l1_failure_reason",
+12,
+16,
+4,
+null
+],
+[
+"last_recovery_state",
+12,
+20,
+4,
+null
+],
+[
+"num_of_symbol_ber_alarms",
+16,
+0,
+16,
+null
+],
+[
+"last_raw_ber_magnitude",
+16,
+16,
+8,
+null
+],
+[
+"last_raw_ber_coef",
+16,
+24,
+4,
+null
+],
+[
+"cons_raw_norm_ber",
+16,
+28,
+4,
+null
+],
+[
+"max_raw_ber_magnitude",
+20,
+0,
+8,
+null
+],
+[
+"max_raw_ber_coef",
+20,
+8,
+4,
+null
+],
+[
+"min_raw_ber_magnitude",
+20,
+16,
+8,
+null
+],
+[
+"min_raw_ber_coef",
+20,
+24,
+4,
+null
+],
+[
+"num_of_raw_ber_alarms",
+24,
+0,
+16,
+null
+],
+[
+"num_of_eff_ber_alarms",
+24,
+16,
+16,
+null
+],
+[
+"time_to_link_down_to_disable",
+28,
+0,
+32,
+null
+],
+[
+"time_to_link_down_to_rx_loss",
+32,
+0,
+32,
+null
+],
+[
+"min_eff_ber_magnitude",
+36,
+0,
+8,
+null
+],
+[
+"min_eff_ber_coef",
+36,
+8,
+4,
+null
+],
+[
+"last_eff_ber_magnitude",
+36,
+16,
+8,
+null
+],
+[
+"last_eff_ber_coef",
+36,
+24,
+4,
+null
+],
+[
+"cons_eff_norm_ber",
+36,
+28,
+4,
+null
+],
+[
+"max_eff_ber_magnitude",
+40,
+0,
+8,
+null
+],
+[
+"max_eff_ber_coef",
+40,
+8,
+4,
+null
+],
+[
+"max_symbol_ber_magnitude",
+40,
+16,
+8,
+null
+],
+[
+"max_symbol_ber_coef",
+40,
+24,
+4,
+null
+],
+[
+"cons_symbol_norm_ber",
+40,
+28,
+4,
+null
+],
+[
+"min_symbol_ber_magnitude",
+44,
+0,
+8,
+null
+],
+[
+"min_symbol_ber_coef",
+44,
+8,
+4,
+null
+],
+[
+"last_symbol_ber_magnitude",
+44,
+16,
+8,
+null
+],
+[
+"last_symbol_ber_coef",
+44,
+24,
+4,
+null
+],
+[
+"hi_ser_counter",
+48,
+0,
+8,
+null
+],
+[
+"pcs_phy_state_latched",
+52,
+0,
+32,
+null
+],
+[
+"apsu_restart_reason_opcode",
+56,
+0,
+8,
+{
+"0": "apsu_restarted_due_to_fail",
+"1": "apsu_restarted_due_to_link_fail"
+}
+]
+],
+"8": [
+[
+"up_reason_mng",
+0,
+0,
+4,
+null
+],
+[
+"up_reason_drv",
+0,
+8,
+4,
+null
+],
+[
+"up_reason_pwr",
+0,
+16,
+4,
+null
+],
+[
+"time_to_link_up",
+4,
+0,
+32,
+null
+],
+[
+"fast_link_up_status",
+8,
+0,
+4,
+null
+],
+[
+"time_to_link_up_phy_up_to_active",
+12,
+0,
+32,
+null
+],
+[
+"time_to_link_up_sd_to_phy_up",
+16,
+0,
+32,
+null
+],
+[
+"time_to_link_up_disable_to_sd",
+20,
+0,
+32,
+null
+],
+[
+"time_to_link_up_disable_to_pd",
+24,
+0,
+32,
+null
+],
+[
+"time_of_module_conf_done_up",
+28,
+0,
+32,
+null
+],
+[
+"time_of_module_conf_done_down",
+32,
+0,
+32,
+null
+],
+[
+"time_logical_init_to_active",
+36,
+0,
+32,
+null
+],
+[
+"total_time_pcs_local_fault",
+40,
+0,
+32,
+null
+],
+[
+"total_time_pcs_remote_fault",
+44,
+0,
+32,
+null
+],
+[
+"time_on_last_hi_ser",
+48,
+0,
+32,
+null
+],
+[
+"last_phy_data_groups_collection_time",
+52,
+0,
+16,
+null
+],
+[
+"last_data_groups_collection_time",
+52,
+16,
+16,
+null
+],
+[
+"last_module_data_groups_collection_time",
+56,
+0,
+16,
+null
+],
+[
+"last_serdes_data_groups_collection_time",
+56,
+16,
+16,
+null
+],
+[
+"apsu_total_time",
+64,
+0,
+12,
+null
+],
+[
+"apsu_ilt_time",
+64,
+16,
+12,
+null
+]
+]
+}

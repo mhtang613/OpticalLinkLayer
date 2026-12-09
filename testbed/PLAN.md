@@ -9,7 +9,7 @@ after an optical circuit change into three areas:
 
 | Area | In scope? |
 |---|---|
-| Transceiver (pluggable optics) | **No.** We don't have the hardware. |
+| Transceiver (pluggable optics) | **Not yet; now needed.** We have no optical modules. Q3 (see "Research questions") needs them: AN/LT findings on copper don't carry over to fibre |
 | RDMA layer (suspend/resume) | **Optional.** Already tested in simulation; skip in hardware if it takes too long. |
 | **NIC** | **Yes. This plan.** |
 
@@ -152,44 +152,106 @@ results (for example, V3b replacing V2b if it prevents stuck runs).
 - Link-up to first frame on the FPGA (idea 4, from `rx_frame_seen`), plus the host-side first packet.
 - FPGA→BF3 frames lost and the gap length.
 
-### Draft: v3, auto-negotiation and link training on the FPGA NIC (pending license)
+### v3: auto-negotiation and link training on the FPGA NIC (pending license)
 
-**Status:** draft, 2026-12-04. Blocked on the `cmac_an_lt` license (asked ajamian on
-2026-12-04). Today the server has it only as Design_Linking, which synthesizes but won't
-write a bitstream. Implement and run once the license arrives.
+**Status:** plan updated 2026-12-09. Blocked on the full `cmac_an_lt` license (asked
+ajamian on 2026-12-04; follow up). The build server has it only as Design_Linking:
+designs synthesize and implement, but no bitstream is written.
 
-**Goal.** Make the FPGA NIC go through the same IEEE 802.3 bring-up as a commodity NIC
-(Clause 73 auto-negotiation + Clause 92 link training, with their real timers) against
-the BF3, which has auto-negotiation on. Every stage is then timed on the FPGA. Experiment 1
-showed the FPGA without AN/LT recovers in a few ms once the BF3's signal returns. v3 adds
-back the stages that make commodity NICs take ~1.45 s (proposal, Figure 1), so the
-reconfiguration-aware fast path can be shown removing them on the same hardware.
+**Why this matters now (findings of 12-08, LOG `12-08-26_rec3-all-counters` and
+`12-08-26_rec4-rec5-forced-100g`).** Against our FPGA, which never negotiates:
+
+| BF3 setting | BF3 sends valid 100G again | First data through | What the BF3 does |
+|---|---|---|---|
+| AN on (default) | 143 ms | 147–189 ms | tries Clause 73 AN, hears nothing for ~100 ms, then *parallel detect*: link up with **no link training** |
+| AN off, forced 100G | 28.5 ms | 72 ms | no AN attempt; link up as soon as its lanes lock |
+
+- The remaining 0–42 ms from link up to first data is inside the DPU (eswitch/Arm),
+  in both modes.
+- Link training never ran in any of our runs: the BF3 TX stays at default settings (SLTP
+  presets invalid). The link is still error-free: 0 corrected FEC codewords on both sides.
+
+The proposal's Figure 1(a) shows ~1.45 s for ConnectX-7, BF3 and Thor2 against an
+electrical switch. **ConnectX-7 with AN off still took 1.50 s.** So the time depends on
+the partner's behaviour, not only on the NIC's own setting.
+
+Our FPGA, as built, is a partner that never answers AN. That puts the BF3 on a short
+path a real NIC or switch would never trigger.
+
+**Hypotheses v3 tests:**
+- *H1.* The ~1 s appears only when the partner answers AN: AN completes, then Clause 92
+  link training runs, under its 500 ms deadlines (the "2 × 500 ms" in Figure 1).
+- *H2.* Forcing one end is not enough when the other end still negotiates. This would
+  explain the ConnectX-7 AN-off result.
+- *H3.* On a short DAC at 25G/lane, link training buys no signal quality over defaults.
+  Measured as FEC corrected codewords and BER.
+
+**Goal.** Make the FPGA a partner that can behave like a commodity NIC (AN + LT on,
+real IEEE timers) or like today (forced), switchable at run time. Then time every
+bring-up phase on the FPGA at 3.1 ns resolution, from the partner's side, which two
+BF3s can never show us.
+
+**Run matrix** (each cell: 20 cuts of 1000 ms, same cut and traffic as experiment 2,
+BF3 recorder with PDDR0/1/2 fast):
+
+| # | FPGA | BF3 | Stands for | Expected |
+|---|---|---|---|---|
+| M1 | forced (today) | AN on | NIC vs a partner that never negotiates | 143 ms (rec4, measured) |
+| M2 | forced | forced | both ends pre-agreed: the crude fast path | 28.5 ms (rec5, measured) |
+| M3 | AN + LT on | AN on | commodity NIC ↔ NIC/switch, Figure 1(a) | ~1 s if H1 |
+| M4 | AN on, LT off | AN on | splits AN from LT | between M1 and M3 |
+| M5 | AN + LT on | forced | Figure 1(a) "ConnectX-7, autoneg off" | ~1.5 s if H2 |
+| M6 | forced, TX settings cached from an M3 training | forced | proposal idea (b): agree once, reuse on every planned cut | ≈ M2, with M3's signal quality |
+
+M1 and M2 rerun on the v3 bitstream as baselines (same hardware build for every cell).
+
+**Measured in every run:**
+- link_monitor stages, plus the new AN/LT events;
+- BF3 PDDR0/1/2 changes and the PDDR8 firmware timers;
+- TX settings on both sides: BF3 SLTP, and the FPGA LT coefficients;
+- FEC corrected/uncorrected codewords on both sides after recovery;
+- first packet each way.
 
 **Changes for the v3 build:**
 
 | Area | Change |
 |---|---|
-| CMAC IP | `CONFIG.INCLUDE_AUTO_NEG_LT_LOGIC {1}` on both ports (needs `cmac_an_lt`); keep RS-FEC and the GT control ports |
-| CMAC configuration | Use the AN/LT control registers (AXI-Lite) to advertise 100GBASE-CR4 with RS-FEC, and turn AN and LT on or off at run time |
-| link_monitor | Widen the event vector from 24 to 32 bits; add AN/LT status (AN complete, the parallel-detection/link-control state, LT signal detect, frame lock, training done) so each bring-up phase gets a timestamp |
-| Recovery modes | New MODE bit: "AN/LT on" (commodity-like baseline) vs "forced, known peer" (skip AN/LT and reuse the agreed mode and TX equalizer settings: proposal idea (b), "caching link state") |
-| Driver | onic reports link down/up to Linux (carrier), like a commodity driver; measure the host-side delay too |
-| Tools | `lm.py` stage list extended with the AN/LT phases; `exp_run.sh` unchanged |
+| CMAC IP | `CONFIG.INCLUDE_AUTO_NEG_LT_LOGIC {1}` on port 0 (port 1 only if timing allows); keep RS-FEC and the GT control ports |
+| CMAC configuration | AN/LT control registers (AXI-Lite; today they read `0xffffffff` because the logic is absent): advertise 100GBASE-CR4 + RS-FEC, AN and LT on/off at run time |
+| link_monitor | Event vector 24 → 32 bits. New events: AN start, link partner pages received, AN complete, parallel-detection fault, LT signal detect, LT frame lock, LT training, LT training done/fail. Exact `stat_an_*` / `stat_lt_*` names to be taken from the generated IP |
+| TX settings | Read the coefficients LT settled on; in forced mode, optionally drive the GT TX pre/post-cursor and swing ports with them (M6) |
+| Tools | `lm.py` stage list and MODE bits; `fpga_rec.sh` sets the AN/LT mode per run; `merge_rec.py` prints the new events |
 
-**Variants** (same cut configuration as experiment 2):
+**This week, before the license (no cable change, no bitstream needed):**
+1. Follow up the license request. Check whether AMD has an evaluation license for the
+   CMAC AN/LT logic; one that writes time-limited bitstreams is enough for experiments.
+2. Generate the CMAC IP with AN/LT under Design_Linking and run synthesis and
+   implementation. This checks timing (v1 met it by 1 ps), and gives the exact status
+   ports and register map for the link_monitor and tool changes.
+3. Read PG203's AN/LT chapter: parallel detection support, timers, how to read the LT
+   result, and whether LT can be skipped while AN stays on (needed for M4).
+4. Write the RTL and testbench changes on a new branch; build as soon as the license arrives.
+5. Restore the BF3 to its original speed list (`ext_eth_proto_admin` 0x3ff2) with `mstreg`.
 
-| Variant | Behavior |
-|---|---|
-| V3-AN | AN + LT on at both ends: full standard bring-up after every cut |
-| V3-forced | AN/LT off on the FPGA (as today), with the BF3 AN on and then off |
-| V3-cached | AN/LT on by default, but after a planned cut, skip straight to the cached mode and TX settings for the known peer |
-| combined | V3-cached + the best experiment-2 PHY speedups |
+**Next week (cable change): BF3 port 0 ↔ BF3 port 1 loop.** This is the commodity
+reference with no FPGA: AN on both, forced both, and one of each. Cut by taking one port
+down for 1 s. Timing comes from both ports' PDDR8 firmware timers and polled pages.
+This gives H1/H2 a second, independent check and tells whether the FPGA in M3/M5
+behaves like a real NIC.
+
+**Later: optics.** Fibre links have no Clause 73 AN or LT; the speed follows from the
+module type. So v3 explains the copper result of Figure 1(a), not the optical
+3–6 s of Figure 1(b). That needs 100G optical modules and fibre (e.g. 100G-SR4) on
+both FPGA ↔ BF3 and BF3 ↔ BF3.
 
 **Risks:**
-- Timing: v1 met timing by only 1 ps, and AN/LT adds logic on both ports.
-- Interoperability: getting the BF3 and the FPGA through AN/LT together may take debugging.
-- An evaluation license makes bitstreams that stop working after a few hours on the card, so experiments must fit inside that window (reload as needed).
-- With an evaluation license, results are fine for research, but the bitstream can't be kept running.
+- Timing: v1 met timing by only 1 ps, and AN/LT adds logic. Port 0 only if needed.
+- Interoperability: the BF3 and the Xilinx AN/LT logic may need debugging to agree
+  (RS-FEC bits, LT presets).
+- An evaluation license makes bitstreams that stop after a few hours on the card. Each
+  session of the matrix must fit inside that window (reload as needed over JTAG only).
+- If the BF3 against the FPGA in M3 does not take ~1 s, the switch in Figure 1 may be
+  the slow side. The BF3 loop test then decides.
 
 ## Steps
 
@@ -202,9 +264,113 @@ reconfiguration-aware fast path can be shown removing them on the same hardware.
 | 4 | Experiment 1 | | 20 cuts × 3 dark times |
 | 5 | Experiment 2: one rebuild with all RTL changes, then V0–V3b, V-all, optional 2b (see the experiment 2 plan) | max-dev-5, max-fpga1, max-dev-4 | One variant at a time, then the best combination |
 | 6 | Results and plots in `testbed/`; entries in the experiment log | | |
+| 7 | v3: AN/LT on the FPGA, run matrix M1–M6 (see the v3 plan) | max-dev-5, max-fpga1, max-dev-4 | Blocked on the `cmac_an_lt` license; synthesis and RTL can start now |
+| 8 | BF3 port-to-port loop (commodity reference) | max-dev-4 | Needs a cable change |
+| 9 | Optics: 100G optical modules + fibre on FPGA ↔ BF3 and BF3 ↔ BF3; module flags timed during cuts (Q3) | max-fpga1, max-dev-4 | Needs modules and fibre; then a peer-changing cut (fibre switch or OCS) |
 
 **Loading a new bitstream** (from `SETUP.md`): shut down max-fpga1 → program over JTAG through
 max-hw-server1 → remove and rescan `b8:00.0`/`.1` on nga3 → start max-fpga1 → `insmod`.
+
+## Research questions opened by the BF3 results (2026-12-09)
+
+The 12-08 runs showed that the BF3's recovery time depends on what is at the other end
+and on how both ends are set up. It ranges from 28.5 ms (both forced) to 143 ms (BF3
+negotiates, partner never answers). The proposal's Figure 1 shows ~1.45 s (NIC against a
+switch that negotiates). That raises three questions the plan must answer before we
+claim anything about negotiation.
+
+### Q1. Do AI clusters need auto-negotiation (AN) and link training (LT) at all?
+
+What each one is for:
+- **AN** agrees speed and FEC with a partner whose abilities are unknown.
+- **LT** tunes each transmitter's equalization to the specific copper channel, by feedback
+  from the receiver.
+
+What we know:
+- AI training and inference fabrics are uniform: one NIC model, one speed and FEC per
+  tier, set by the operator. Under an OCS schedule the next peer is known in advance. So the
+  *agreement* AN provides is already known (assumption; check against vendor deployment
+  guides).
+- On our link (25G NRZ per lane, short passive DAC FS QSFP-100G-PC015) LT is not needed. The BF3 never trained in any
+  run (default TX settings, presets invalid) and the link had 0 corrected FEC codewords
+  in every run.
+
+What we don't know:
+- Whether LT is needed at the lane rates AI clusters use: 50G and 100G PAM4 per lane, for
+  400G/800G ports. Margins there are much smaller, and copper links at those rates are
+  normally trained. If training is needed, the answer is "train once per peer, then reuse
+  the result" (proposal idea (b)), not "skip it".
+- Why ConnectX-7 with AN off still took 1.50 s against a switch (Figure 1). Either the
+  switch side still negotiated (H2), or something other than AN/LT dominates there.
+
+How we answer it:
+- v3 run matrix: M3 vs M6 measures the time LT costs, and the signal quality it buys over
+  defaults and over cached settings (FEC corrected codewords, BER, both sides).
+- BF3 port-to-port loop: AN on, AN off, one of each.
+- Limitation: our hardware is 100G with 25G lanes. We can't measure PAM4 lanes; for those
+  we can only cite vendor documentation and the standard.
+
+### Q2. Which of our experiments need AN/LT, and which mode is the fair baseline?
+
+So far the FPGA never negotiates, so every BF3 number we have is "a BF3 against a forced
+partner". That is neither the commodity default (both ends negotiate, as shipped) nor
+a planned fast path. Rules from now on:
+- **Every result states both ends' modes** (FPGA: forced / AN / AN+LT; BF3: AN on / forced).
+- **"Commodity baseline" claims use both ends negotiating** (v3 M3), or the BF3 loop with AN
+  on. Experiments 1 and 2 are relabelled "BF3 vs a forced partner" in their summaries.
+- **"Fast path" claims use both ends pre-agreed** (M2, M6), so the saving is measured
+  against M3 on the same bitstream.
+- **Not affected by the mode:**
+  - the FPGA-side stages (PCS/FEC lock, resets, watchdog: experiments 1 and 2);
+  - the DPU data gate (0–42 ms in both BF3 modes).
+  These stand as measured.
+
+Open:
+- Is the DPU gate the same with a negotiating partner?
+- Does the BF3's 143 ms parallel-detect path occur in practice at all? It does whenever one
+  side is forced and the other is not: a half-configured fabric.
+
+### Q3. What does an optical fabric change?
+
+**Bring-up on fibre is different.**
+- Optical Ethernet links have no AN or LT on the fibre. The speed follows from the
+  module type.
+- The NIC talks to the module over a short electrical link with preset settings, chosen
+  through the module's management interface (CMIS).
+- So the ~100 ms AN wait we measured is a copper effect and likely absent with optics.
+
+**New stages appear in the module.** The module must:
+- detect the loss of light (and usually squelch its outputs);
+- re-acquire the new signal: clock recovery, and in DSP modules equalization;
+- clear its loss-of-signal and loss-of-lock flags.
+
+The NIC firmware then has to notice those flags, possibly by slow polling over the
+module's management bus (hypothesis). Figure 1(b) reports 3–6 s for optical links even
+with AN off, so the time there is spent in these stages, firmware, or RDMA, not in AN.
+
+**An OCS adds what our DAC tests never had:**
+- both ends go dark at the same moment;
+- after every reconfiguration the receiver locks to a *different* transmitter, with
+  different power, frequency offset and channel. All our cuts reconnect the same peer.
+
+That is where per-peer state caching (proposal idea (c), equalizer and clock state)
+matters, and where the 750 ms CMAC watchdog and our fast-watchdog variant may behave
+differently.
+
+**What carries over from the DAC tests:**
+- the method: FPGA cut and ns timestamps, plus BF3 firmware registers read during the cut;
+- the FPGA-side stage measurements;
+- the DPU gate.
+
+**What doesn't:** the AN wait and anything about LT.
+
+How we answer it:
+- 100G optical modules (e.g. 100G-SR4 pair and an MPO fibre) on FPGA ↔ BF3, then BF3 ↔ BF3.
+- Cut by FPGA TX inhibit; the far module should squelch, to be checked.
+- Read the module's status pages during the cut (PDDR page 3, `mlxlink -m`) to time its
+  loss-of-signal and lock flags.
+- Later: a cut that changes the peer (a fibre switch or the MEMS OCS testbed), to test
+  relock to a new transmitter.
 
 ## Open questions and risks
 
@@ -218,6 +384,8 @@ max-hw-server1 → remove and rescan `b8:00.0`/`.1` on nga3 → start max-fpga1 
   UG578 (GTY) and PG203 (CMAC).
 - **The BF3's auto-negotiation fallback:** how the BF3 falls back from auto-negotiation to forced mode against a
   peer that doesn't negotiate, and how long that takes. Experiment 1 measures it.
+  *Answered 12-08:* ~100 ms of failed AN, then parallel detect with no link training; 143 ms in all
+  (see 2026-12-08 findings).
 - **Timing closure:** the monitor runs at 322 MHz next to the CMAC; keep it small and
   registered.
 
@@ -260,3 +428,17 @@ max-hw-server1 → remove and rescan `b8:00.0`/`.1` on nga3 → start max-fpga1 
   firing as a `gt_rxresetdone` drop.
 - **Host tools** (`scripts/`): `lm.py` (cut control, trace readout, per-stage analysis),
   `exp_run.sh` (repeated cuts with BF3 traffic), `summarize.py`.
+
+### 2026-12-08: BF3 side, two-sided recordings (LOG 12-07-26_bf3-pddr-two-sided to 12-08-26_rec4-rec5-forced-100g)
+
+- With AN on, the BF3 is ready to send valid 100G again **143 ms** after our signal returns
+  (4 runs, 143.1–143.8). About 100 ms of that is a failed AN attempt (the firmware status
+  reads "Negotiation failure"), then parallel detect. Link training never runs.
+- **Variant 2b done (rec5): BF3 AN off, forced 100G → 28.5 ms.** The firmware's own timer
+  "signal detect → PHY up" went from 132 to 27 ms. The link stayed error-free.
+- **Data gate in the DPU:** link up → first data takes 0–42 ms (5 runs), in both
+  modes. The BF3 port counts received frames before its host sees any, and it sends
+  nothing until the gate opens. First packet: 147–189 ms (AN on), 72 ms (forced).
+- These short times hold because our FPGA never negotiates (see v3). The proposal's
+  ~1.45 s was BF3/ConnectX-7 against an electrical switch.
+

@@ -1,0 +1,20604 @@
+{
+"source": "mstflint tools_layouts/adb/prm/hca/ext/register_access_table.adb",
+"reads": {
+"PDDR0": {
+"reg_id": 20529,
+"size": 256,
+"request": "00010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_port",
+"1": "Near_End_Port",
+"2": "Internal_IC_LR_Port",
+"3": "Far_End_Port"
+}
+],
+[
+"plane_ind",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"3": "Out_of_band_or_PCI"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"module_ind_type",
+0,
+24,
+2,
+{
+"0": "CPO_or_pluggable_modules",
+"1": "OE",
+"2": "ELS"
+}
+],
+[
+"page_select",
+4,
+0,
+8,
+{
+"0": "Operational_info_page",
+"1": "Troubleshooting_info_page",
+"2": "Phy_info_page",
+"3": "Module_info_page",
+"6": "link_down_info",
+"8": "Link_up_info",
+"9": "Module_latched_flag_info_page",
+"11": "link_partner_info_page",
+"14": "cpo_module_info_page",
+"15": "link_health_fec_measure_info_page",
+"16": "APSU_info_page"
+}
+],
+[
+"module_info_ext",
+4,
+29,
+2,
+{
+"0": "dbm",
+"1": "uW"
+}
+],
+[
+"neg_mode_active",
+8,
+16,
+4,
+{
+"0": "protocol_was_not_negotiated",
+"1": "MLPN_rev0_negotiated",
+"2": "CL73_Ethernet_negotiated",
+"3": "Protocol_according_to_Parallel_detect",
+"4": "Standard_IB_negotiated"
+}
+],
+[
+"proto_active",
+8,
+20,
+4,
+{
+"1": "InfiniBand",
+"4": "Ethernet",
+"8": "NVLink"
+}
+],
+[
+"resilink_fec_ind",
+8,
+28,
+1,
+null
+],
+[
+"ib_phy_fsm_state",
+12,
+8,
+8,
+{
+"0": "IB_AN_FSM_DISABLED",
+"1": "IB_AN_FSM_INITIALY",
+"2": "IB_AN_FSM_RCVR_CFG",
+"3": "IB_AN_FSM_CFG_TEST",
+"4": "IB_AN_FSM_WAIT_RMT_TEST",
+"5": "IB_AN_FSM_WAIT_CFG_ENHANCED",
+"6": "IB_AN_FSM_CFG_IDLE",
+"7": "IB_AN_FSM_LINK_UP",
+"8": "IB_AN_FSM_POLLING"
+}
+],
+[
+"eth_an_fsm_state",
+12,
+16,
+8,
+null
+],
+[
+"phy_mngr_fsm_state",
+12,
+24,
+8,
+{
+"0": "Disabled",
+"1": "Open_port",
+"2": "Polling",
+"3": "Active",
+"4": "Close_port",
+"5": "Phy_up",
+"6": "Sleep",
+"7": "Rx_disable",
+"8": "Signal_detect",
+"9": "Receiver_detect",
+"10": "Sync_peer",
+"11": "Negotiation",
+"12": "Training",
+"13": "SubFSM_active",
+"14": "Protocol_Detect",
+"15": "Unkown",
+"16": "Reserved",
+"17": "Waiting_state"
+}
+],
+[
+"loopback_mode",
+32,
+0,
+12,
+{
+"0": "No_loopback_active",
+"1": "Phy_remote_loopback",
+"2": "Phy_local_loopback",
+"4": "External_local_loopback"
+}
+],
+[
+"pri_or_sec",
+32,
+14,
+2,
+{
+"0": "Not_supported_or_not_chosen_yet",
+"1": "Primary",
+"2": "Secondary"
+}
+],
+[
+"fec_mode_request",
+36,
+0,
+16,
+null
+],
+[
+"fec_mode_active",
+36,
+16,
+16,
+{
+"0": "No_FEC",
+"1": "Firecode_FEC",
+"2": "Standard_RS_FEC",
+"3": "Standard_LL_RS_FEC",
+"4": "Interleaved_Quad_RS_FEC",
+"5": "Interleaved_Quad_RS_FEC_PLR",
+"6": "Interleaved_Standard_RS_FEC",
+"7": "Standard_RS_KP4_FEC",
+"8": "Interleaved_Octet_RS_FEC_PLR",
+"9": "Ethernet_Consortium_LL_50G_RS_FEC",
+"10": "Interleaved_Ethernet_Consortium_LL_50G_RS_FEC",
+"11": "Interleaved_Standard_RS_FEC_PLR",
+"12": "RS_FEC",
+"13": "LL_FEC",
+"14": "Ethernet_Consortium_LL_50G_RS_FEC_PLR",
+"15": "Interleaved_Ethernet_Consortium_LL_50G_RS_FEC_PLR",
+"16": "Interleaved_Double_RS_Half_KP4_FEC_PLR",
+"17": "Interleaved_Quad_RS_Half_KP4_FEC_PLR",
+"18": "Interleaved_Octet_RS_Half_KP4_FEC_PLR"
+}
+],
+[
+"eth_100g_fec_support",
+40,
+0,
+4,
+null
+],
+[
+"eth_25g_50g_fec_support",
+40,
+4,
+4,
+null
+],
+[
+"profile_fec_in_use",
+40,
+16,
+16,
+null
+],
+[
+"eth_an_link_enabled",
+52,
+0,
+32,
+null
+],
+[
+"link_health",
+64,
+0,
+4,
+{
+"0": "disabled",
+"1": "attention",
+"2": "healthy",
+"3": "not_monitored"
+}
+],
+[
+"attention_trigger",
+64,
+5,
+8,
+{
+"0": "N_A",
+"1": "PLR_Tx_BW_Loss",
+"2": "Recovery_BW_Loss",
+"3": "Effective_BER",
+"4": "symbol_error_count",
+"5": "Raw_BER",
+"6": "PLR_Rx_BW_Loss",
+"7": "Port_total_BW_Loss",
+"8": "Link_down_count",
+"9": "Symbol_BER"
+}
+],
+[
+"attention_trigger_metric",
+64,
+13,
+7,
+{
+"0": "N_A",
+"1": "metric1",
+"2": "metric2",
+"3": "metric3",
+"4": "metric4",
+"5": "metric5",
+"6": "metric6",
+"7": "metric7",
+"8": "metric8",
+"9": "metric9",
+"10": "metric10",
+"11": "metric11",
+"12": "metric12",
+"13": "metric13",
+"14": "metric14",
+"15": "metric15"
+}
+],
+[
+"link_health_config_changed",
+64,
+20,
+1,
+null
+],
+[
+"test_mode_fsm_state",
+64,
+24,
+8,
+{
+"0": "Disable",
+"1": "Open_lane",
+"2": "Idle_mode_b",
+"3": "Close_lane",
+"4": "Receiver_detect",
+"5": "Idle_mode_a",
+"6": "Signal_detect",
+"7": "Auto_fix_reversal_polarity",
+"8": "Tuning_in_progress"
+}
+],
+[
+"local_host_class",
+68,
+0,
+3,
+null
+],
+[
+"remote_host_class",
+68,
+4,
+3,
+null
+],
+[
+"channel_diff_loss",
+68,
+8,
+5,
+null
+]
+]
+},
+"PDDR1": {
+"reg_id": 20529,
+"size": 256,
+"request": "00010000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_port",
+"1": "Near_End_Port",
+"2": "Internal_IC_LR_Port",
+"3": "Far_End_Port"
+}
+],
+[
+"plane_ind",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"3": "Out_of_band_or_PCI"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"module_ind_type",
+0,
+24,
+2,
+{
+"0": "CPO_or_pluggable_modules",
+"1": "OE",
+"2": "ELS"
+}
+],
+[
+"page_select",
+4,
+0,
+8,
+{
+"0": "Operational_info_page",
+"1": "Troubleshooting_info_page",
+"2": "Phy_info_page",
+"3": "Module_info_page",
+"6": "link_down_info",
+"8": "Link_up_info",
+"9": "Module_latched_flag_info_page",
+"11": "link_partner_info_page",
+"14": "cpo_module_info_page",
+"15": "link_health_fec_measure_info_page",
+"16": "APSU_info_page"
+}
+],
+[
+"module_info_ext",
+4,
+29,
+2,
+{
+"0": "dbm",
+"1": "uW"
+}
+],
+[
+"group_opcode",
+8,
+0,
+16,
+{
+"0": "Monitor_opcodes"
+}
+],
+[
+"monitor_opcode",
+12,
+0,
+16,
+null
+],
+[
+"advanced_opcode_assumed",
+16,
+0,
+32,
+null
+]
+],
+"strings": [
+[
+"status_message",
+20,
+236
+]
+]
+},
+"PDDR2": {
+"reg_id": 20529,
+"size": 256,
+"request": "00010000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_port",
+"1": "Near_End_Port",
+"2": "Internal_IC_LR_Port",
+"3": "Far_End_Port"
+}
+],
+[
+"plane_ind",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"3": "Out_of_band_or_PCI"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"module_ind_type",
+0,
+24,
+2,
+{
+"0": "CPO_or_pluggable_modules",
+"1": "OE",
+"2": "ELS"
+}
+],
+[
+"page_select",
+4,
+0,
+8,
+{
+"0": "Operational_info_page",
+"1": "Troubleshooting_info_page",
+"2": "Phy_info_page",
+"3": "Module_info_page",
+"6": "link_down_info",
+"8": "Link_up_info",
+"9": "Module_latched_flag_info_page",
+"11": "link_partner_info_page",
+"14": "cpo_module_info_page",
+"15": "link_health_fec_measure_info_page",
+"16": "APSU_info_page"
+}
+],
+[
+"module_info_ext",
+4,
+29,
+2,
+{
+"0": "dbm",
+"1": "uW"
+}
+],
+[
+"port_notifications",
+8,
+0,
+8,
+null
+],
+[
+"negotiation_mask",
+8,
+8,
+8,
+null
+],
+[
+"remote_device_type",
+8,
+24,
+8,
+null
+],
+[
+"lp_ib_revision",
+12,
+0,
+8,
+null
+],
+[
+"ib_revision",
+12,
+8,
+8,
+null
+],
+[
+"num_of_negotiation_attempts",
+12,
+16,
+16,
+null
+],
+[
+"phy_manager_disable_mask",
+16,
+0,
+24,
+null
+],
+[
+"hw_link_phy_state",
+16,
+24,
+8,
+{
+"16": "sleeping_delay",
+"17": "sleeping_quiet",
+"32": "polling_active",
+"33": "polling_quiet",
+"48": "disable",
+"49": "update_retimer",
+"64": "config_debounce",
+"65": "config_receiver",
+"66": "config_wait_remote",
+"67": "config_tx_reverse_lanes",
+"68": "config_enhanced",
+"69": "config_test",
+"70": "confg_wait_remote_test",
+"71": "config_wait_cfg_enhanced",
+"72": "config_idle",
+"80": "linkup",
+"81": "Linkup_Tx_Idle",
+"82": "Linkup_Tx_Empty",
+"96": "recover_retrain",
+"97": "recover_wait_remote",
+"98": "recover_idle",
+"99": "Local_down_cmd",
+"100": "Remote_down_cmd",
+"101": "uphy_recovery_send_ts1",
+"102": "uphy_recovery_send_pam2",
+"103": "uphy_recovery_send_pam4",
+"104": "uphy_recovery_peq",
+"112": "test",
+"128": "Force_send_ts1",
+"144": "Force_send_ts2",
+"160": "Force_Sent_Idle",
+"176": "Force_send_ts_Mlnx",
+"192": "Force_send_ts3",
+"208": "Force_LinkUp",
+"224": "Go_To_Quiet",
+"225": "Retimer_Align",
+"226": "Quiet_Entry",
+"227": "Quiet",
+"228": "Wake",
+"229": "Wake_Tx_Sleep0",
+"230": "Send_Announce",
+"231": "Tx_HS",
+"232": "Wait_For_Cdr_Lock"
+}
+],
+[
+"pcs_phy_state",
+20,
+0,
+32,
+null
+],
+[
+"lp_proto_enabled",
+24,
+0,
+32,
+null
+],
+[
+"lp_fec_mode_request",
+28,
+0,
+16,
+null
+],
+[
+"lp_fec_mode_support",
+28,
+16,
+16,
+null
+],
+[
+"ib_last_link_down_reason",
+32,
+0,
+32,
+null
+],
+[
+"eth_last_link_down_lane",
+36,
+24,
+32,
+null
+],
+[
+"speed_deg_db",
+44,
+0,
+32,
+null
+],
+[
+"degrade_grade_lane0",
+48,
+0,
+24,
+null
+],
+[
+"degrade_grade_lane1",
+52,
+0,
+24,
+null
+],
+[
+"degrade_grade_lane2",
+56,
+0,
+24,
+null
+],
+[
+"degrade_grade_lane3",
+60,
+0,
+24,
+null
+],
+[
+"num_of_presets_tested_lane7",
+64,
+0,
+5,
+null
+],
+[
+"num_of_presets_tested_lane6",
+64,
+8,
+5,
+null
+],
+[
+"num_of_presets_tested_lane5",
+64,
+16,
+5,
+null
+],
+[
+"num_of_presets_tested_lane4",
+64,
+24,
+5,
+null
+],
+[
+"kr_startup_debug_indications_5",
+68,
+0,
+16,
+null
+],
+[
+"kr_startup_debug_indications_4",
+68,
+16,
+16,
+{
+"1": "Local_frame_lock",
+"2": "Remote_frame_lock",
+"4": "Local_Frame_lock_timer_expired",
+"8": "Remote_Frame_lock_timer_expired",
+"16": "Local_receiver_ready",
+"32": "Remote_receiver_ready",
+"64": "max_wait_timer_expired",
+"128": "Wait_timer_done",
+"256": "Hold_off_timer_expired",
+"512": "link_fail_inhibit_timer_expired"
+}
+],
+[
+"kr_startup_debug_indications_7",
+72,
+0,
+16,
+null
+],
+[
+"kr_startup_debug_indications_6",
+72,
+16,
+16,
+{
+"1": "Local_frame_lock",
+"2": "Remote_frame_lock",
+"4": "Local_Frame_lock_timer_expired",
+"8": "Remote_Frame_lock_timer_expired",
+"16": "Local_receiver_ready",
+"32": "Remote_receiver_ready",
+"64": "max_wait_timer_expired",
+"128": "Wait_timer_done",
+"256": "Hold_off_timer_expired",
+"512": "link_fail_inhibit_timer_expired"
+}
+],
+[
+"num_of_presets_tested_lane3",
+76,
+0,
+5,
+null
+],
+[
+"num_of_presets_tested_lane2",
+76,
+8,
+5,
+null
+],
+[
+"num_of_presets_tested_lane1",
+76,
+16,
+5,
+null
+],
+[
+"num_of_presets_tested_lane0",
+76,
+24,
+5,
+null
+],
+[
+"eth_an_debug_indication",
+88,
+0,
+32,
+null
+],
+[
+"ib_phy_fsm_state_trace",
+92,
+0,
+16,
+null
+],
+[
+"rounds_waited_for_peer_to_end_test",
+92,
+16,
+5,
+null
+],
+[
+"eth_an_watchdog_cnt",
+92,
+21,
+2,
+null
+],
+[
+"fall_from_cfg_idle_cdr_cnt",
+92,
+23,
+3,
+null
+],
+[
+"fall_from_cfg_idle_cnt",
+92,
+26,
+3,
+null
+],
+[
+"cdr_not_locked_cnt",
+92,
+29,
+3,
+null
+],
+[
+"kr_startup_debug_indications_1",
+96,
+0,
+16,
+null
+],
+[
+"kr_startup_debug_indications_0",
+96,
+16,
+16,
+{
+"1": "Local_frame_lock",
+"2": "Remote_frame_lock",
+"4": "Local_Frame_lock_timer_expired",
+"8": "Remote_Frame_lock_timer_expired",
+"16": "Local_receiver_ready",
+"32": "Remote_receiver_ready",
+"64": "max_wait_timer_expired",
+"128": "Wait_timer_done",
+"256": "Hold_off_timer_expired",
+"512": "link_fail_inhibit_timer_expired"
+}
+],
+[
+"kr_startup_debug_indications_3",
+100,
+0,
+16,
+null
+],
+[
+"kr_startup_debug_indications_2",
+100,
+16,
+16,
+{
+"1": "Local_frame_lock",
+"2": "Remote_frame_lock",
+"4": "Local_Frame_lock_timer_expired",
+"8": "Remote_Frame_lock_timer_expired",
+"16": "Local_receiver_ready",
+"32": "Remote_receiver_ready",
+"64": "max_wait_timer_expired",
+"128": "Wait_timer_done",
+"256": "Hold_off_timer_expired",
+"512": "link_fail_inhibit_timer_expired"
+}
+],
+[
+"tx_tuning_stages_lane",
+104,
+28,
+32,
+{
+"1": "Single_preset_stage",
+"2": "multiple_preset_stage",
+"4": "LMS"
+}
+],
+[
+"plu_tx_pwrup",
+108,
+0,
+8,
+null
+],
+[
+"plu_rx_pwrup",
+108,
+8,
+8,
+null
+],
+[
+"plu_tx_polarity",
+108,
+16,
+8,
+null
+],
+[
+"plu_rx_polarity",
+108,
+24,
+8,
+null
+],
+[
+"irisc_status",
+112,
+0,
+4,
+null
+],
+[
+"ib_cfg_delay_timeout",
+112,
+4,
+2,
+null
+],
+[
+"sd_valid",
+112,
+6,
+1,
+null
+],
+[
+"plu_tx_speed",
+112,
+8,
+4,
+null
+],
+[
+"plu_rx_speed",
+112,
+12,
+4,
+null
+],
+[
+"signal_detected",
+112,
+24,
+8,
+null
+],
+[
+"stamping_reason",
+116,
+0,
+32,
+{
+"1": "com_codes_is_zero",
+"2": "rx_cdr_check_force_mode",
+"4": "com_code_compliance",
+"8": "eth_56g_stamped",
+"16": "non_mlx_qsfp_transceiver",
+"32": "non_mlx_sfp_transceiver",
+"64": "ib_comp_codes",
+"128": "edr_comp",
+"256": "fdr_comp"
+}
+],
+[
+"kr_frame_lock_tuning_failure_events_count",
+120,
+0,
+32,
+null
+],
+[
+"kr_full_tuning_failure_count",
+124,
+0,
+32,
+null
+],
+[
+"pm_debug_indication",
+128,
+0,
+16,
+{
+"1": "phy_test_mode",
+"2": "force_mode_en"
+}
+],
+[
+"ib_debug_indication",
+128,
+16,
+16,
+{
+"1": "cause_plr_tx_max_outstanding_cells"
+}
+],
+[
+"pm_catastrophic_enum",
+132,
+0,
+7,
+null
+],
+[
+"pm_cat_val",
+132,
+7,
+1,
+null
+],
+[
+"an_catastrophic_enum",
+132,
+8,
+7,
+null
+],
+[
+"an_cat_val",
+132,
+15,
+1,
+null
+],
+[
+"hst_catastrophic_enum",
+132,
+16,
+7,
+null
+],
+[
+"hst_cat_val",
+132,
+23,
+1,
+null
+],
+[
+"pd_catastrophic_enum",
+132,
+24,
+7,
+null
+],
+[
+"pd_cat_val",
+132,
+31,
+1,
+null
+],
+[
+"pd_debug_indication",
+136,
+0,
+32,
+{
+"1": "speed_change_high_speed_module",
+"2": "False_positive_signal_detect",
+"4": "Nv2nv_force",
+"8": "bad_kr_mask",
+"16": "kr_mlx_peer",
+"32": "entered_signal_detect",
+"64": "entered_rate_config",
+"128": "entered_activate_sunfsm",
+"256": "entered_done",
+"512": "entered_subfsm_fail"
+}
+],
+[
+"pd_count",
+140,
+0,
+6,
+null
+],
+[
+"fp_signal_detect_count",
+140,
+8,
+6,
+null
+],
+[
+"hst_mismatch_reason",
+140,
+16,
+2,
+null
+],
+[
+"psi_collision2",
+140,
+22,
+5,
+null
+],
+[
+"psi_collision1",
+140,
+27,
+5,
+null
+],
+[
+"nlpn_debug_ind_mask",
+144,
+0,
+8,
+{
+"1": "nonce_match_fail",
+"2": "timeout",
+"4": "hs_neg",
+"8": "dme_neg"
+}
+],
+[
+"phy2mod_speed_req",
+148,
+0,
+32,
+null
+],
+[
+"phy2mod_deactivate_lanes",
+152,
+0,
+8,
+null
+],
+[
+"phy2mod_ack_lanes",
+152,
+8,
+8,
+null
+],
+[
+"one_pll_mod",
+152,
+29,
+1,
+null
+],
+[
+"no_dme_mod",
+152,
+30,
+1,
+null
+],
+[
+"eeprom_prsnt",
+152,
+31,
+1,
+null
+],
+[
+"rx_bypass_mux_plt0",
+156,
+0,
+2,
+null
+],
+[
+"rx_bypass_mux_plt1",
+156,
+2,
+2,
+null
+],
+[
+"tx_bypass_mux_plt0",
+156,
+4,
+2,
+null
+],
+[
+"tx_bypass_mux_plt1",
+156,
+6,
+2,
+null
+],
+[
+"reconciliation_mux_plt0",
+156,
+8,
+2,
+null
+],
+[
+"reconciliation_mux_plt1",
+156,
+10,
+2,
+null
+],
+[
+"macsec_en_plt0_s0",
+156,
+12,
+1,
+null
+],
+[
+"macsec_en_plt0_s1",
+156,
+13,
+1,
+null
+],
+[
+"macsec_en_plt1_s0",
+156,
+14,
+1,
+null
+],
+[
+"macsec_en_plt1_s1",
+156,
+15,
+1,
+null
+],
+[
+"cnt_rx_frame_received_ok_s0",
+156,
+16,
+4,
+null
+],
+[
+"cnt_rx_frame_received_ok_s1",
+156,
+20,
+4,
+null
+],
+[
+"port_xmit_pkts_inc_s0",
+156,
+24,
+4,
+null
+],
+[
+"port_xmit_pkts_inc_s1",
+156,
+28,
+4,
+null
+],
+[
+"plr_rtt_ndr_4x_kp4_threshold",
+160,
+0,
+16,
+null
+],
+[
+"plr_rtt_hdr_threshold",
+160,
+16,
+16,
+null
+],
+[
+"plr_rtt_ndr_2x_kp4_threshold",
+164,
+0,
+16,
+null
+],
+[
+"plr_rtt_xdr_1x_kp4_threshold",
+164,
+16,
+16,
+null
+],
+[
+"plr_rtt_ndr_2x_ell_threshold",
+168,
+0,
+16,
+null
+],
+[
+"plr_rtt_ndr_4x_ell_threshold",
+168,
+16,
+16,
+null
+],
+[
+"plr_rtt_xdr_1x_ell_threshold",
+172,
+0,
+16,
+null
+],
+[
+"plr_rtt_xdr_2x_kp4_threshold",
+172,
+16,
+16,
+null
+],
+[
+"nv_link_generation",
+176,
+0,
+5,
+{
+"0": "nv_link_5",
+"1": "nv_link_6",
+"2": "nv_link_7",
+"3": "nv_link_8"
+}
+],
+[
+"plr_rtt_xdr_2x_ell_threshold",
+176,
+16,
+16,
+null
+],
+[
+"mode_b_fsm_state_lane_0",
+200,
+0,
+4,
+null
+],
+[
+"mode_b_fsm_state_lane_1",
+200,
+4,
+4,
+null
+],
+[
+"apsu_oper",
+212,
+0,
+2,
+null
+],
+[
+"hop_count_oper",
+212,
+3,
+2,
+null
+],
+[
+"lt_peer_det_oper",
+212,
+6,
+2,
+null
+],
+[
+"nlut_oper",
+212,
+9,
+2,
+null
+],
+[
+"training_en_oper",
+212,
+12,
+2,
+null
+]
+]
+},
+"PDDR3": {
+"reg_id": 20529,
+"size": 256,
+"request": "00010000000000030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_port",
+"1": "Near_End_Port",
+"2": "Internal_IC_LR_Port",
+"3": "Far_End_Port"
+}
+],
+[
+"plane_ind",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"3": "Out_of_band_or_PCI"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"module_ind_type",
+0,
+24,
+2,
+{
+"0": "CPO_or_pluggable_modules",
+"1": "OE",
+"2": "ELS"
+}
+],
+[
+"page_select",
+4,
+0,
+8,
+{
+"0": "Operational_info_page",
+"1": "Troubleshooting_info_page",
+"2": "Phy_info_page",
+"3": "Module_info_page",
+"6": "link_down_info",
+"8": "Link_up_info",
+"9": "Module_latched_flag_info_page",
+"11": "link_partner_info_page",
+"14": "cpo_module_info_page",
+"15": "link_health_fec_measure_info_page",
+"16": "APSU_info_page"
+}
+],
+[
+"module_info_ext",
+4,
+29,
+2,
+{
+"0": "dbm",
+"1": "uW"
+}
+],
+[
+"ethernet_compliance_code",
+8,
+0,
+8,
+null
+],
+[
+"ext_ethernet_compliance_code",
+8,
+8,
+8,
+null
+],
+[
+"cable_breakout",
+8,
+16,
+8,
+null
+],
+[
+"cable_technology",
+8,
+24,
+8,
+{
+"0": "VCSEL_850nm",
+"1": "VCSEL_1310nm",
+"2": "VCSEL_1550nm",
+"3": "FP_laser_1310nm",
+"4": "DFB_laser_1310nm",
+"5": "DFB_laser_1550nm",
+"6": "EML_1310nm",
+"7": "EML_1550nm",
+"8": "others",
+"9": "DFB_laser_1490nm",
+"10": "Passive_copper_cable_unequalized",
+"11": "Passive_copper_cable_equalized",
+"12": "Copper_cable_near_end_and_far_end_limiting_active_equailizer",
+"13": "Copper_cable_far_end_limiting_active_equailizer",
+"14": "Copper_cable_near_end_limiting_active_equializer",
+"15": "Copper_cable_linear_active_equalizers",
+"16": "c_band_tunable_laser",
+"17": "l_band_tunable_laser",
+"18": "Copper_cable_near_end_and_far_end_linear_active_equalizers",
+"19": "Copper_cable_far_end_linear_active_equalizers",
+"20": "Copper_cable_near_end_linear_active_equalizers"
+}
+],
+[
+"cable_power_class",
+12,
+0,
+8,
+null
+],
+[
+"cable_identifier",
+12,
+8,
+8,
+null
+],
+[
+"cable_length",
+12,
+16,
+8,
+null
+],
+[
+"cable_vendor",
+12,
+24,
+4,
+{
+"0": "Other",
+"1": "Mellanox",
+"2": "Known_OUI",
+"3": "NVIDIA"
+}
+],
+[
+"cable_type",
+12,
+28,
+4,
+{
+"0": "Unidentified",
+"1": "Active_cable",
+"2": "Optical_Module",
+"3": "Passive_copper_cable_or_linear_copper",
+"4": "Cable_unplugged",
+"5": "Twisted_pair",
+"6": "CPO",
+"7": "OE",
+"8": "ELS"
+}
+],
+[
+"cable_tx_equalization",
+16,
+0,
+8,
+null
+],
+[
+"cable_rx_emphasis",
+16,
+8,
+8,
+null
+],
+[
+"cable_rx_amp",
+16,
+16,
+8,
+null
+],
+[
+"max_power",
+16,
+24,
+8,
+null
+],
+[
+"cable_attenuation_5g",
+20,
+0,
+8,
+null
+],
+[
+"cable_attenuation_7g",
+20,
+8,
+8,
+null
+],
+[
+"cable_attenuation_12g",
+20,
+16,
+8,
+null
+],
+[
+"cable_attenuation_25g",
+20,
+24,
+8,
+null
+],
+[
+"tx_cdr_state",
+24,
+0,
+8,
+null
+],
+[
+"rx_cdr_state",
+24,
+8,
+8,
+null
+],
+[
+"tx_cdr_cap",
+24,
+16,
+4,
+null
+],
+[
+"rx_cdr_cap",
+24,
+20,
+4,
+null
+],
+[
+"cable_rx_post_emphasis",
+24,
+24,
+8,
+null
+],
+[
+"vendor_rev",
+60,
+0,
+32,
+null
+],
+[
+"fw_version",
+64,
+0,
+32,
+null
+],
+[
+"voltage",
+84,
+0,
+16,
+null
+],
+[
+"temperature",
+84,
+16,
+16,
+null
+],
+[
+"rx_power_lane1",
+88,
+0,
+16,
+null
+],
+[
+"rx_power_lane0",
+88,
+16,
+16,
+null
+],
+[
+"rx_power_lane3",
+92,
+0,
+16,
+null
+],
+[
+"rx_power_lane2",
+92,
+16,
+16,
+null
+],
+[
+"rx_power_lane5",
+96,
+0,
+16,
+null
+],
+[
+"rx_power_lane4",
+96,
+16,
+16,
+null
+],
+[
+"rx_power_lane7",
+100,
+0,
+16,
+null
+],
+[
+"rx_power_lane6",
+100,
+16,
+16,
+null
+],
+[
+"tx_power_lane1",
+104,
+0,
+16,
+null
+],
+[
+"tx_power_lane0",
+104,
+16,
+16,
+null
+],
+[
+"tx_power_lane3",
+108,
+0,
+16,
+null
+],
+[
+"tx_power_lane2",
+108,
+16,
+16,
+null
+],
+[
+"tx_power_lane5",
+112,
+0,
+16,
+null
+],
+[
+"tx_power_lane4",
+112,
+16,
+16,
+null
+],
+[
+"tx_power_lane7",
+116,
+0,
+16,
+null
+],
+[
+"tx_power_lane6",
+116,
+16,
+16,
+null
+],
+[
+"tx_bias_lane1",
+120,
+0,
+16,
+null
+],
+[
+"tx_bias_lane0",
+120,
+16,
+16,
+null
+],
+[
+"tx_bias_lane3",
+124,
+0,
+16,
+null
+],
+[
+"tx_bias_lane2",
+124,
+16,
+16,
+null
+],
+[
+"tx_bias_lane5",
+128,
+0,
+16,
+null
+],
+[
+"tx_bias_lane4",
+128,
+16,
+16,
+null
+],
+[
+"tx_bias_lane7",
+132,
+0,
+16,
+null
+],
+[
+"tx_bias_lane6",
+132,
+16,
+16,
+null
+],
+[
+"temperature_low_th",
+136,
+0,
+16,
+null
+],
+[
+"temperature_high_th",
+136,
+16,
+16,
+null
+],
+[
+"voltage_low_th",
+140,
+0,
+16,
+null
+],
+[
+"voltage_high_th",
+140,
+16,
+16,
+null
+],
+[
+"rx_power_low_th",
+144,
+0,
+16,
+null
+],
+[
+"rx_power_high_th",
+144,
+16,
+16,
+null
+],
+[
+"tx_power_low_th",
+148,
+0,
+16,
+null
+],
+[
+"tx_power_high_th",
+148,
+16,
+16,
+null
+],
+[
+"tx_bias_low_th",
+152,
+0,
+16,
+null
+],
+[
+"tx_bias_high_th",
+152,
+16,
+16,
+null
+],
+[
+"wavelength",
+156,
+0,
+16,
+null
+],
+[
+"smf_length",
+156,
+16,
+10,
+null
+],
+[
+"rx_output_valid_cap",
+156,
+26,
+1,
+null
+],
+[
+"did_cap",
+156,
+27,
+1,
+null
+],
+[
+"rx_power_type",
+156,
+28,
+1,
+{
+"0": "OMA",
+"1": "Average_power"
+}
+],
+[
+"module_st",
+156,
+29,
+3,
+{
+"0": "reserved",
+"1": "LowPwr_state",
+"2": "PwrUp_state",
+"3": "Ready_state",
+"4": "PwrDn_state",
+"5": "Fault_state"
+}
+],
+[
+"ib_compliance_code",
+160,
+0,
+10,
+{
+"1": "SDR",
+"2": "DDR",
+"4": "QDR",
+"8": "FDR10",
+"16": "FDR",
+"32": "EDR",
+"64": "HDR",
+"128": "NDR",
+"256": "XDR"
+}
+],
+[
+"tx_bias_scaling_factor",
+160,
+10,
+2,
+{
+"0": "multiply_1x",
+"1": "multiply_2x",
+"2": "multiply_4x"
+}
+],
+[
+"active_set_media_compliance_code",
+160,
+16,
+8,
+null
+],
+[
+"active_set_host_compliance_code",
+160,
+24,
+8,
+null
+],
+[
+"ib_width",
+164,
+0,
+6,
+null
+],
+[
+"monitor_cap_mask",
+164,
+8,
+8,
+null
+],
+[
+"nbr100",
+164,
+16,
+8,
+null
+],
+[
+"nbr250",
+164,
+24,
+8,
+null
+],
+[
+"dp_st_lane",
+168,
+28,
+32,
+{
+"1": "DPDeactivated",
+"2": "DPInit",
+"3": "DPDeinit",
+"4": "DPActivated",
+"5": "DPTxTurnOn",
+"6": "DPTxTurnOff",
+"7": "DPInitialized"
+}
+],
+[
+"length_om5",
+172,
+0,
+8,
+null
+],
+[
+"length_om4",
+172,
+8,
+8,
+null
+],
+[
+"length_om3",
+172,
+16,
+8,
+null
+],
+[
+"length_om2",
+172,
+24,
+8,
+null
+],
+[
+"memory_map_rev",
+176,
+0,
+8,
+null
+],
+[
+"wavelength_tolerance",
+176,
+8,
+16,
+null
+],
+[
+"length_om1",
+176,
+24,
+8,
+null
+],
+[
+"memory_map_compliance",
+180,
+0,
+32,
+null
+],
+[
+"date_code.hi",
+184,
+0,
+32,
+null
+],
+[
+"date_code.lo",
+188,
+0,
+32,
+null
+],
+[
+"vendor_oui",
+192,
+0,
+24,
+null
+],
+[
+"connector_type",
+192,
+24,
+8,
+null
+],
+[
+"rx_output_valid",
+196,
+0,
+8,
+null
+],
+[
+"cable_attenuation_53g",
+196,
+8,
+8,
+null
+],
+[
+"tx_input_freq_sync",
+196,
+16,
+2,
+{
+"0": "Tx_input_lanes_1_8",
+"1": "Tx_input_lanes_1_4_and_5_8",
+"2": "Tx_input_lanes_1_2_and_3_4_and_5_6_and_7_8",
+"3": "Lanes_may_be_asynchronous_in_frequency"
+}
+],
+[
+"event_logger_cap",
+196,
+19,
+1,
+null
+],
+[
+"error_code",
+200,
+0,
+4,
+{
+"0": "ConfigUndefined",
+"1": "ConfigSuccess",
+"2": "ConfigRejected",
+"3": "ConfigRejectedInvalidAppSel",
+"4": "ConfigRejectedInvalidDataPath",
+"5": "ConfigRejectedInvalidSI",
+"6": "ConfigRejectedLanesInUse",
+"7": "ConfigRejectedPartialDataPath",
+"12": "ConfigInProgress",
+"13": "ConfigRejectedInvalid_VS_SI"
+}
+],
+[
+"cdr_vendor",
+200,
+4,
+4,
+{
+"0": "Unknown_or_no_CDR",
+"1": "Inphy_gen1_polaris",
+"2": "Inphy_gen2_Atlas",
+"3": "Marvell_Spica_Plus",
+"4": "Brdcm_Portofino_or_gemera",
+"5": "Nvidia_ArcusE",
+"6": "Marvell_nova2or_ara",
+"7": "Macom_linear_equalizer",
+"8": "Semec_linear_equalizer",
+"9": "Marvel_linear_equalizer",
+"10": "Marvel_spica_5nm",
+"11": "luxic_linear_equalizer",
+"12": "Broadcom_sian2_or_3",
+"13": "Arcus2"
+}
+],
+[
+"oe_fuse_rev",
+200,
+13,
+3,
+null
+],
+[
+"max_fiber_length",
+200,
+16,
+16,
+null
+],
+[
+"els_laser2_fault_state",
+204,
+10,
+3,
+{
+"0": "no_fault",
+"1": "laser_fiber_contaminated",
+"2": "laser_APC_fault",
+"3": "laser_power_exceeded_allowed_range",
+"4": "laser_power_subceeded_allowed_range",
+"5": "laser_TEC_control_loop_fault",
+"6": "laser_ramping_timeout_fault",
+"7": "laser_power_tuning_fault"
+}
+],
+[
+"els_laser_fault_state",
+204,
+13,
+3,
+{
+"0": "no_fault",
+"1": "laser_fiber_contaminated",
+"2": "laser_APC_fault",
+"3": "laser_power_exceeded_allowed_range",
+"4": "laser_power_subceeded_allowed_range",
+"5": "laser_TEC_control_loop_fault",
+"6": "laser_ramping_timeout_fault",
+"7": "laser_power_tuning_fault"
+}
+],
+[
+"els2_oper_state",
+204,
+16,
+4,
+{
+"0": "laser_init",
+"1": "laser_active",
+"2": "laser_active_with_fault",
+"3": "laser_down",
+"4": "laser_down_with_fault"
+}
+],
+[
+"els_oper_state",
+204,
+20,
+4,
+{
+"0": "laser_init",
+"1": "laser_active",
+"2": "laser_active_with_fault",
+"3": "laser_down",
+"4": "laser_down_with_fault"
+}
+],
+[
+"laser2_restriction",
+204,
+24,
+1,
+{
+"0": "laser2_restriction_on",
+"1": "laser2_restriction_off"
+}
+],
+[
+"laser_restriction",
+204,
+25,
+1,
+{
+"0": "laser_restriction_on",
+"1": "laser_restriction_off"
+}
+],
+[
+"laser2_status",
+204,
+26,
+2,
+{
+"0": "laser2_off",
+"1": "laser2_ramping",
+"2": "laser2_on"
+}
+],
+[
+"laser_status",
+204,
+28,
+2,
+{
+"0": "laser_off",
+"1": "laser_ramping",
+"2": "laser_on"
+}
+],
+[
+"laser2_enabled",
+204,
+30,
+1,
+{
+"0": "laser2_disabled",
+"1": "laser2_enabled"
+}
+],
+[
+"laser_enabled",
+204,
+31,
+1,
+{
+"0": "laser_disabled",
+"1": "laser_enabled"
+}
+],
+[
+"module_production_test_revision_lsb",
+208,
+0,
+32,
+null
+],
+[
+"module_hw_revision_minor",
+212,
+0,
+8,
+null
+],
+[
+"module_hw_revision_major",
+212,
+8,
+8,
+null
+],
+[
+"module_production_test_revision_msb",
+212,
+24,
+8,
+null
+]
+]
+},
+"PDDR6": {
+"reg_id": 20529,
+"size": 256,
+"request": "00010000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_port",
+"1": "Near_End_Port",
+"2": "Internal_IC_LR_Port",
+"3": "Far_End_Port"
+}
+],
+[
+"plane_ind",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"3": "Out_of_band_or_PCI"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"module_ind_type",
+0,
+24,
+2,
+{
+"0": "CPO_or_pluggable_modules",
+"1": "OE",
+"2": "ELS"
+}
+],
+[
+"page_select",
+4,
+0,
+8,
+{
+"0": "Operational_info_page",
+"1": "Troubleshooting_info_page",
+"2": "Phy_info_page",
+"3": "Module_info_page",
+"6": "link_down_info",
+"8": "Link_up_info",
+"9": "Module_latched_flag_info_page",
+"11": "link_partner_info_page",
+"14": "cpo_module_info_page",
+"15": "link_health_fec_measure_info_page",
+"16": "APSU_info_page"
+}
+],
+[
+"module_info_ext",
+4,
+29,
+2,
+{
+"0": "dbm",
+"1": "uW"
+}
+],
+[
+"down_blame",
+8,
+0,
+4,
+{
+"0": "Unknown",
+"1": "Local_phy",
+"2": "Remote_phy"
+}
+],
+[
+"down_intent",
+8,
+4,
+4,
+{
+"0": "Unknown",
+"1": "intentional",
+"2": "unintentional"
+}
+],
+[
+"local_reason_opcode",
+12,
+0,
+8,
+null
+],
+[
+"recovery_entry_reason",
+12,
+16,
+8,
+{
+"0": "No_link_down_indication",
+"1": "Unknown_reason",
+"2": "Hi_BER",
+"3": "Block_Lock_loss",
+"4": "Alignment_loss",
+"5": "FEC_sync_loss",
+"6": "PLL_lock_loss",
+"7": "FIFO_overflow",
+"8": "false_SKIP_condition",
+"9": "Minor_Error_threshold_exceeded",
+"10": "Physical_layer_retransmission_timeout",
+"11": "Heartbeat_errors",
+"12": "Link_Layer_credit_monitoring_watchdog",
+"13": "Link_Layer_integrity_threshold_exceeded",
+"14": "Link_Layer_buffer_overrun",
+"15": "Down_by_outband_command_with_healthy_link",
+"16": "Down_by_outband_command_for_link_with_hi_ber",
+"17": "Down_by_inband_command_with_healthy_link",
+"18": "Down_by_inband_command_for_link_with_hi_ber",
+"19": "Down_by_verification_GW",
+"20": "Received_Remote_Fault",
+"21": "Received_TS1",
+"22": "Down_by_management_command",
+"23": "Cable_was_unplugged",
+"24": "Cable_access_issue",
+"25": "Cable_Thermal_shutdown",
+"26": "Current_issue",
+"27": "Power_budget",
+"28": "Fast_recovery_raw_ber",
+"29": "Fast_recovery_effective_ber",
+"30": "Fast_recovery_symbol_ber",
+"31": "Fast_recovery_credit_watchdog",
+"32": "Peer_side_down_to_sleep_state",
+"33": "Peer_side_down_to_disable_state",
+"34": "Peer_side_down_to_disable_and_port_lock",
+"35": "Peer_side_down_due_to_thermal_event",
+"36": "Peer_side_down_due_to_force_event",
+"37": "Peer_side_down_due_to_reset_event",
+"38": "Reset_no_power_cycle",
+"39": "Fast_recovery_tx_plr_trigger",
+"40": "Down_due_to_HW_force_event",
+"42": "L1_exit_failure",
+"43": "too_many_link_error_recoveries",
+"44": "Down_due_to_contain_mode",
+"45": "BW_loss_threshold_exceeded",
+"46": "ELS_laser_fault",
+"47": "Hi_SER",
+"48": "down_by_nmx_adminstate_cmd",
+"49": "flua_ber_below_threshold_in_guard_time",
+"50": "Received_Local_Fault",
+"51": "Received_Link_Interruption",
+"52": "Manual_debug_mode",
+"53": "command_triggered_recovery",
+"58": "Recovery_BW_loss_threshold_exceeded",
+"59": "Peer_side_down_due_to_contain_mode",
+"60": "module_unexpected_reset_or_low_power",
+"61": "Down_due_to_contain_mode_rx",
+"62": "Down_due_to_contain_mode_tx",
+"64": "serdes_uphy_fatal_indication",
+"65": "serdes_ophy_fatal_indication",
+"66": "down_due_to_rs_fec_consec_bad_cw_threshold_exceeded"
+}
+],
+[
+"remote_reason_opcode",
+16,
+0,
+8,
+null
+],
+[
+"e2e_reason_opcode",
+20,
+0,
+8,
+null
+],
+[
+"ts1_opcode",
+20,
+12,
+4,
+null
+],
+[
+"l1_failure_reason",
+20,
+16,
+4,
+null
+],
+[
+"last_recovery_state",
+20,
+20,
+4,
+null
+],
+[
+"num_of_symbol_ber_alarms",
+24,
+0,
+16,
+null
+],
+[
+"last_raw_ber_magnitude",
+24,
+16,
+8,
+null
+],
+[
+"last_raw_ber_coef",
+24,
+24,
+4,
+null
+],
+[
+"cons_raw_norm_ber",
+24,
+28,
+4,
+null
+],
+[
+"max_raw_ber_magnitude",
+28,
+0,
+8,
+null
+],
+[
+"max_raw_ber_coef",
+28,
+8,
+4,
+null
+],
+[
+"min_raw_ber_magnitude",
+28,
+16,
+8,
+null
+],
+[
+"min_raw_ber_coef",
+28,
+24,
+4,
+null
+],
+[
+"num_of_raw_ber_alarms",
+32,
+0,
+16,
+null
+],
+[
+"num_of_eff_ber_alarms",
+32,
+16,
+16,
+null
+],
+[
+"time_to_link_down_to_disable",
+36,
+0,
+32,
+null
+],
+[
+"time_to_link_down_to_rx_loss",
+40,
+0,
+32,
+null
+],
+[
+"min_eff_ber_magnitude",
+44,
+0,
+8,
+null
+],
+[
+"min_eff_ber_coef",
+44,
+8,
+4,
+null
+],
+[
+"last_eff_ber_magnitude",
+44,
+16,
+8,
+null
+],
+[
+"last_eff_ber_coef",
+44,
+24,
+4,
+null
+],
+[
+"cons_eff_norm_ber",
+44,
+28,
+4,
+null
+],
+[
+"max_eff_ber_magnitude",
+48,
+0,
+8,
+null
+],
+[
+"max_eff_ber_coef",
+48,
+8,
+4,
+null
+],
+[
+"max_symbol_ber_magnitude",
+48,
+16,
+8,
+null
+],
+[
+"max_symbol_ber_coef",
+48,
+24,
+4,
+null
+],
+[
+"cons_symbol_norm_ber",
+48,
+28,
+4,
+null
+],
+[
+"min_symbol_ber_magnitude",
+52,
+0,
+8,
+null
+],
+[
+"min_symbol_ber_coef",
+52,
+8,
+4,
+null
+],
+[
+"last_symbol_ber_magnitude",
+52,
+16,
+8,
+null
+],
+[
+"last_symbol_ber_coef",
+52,
+24,
+4,
+null
+],
+[
+"hi_ser_counter",
+56,
+0,
+8,
+null
+],
+[
+"pcs_phy_state_latched",
+60,
+0,
+32,
+null
+],
+[
+"apsu_restart_reason_opcode",
+64,
+0,
+8,
+{
+"0": "apsu_restarted_due_to_fail",
+"1": "apsu_restarted_due_to_link_fail"
+}
+]
+]
+},
+"PDDR8": {
+"reg_id": 20529,
+"size": 256,
+"request": "00010000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_port",
+"1": "Near_End_Port",
+"2": "Internal_IC_LR_Port",
+"3": "Far_End_Port"
+}
+],
+[
+"plane_ind",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"3": "Out_of_band_or_PCI"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"module_ind_type",
+0,
+24,
+2,
+{
+"0": "CPO_or_pluggable_modules",
+"1": "OE",
+"2": "ELS"
+}
+],
+[
+"page_select",
+4,
+0,
+8,
+{
+"0": "Operational_info_page",
+"1": "Troubleshooting_info_page",
+"2": "Phy_info_page",
+"3": "Module_info_page",
+"6": "link_down_info",
+"8": "Link_up_info",
+"9": "Module_latched_flag_info_page",
+"11": "link_partner_info_page",
+"14": "cpo_module_info_page",
+"15": "link_health_fec_measure_info_page",
+"16": "APSU_info_page"
+}
+],
+[
+"module_info_ext",
+4,
+29,
+2,
+{
+"0": "dbm",
+"1": "uW"
+}
+],
+[
+"up_reason_mng",
+8,
+0,
+4,
+null
+],
+[
+"up_reason_drv",
+8,
+8,
+4,
+null
+],
+[
+"up_reason_pwr",
+8,
+16,
+4,
+null
+],
+[
+"time_to_link_up",
+12,
+0,
+32,
+null
+],
+[
+"fast_link_up_status",
+16,
+0,
+4,
+null
+],
+[
+"time_to_link_up_phy_up_to_active",
+20,
+0,
+32,
+null
+],
+[
+"time_to_link_up_sd_to_phy_up",
+24,
+0,
+32,
+null
+],
+[
+"time_to_link_up_disable_to_sd",
+28,
+0,
+32,
+null
+],
+[
+"time_to_link_up_disable_to_pd",
+32,
+0,
+32,
+null
+],
+[
+"time_of_module_conf_done_up",
+36,
+0,
+32,
+null
+],
+[
+"time_of_module_conf_done_down",
+40,
+0,
+32,
+null
+],
+[
+"time_logical_init_to_active",
+44,
+0,
+32,
+null
+],
+[
+"total_time_pcs_local_fault",
+48,
+0,
+32,
+null
+],
+[
+"total_time_pcs_remote_fault",
+52,
+0,
+32,
+null
+],
+[
+"time_on_last_hi_ser",
+56,
+0,
+32,
+null
+],
+[
+"last_phy_data_groups_collection_time",
+60,
+0,
+16,
+null
+],
+[
+"last_data_groups_collection_time",
+60,
+16,
+16,
+null
+],
+[
+"last_module_data_groups_collection_time",
+64,
+0,
+16,
+null
+],
+[
+"last_serdes_data_groups_collection_time",
+64,
+16,
+16,
+null
+],
+[
+"apsu_total_time",
+72,
+0,
+12,
+null
+],
+[
+"apsu_ilt_time",
+72,
+16,
+12,
+null
+]
+]
+},
+"PDDRb": {
+"reg_id": 20529,
+"size": 256,
+"request": "000100000000000b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_port",
+"1": "Near_End_Port",
+"2": "Internal_IC_LR_Port",
+"3": "Far_End_Port"
+}
+],
+[
+"plane_ind",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"3": "Out_of_band_or_PCI"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"module_ind_type",
+0,
+24,
+2,
+{
+"0": "CPO_or_pluggable_modules",
+"1": "OE",
+"2": "ELS"
+}
+],
+[
+"page_select",
+4,
+0,
+8,
+{
+"0": "Operational_info_page",
+"1": "Troubleshooting_info_page",
+"2": "Phy_info_page",
+"3": "Module_info_page",
+"6": "link_down_info",
+"8": "Link_up_info",
+"9": "Module_latched_flag_info_page",
+"11": "link_partner_info_page",
+"14": "cpo_module_info_page",
+"15": "link_health_fec_measure_info_page",
+"16": "APSU_info_page"
+}
+],
+[
+"module_info_ext",
+4,
+29,
+2,
+{
+"0": "dbm",
+"1": "uW"
+}
+],
+[
+"info_supported_mask",
+8,
+0,
+16,
+{
+"1": "partner_local_port_supported",
+"2": "partner_module_type_supported",
+"4": "partner_id_lsb_supported",
+"16": "peer_ga_id",
+"32": "partner_id_39_25_supported"
+}
+],
+[
+"partner_local_port",
+12,
+0,
+10,
+null
+],
+[
+"partner_module_type",
+16,
+0,
+4,
+{
+"0": "undefined",
+"1": "Active_Optical_or_Copper_Cable",
+"2": "Active_Optical_Transceiver",
+"3": "Passive_Copper_cable",
+"5": "Twisted_pair",
+"6": "Far_End_Linear_Equalizer_Cable",
+"7": "Linear_Optical_Transceiver",
+"8": "CPO",
+"9": "Near_end_linear_equalizer_cable",
+"10": "Fully_linear_equalizer_cable",
+"11": "Half_retimed_tx_optical_transceiver"
+}
+],
+[
+"peer_ga_id",
+16,
+16,
+8,
+null
+],
+[
+"partner_id_39_25",
+20,
+0,
+16,
+null
+],
+[
+"partner_id_lsb",
+24,
+0,
+24,
+null
+]
+]
+},
+"PDDRf": {
+"reg_id": 20529,
+"size": 256,
+"request": "000100000000000f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_port",
+"1": "Near_End_Port",
+"2": "Internal_IC_LR_Port",
+"3": "Far_End_Port"
+}
+],
+[
+"plane_ind",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"3": "Out_of_band_or_PCI"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"module_ind_type",
+0,
+24,
+2,
+{
+"0": "CPO_or_pluggable_modules",
+"1": "OE",
+"2": "ELS"
+}
+],
+[
+"page_select",
+4,
+0,
+8,
+{
+"0": "Operational_info_page",
+"1": "Troubleshooting_info_page",
+"2": "Phy_info_page",
+"3": "Module_info_page",
+"6": "link_down_info",
+"8": "Link_up_info",
+"9": "Module_latched_flag_info_page",
+"11": "link_partner_info_page",
+"14": "cpo_module_info_page",
+"15": "link_health_fec_measure_info_page",
+"16": "APSU_info_page"
+}
+],
+[
+"module_info_ext",
+4,
+29,
+2,
+{
+"0": "dbm",
+"1": "uW"
+}
+],
+[
+"ltx_status_lane0",
+8,
+0,
+1,
+null
+],
+[
+"ltx_fail_reason_lane0",
+8,
+1,
+5,
+null
+],
+[
+"ltx_retry_count_lane0",
+8,
+6,
+5,
+null
+],
+[
+"ltx_retry_count_max_lane0",
+8,
+11,
+5,
+null
+],
+[
+"hist_target_lane0",
+8,
+19,
+5,
+null
+],
+[
+"raw_ber_mag_target_lane0",
+8,
+24,
+8,
+null
+],
+[
+"raw_ber_mant_target_lane0",
+12,
+0,
+4,
+null
+],
+[
+"ltx_logger_index_lane0",
+12,
+4,
+4,
+null
+],
+[
+"ltx_retry_fail_count_lane0",
+12,
+8,
+5,
+null
+],
+[
+"raw_ber_mant_float_target_lane0",
+12,
+13,
+4,
+null
+],
+[
+"fec_measure_retry_count",
+12,
+24,
+4,
+null
+],
+[
+"ltx_status_lane1",
+16,
+0,
+1,
+null
+],
+[
+"ltx_fail_reason_lane1",
+16,
+1,
+5,
+null
+],
+[
+"ltx_retry_count_lane1",
+16,
+6,
+5,
+null
+],
+[
+"ltx_retry_count_max_lane1",
+16,
+11,
+5,
+null
+],
+[
+"hist_target_lane1",
+16,
+19,
+5,
+null
+],
+[
+"raw_ber_mag_target_lane1",
+16,
+24,
+8,
+null
+],
+[
+"raw_ber_mant_target_lane1",
+20,
+0,
+4,
+null
+],
+[
+"ltx_logger_index_lane1",
+20,
+4,
+4,
+null
+],
+[
+"ltx_retry_fail_count_lane1",
+20,
+8,
+5,
+null
+],
+[
+"raw_ber_mant_float_target_lane1",
+20,
+13,
+4,
+null
+],
+[
+"fec_measure_retry_fail_count",
+20,
+24,
+4,
+null
+],
+[
+"ltx_logger_lane0.ltx_status",
+24,
+0,
+1,
+null
+],
+[
+"ltx_logger_lane0.ltx_fail_reason",
+24,
+1,
+5,
+null
+],
+[
+"ltx_logger_lane0.ltx_retry_count",
+24,
+6,
+5,
+null
+],
+[
+"ltx_logger_lane0.effective_errors",
+24,
+11,
+1,
+null
+],
+[
+"ltx_logger_lane0.highest_non_zero_hist",
+24,
+12,
+5,
+null
+],
+[
+"ltx_logger_lane0.raw_ber_magnitude",
+24,
+17,
+8,
+null
+],
+[
+"ltx_logger_lane0.prbs_ber_magnitude",
+24,
+25,
+5,
+null
+],
+[
+"ltx_logger_lane0.ltx_retry_fail_count",
+28,
+6,
+5,
+null
+],
+[
+"ltx_logger_lane0.raw_ber_mantissa",
+28,
+17,
+4,
+null
+],
+[
+"ltx_logger_lane0.raw_ber_mantissa_float",
+28,
+21,
+4,
+null
+],
+[
+"ltx_logger_lane1.ltx_status",
+104,
+0,
+1,
+null
+],
+[
+"ltx_logger_lane1.ltx_fail_reason",
+104,
+1,
+5,
+null
+],
+[
+"ltx_logger_lane1.ltx_retry_count",
+104,
+6,
+5,
+null
+],
+[
+"ltx_logger_lane1.effective_errors",
+104,
+11,
+1,
+null
+],
+[
+"ltx_logger_lane1.highest_non_zero_hist",
+104,
+12,
+5,
+null
+],
+[
+"ltx_logger_lane1.raw_ber_magnitude",
+104,
+17,
+8,
+null
+],
+[
+"ltx_logger_lane1.prbs_ber_magnitude",
+104,
+25,
+5,
+null
+],
+[
+"ltx_logger_lane1.ltx_retry_fail_count",
+108,
+6,
+5,
+null
+],
+[
+"ltx_logger_lane1.raw_ber_mantissa",
+108,
+17,
+4,
+null
+],
+[
+"ltx_logger_lane1.raw_ber_mantissa_float",
+108,
+21,
+4,
+null
+]
+]
+},
+"PPCNT_IEEE_802_3_Counters": {
+"reg_id": 20488,
+"size": 256,
+"request": "00010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"grp",
+0,
+0,
+6,
+{
+"0": "IEEE_802_3_Counters",
+"1": "RFC_2863_Counters",
+"2": "RFC_2819_Counters",
+"3": "RFC_3635_Counters",
+"5": "Ethernet_Extended_Counters",
+"6": "Ethernet_Discard_Counters",
+"16": "Per_Priority_Counters",
+"17": "Per_Traffic_Class_Counters",
+"18": "Physical_Layer_Counters",
+"19": "Per_Traffic_Class_Congestion_Counters",
+"22": "Physical_Layer_Statistical_Counters",
+"26": "physical_layer_recovery_counters",
+"32": "InfiniBand_Port_Counters",
+"33": "InfiniBand_Extended_Port_Counters",
+"34": "PLR_counters_group",
+"35": "RS_FEC_Histogram_group",
+"37": "InfiniBand_pkts_counters",
+"38": "InfiniBand_General_Counters",
+"44": "Nvlink_Reduction_Counters"
+}
+],
+[
+"port_type",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"2": "host_port_number"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"swid",
+0,
+24,
+8,
+null
+],
+[
+"prio_tc",
+4,
+0,
+5,
+null
+],
+[
+"grp_profile",
+4,
+5,
+3,
+null
+],
+[
+"plane_ind",
+4,
+8,
+4,
+null
+],
+[
+"counters_cap",
+4,
+29,
+1,
+null
+],
+[
+"lp_gl",
+4,
+30,
+1,
+null
+],
+[
+"clr",
+4,
+31,
+1,
+null
+],
+[
+"a_frames_transmitted_ok_high",
+8,
+0,
+32,
+null
+],
+[
+"a_frames_transmitted_ok_low",
+12,
+0,
+32,
+null
+],
+[
+"a_frames_received_ok_high",
+16,
+0,
+32,
+null
+],
+[
+"a_frames_received_ok_low",
+20,
+0,
+32,
+null
+],
+[
+"a_frame_check_sequence_errors_high",
+24,
+0,
+32,
+null
+],
+[
+"a_frame_check_sequence_errors_low",
+28,
+0,
+32,
+null
+],
+[
+"a_alignment_errors_high",
+32,
+0,
+32,
+null
+],
+[
+"a_alignment_errors_low",
+36,
+0,
+32,
+null
+],
+[
+"a_octets_transmitted_ok_high",
+40,
+0,
+32,
+null
+],
+[
+"a_octets_transmitted_ok_low",
+44,
+0,
+32,
+null
+],
+[
+"a_octets_received_ok_high",
+48,
+0,
+32,
+null
+],
+[
+"a_octets_received_ok_low",
+52,
+0,
+32,
+null
+],
+[
+"a_multicast_frames_xmitted_ok_high",
+56,
+0,
+32,
+null
+],
+[
+"a_multicast_frames_xmitted_ok_low",
+60,
+0,
+32,
+null
+],
+[
+"a_broadcast_frames_xmitted_ok_high",
+64,
+0,
+32,
+null
+],
+[
+"a_broadcast_frames_xmitted_ok_low",
+68,
+0,
+32,
+null
+],
+[
+"a_multicast_frames_received_ok_high",
+72,
+0,
+32,
+null
+],
+[
+"a_multicast_frames_received_ok_low",
+76,
+0,
+32,
+null
+],
+[
+"a_broadcast_frames_received_ok_high",
+80,
+0,
+32,
+null
+],
+[
+"a_broadcast_frames_received_ok_low",
+84,
+0,
+32,
+null
+],
+[
+"a_in_range_length_errors_high",
+88,
+0,
+32,
+null
+],
+[
+"a_in_range_length_errors_low",
+92,
+0,
+32,
+null
+],
+[
+"a_out_of_range_length_field_high",
+96,
+0,
+32,
+null
+],
+[
+"a_out_of_range_length_field_low",
+100,
+0,
+32,
+null
+],
+[
+"a_frame_too_long_errors_high",
+104,
+0,
+32,
+null
+],
+[
+"a_frame_too_long_errors_low",
+108,
+0,
+32,
+null
+],
+[
+"a_symbol_error_during_carrier_high",
+112,
+0,
+32,
+null
+],
+[
+"a_symbol_error_during_carrier_low",
+116,
+0,
+32,
+null
+],
+[
+"a_mac_control_frames_transmitted_high",
+120,
+0,
+32,
+null
+],
+[
+"a_mac_control_frames_transmitted_low",
+124,
+0,
+32,
+null
+],
+[
+"a_mac_control_frames_received_high",
+128,
+0,
+32,
+null
+],
+[
+"a_mac_control_frames_received_low",
+132,
+0,
+32,
+null
+],
+[
+"a_unsupported_opcodes_received_high",
+136,
+0,
+32,
+null
+],
+[
+"a_unsupported_opcodes_received_low",
+140,
+0,
+32,
+null
+],
+[
+"a_pause_mac_ctrl_frames_received_high",
+144,
+0,
+32,
+null
+],
+[
+"a_pause_mac_ctrl_frames_received_low",
+148,
+0,
+32,
+null
+],
+[
+"a_pause_mac_ctrl_frames_transmitted_high",
+152,
+0,
+32,
+null
+],
+[
+"a_pause_mac_ctrl_frames_transmitted_low",
+156,
+0,
+32,
+null
+]
+]
+},
+"PPCNT_RFC_2863_Counters": {
+"reg_id": 20488,
+"size": 256,
+"request": "00010001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"grp",
+0,
+0,
+6,
+{
+"0": "IEEE_802_3_Counters",
+"1": "RFC_2863_Counters",
+"2": "RFC_2819_Counters",
+"3": "RFC_3635_Counters",
+"5": "Ethernet_Extended_Counters",
+"6": "Ethernet_Discard_Counters",
+"16": "Per_Priority_Counters",
+"17": "Per_Traffic_Class_Counters",
+"18": "Physical_Layer_Counters",
+"19": "Per_Traffic_Class_Congestion_Counters",
+"22": "Physical_Layer_Statistical_Counters",
+"26": "physical_layer_recovery_counters",
+"32": "InfiniBand_Port_Counters",
+"33": "InfiniBand_Extended_Port_Counters",
+"34": "PLR_counters_group",
+"35": "RS_FEC_Histogram_group",
+"37": "InfiniBand_pkts_counters",
+"38": "InfiniBand_General_Counters",
+"44": "Nvlink_Reduction_Counters"
+}
+],
+[
+"port_type",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"2": "host_port_number"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"swid",
+0,
+24,
+8,
+null
+],
+[
+"prio_tc",
+4,
+0,
+5,
+null
+],
+[
+"grp_profile",
+4,
+5,
+3,
+null
+],
+[
+"plane_ind",
+4,
+8,
+4,
+null
+],
+[
+"counters_cap",
+4,
+29,
+1,
+null
+],
+[
+"lp_gl",
+4,
+30,
+1,
+null
+],
+[
+"clr",
+4,
+31,
+1,
+null
+],
+[
+"if_in_octets_high",
+8,
+0,
+32,
+null
+],
+[
+"if_in_octets_low",
+12,
+0,
+32,
+null
+],
+[
+"if_in_ucast_pkts_high",
+16,
+0,
+32,
+null
+],
+[
+"if_in_ucast_pkts_low",
+20,
+0,
+32,
+null
+],
+[
+"if_in_discards_high",
+24,
+0,
+32,
+null
+],
+[
+"if_in_discards_low",
+28,
+0,
+32,
+null
+],
+[
+"if_in_errors_high",
+32,
+0,
+32,
+null
+],
+[
+"if_in_errors_low",
+36,
+0,
+32,
+null
+],
+[
+"if_in_unknown_protos_high",
+40,
+0,
+32,
+null
+],
+[
+"if_in_unknown_protos_low",
+44,
+0,
+32,
+null
+],
+[
+"if_out_octets_high",
+48,
+0,
+32,
+null
+],
+[
+"if_out_octets_low",
+52,
+0,
+32,
+null
+],
+[
+"if_out_ucast_pkts_high",
+56,
+0,
+32,
+null
+],
+[
+"if_out_ucast_pkts_low",
+60,
+0,
+32,
+null
+],
+[
+"if_out_discards_high",
+64,
+0,
+32,
+null
+],
+[
+"if_out_discards_low",
+68,
+0,
+32,
+null
+],
+[
+"if_out_errors_high",
+72,
+0,
+32,
+null
+],
+[
+"if_out_errors_low",
+76,
+0,
+32,
+null
+],
+[
+"if_in_multicast_pkts_high",
+80,
+0,
+32,
+null
+],
+[
+"if_in_multicast_pkts_low",
+84,
+0,
+32,
+null
+],
+[
+"if_in_broadcast_pkts_high",
+88,
+0,
+32,
+null
+],
+[
+"if_in_broadcast_pkts_low",
+92,
+0,
+32,
+null
+],
+[
+"if_out_multicast_pkts_high",
+96,
+0,
+32,
+null
+],
+[
+"if_out_multicast_pkts_low",
+100,
+0,
+32,
+null
+],
+[
+"if_out_broadcast_pkts_high",
+104,
+0,
+32,
+null
+],
+[
+"if_out_broadcast_pkts_low",
+108,
+0,
+32,
+null
+]
+]
+},
+"PPCNT_RFC_2819_Counters": {
+"reg_id": 20488,
+"size": 256,
+"request": "00010002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"grp",
+0,
+0,
+6,
+{
+"0": "IEEE_802_3_Counters",
+"1": "RFC_2863_Counters",
+"2": "RFC_2819_Counters",
+"3": "RFC_3635_Counters",
+"5": "Ethernet_Extended_Counters",
+"6": "Ethernet_Discard_Counters",
+"16": "Per_Priority_Counters",
+"17": "Per_Traffic_Class_Counters",
+"18": "Physical_Layer_Counters",
+"19": "Per_Traffic_Class_Congestion_Counters",
+"22": "Physical_Layer_Statistical_Counters",
+"26": "physical_layer_recovery_counters",
+"32": "InfiniBand_Port_Counters",
+"33": "InfiniBand_Extended_Port_Counters",
+"34": "PLR_counters_group",
+"35": "RS_FEC_Histogram_group",
+"37": "InfiniBand_pkts_counters",
+"38": "InfiniBand_General_Counters",
+"44": "Nvlink_Reduction_Counters"
+}
+],
+[
+"port_type",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"2": "host_port_number"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"swid",
+0,
+24,
+8,
+null
+],
+[
+"prio_tc",
+4,
+0,
+5,
+null
+],
+[
+"grp_profile",
+4,
+5,
+3,
+null
+],
+[
+"plane_ind",
+4,
+8,
+4,
+null
+],
+[
+"counters_cap",
+4,
+29,
+1,
+null
+],
+[
+"lp_gl",
+4,
+30,
+1,
+null
+],
+[
+"clr",
+4,
+31,
+1,
+null
+],
+[
+"ether_stats_drop_events_high",
+8,
+0,
+32,
+null
+],
+[
+"ether_stats_drop_events_low",
+12,
+0,
+32,
+null
+],
+[
+"ether_stats_octets_high",
+16,
+0,
+32,
+null
+],
+[
+"ether_stats_octets_low",
+20,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts_high",
+24,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts_low",
+28,
+0,
+32,
+null
+],
+[
+"ether_stats_broadcast_pkts_high",
+32,
+0,
+32,
+null
+],
+[
+"ether_stats_broadcast_pkts_low",
+36,
+0,
+32,
+null
+],
+[
+"ether_stats_multicast_pkts_high",
+40,
+0,
+32,
+null
+],
+[
+"ether_stats_multicast_pkts_low",
+44,
+0,
+32,
+null
+],
+[
+"ether_stats_crc_align_errors_high",
+48,
+0,
+32,
+null
+],
+[
+"ether_stats_crc_align_errors_low",
+52,
+0,
+32,
+null
+],
+[
+"ether_stats_undersize_pkts_high",
+56,
+0,
+32,
+null
+],
+[
+"ether_stats_undersize_pkts_low",
+60,
+0,
+32,
+null
+],
+[
+"ether_stats_oversize_pkts_high",
+64,
+0,
+32,
+null
+],
+[
+"ether_stats_oversize_pkts_low",
+68,
+0,
+32,
+null
+],
+[
+"ether_stats_fragments_high",
+72,
+0,
+32,
+null
+],
+[
+"ether_stats_fragments_low",
+76,
+0,
+32,
+null
+],
+[
+"ether_stats_jabbers_high",
+80,
+0,
+32,
+null
+],
+[
+"ether_stats_jabbers_low",
+84,
+0,
+32,
+null
+],
+[
+"ether_stats_collisions_high",
+88,
+0,
+32,
+null
+],
+[
+"ether_stats_collisions_low",
+92,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts64octets_high",
+96,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts64octets_low",
+100,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts65to127octets_high",
+104,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts65to127octets_low",
+108,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts128to255octets_high",
+112,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts128to255octets_low",
+116,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts256to511octets_high",
+120,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts256to511octets_low",
+124,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts512to1023octets_high",
+128,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts512to1023octets_low",
+132,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts1024to1518octets_high",
+136,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts1024to1518octets_low",
+140,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts1519to2047octets_high",
+144,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts1519to2047octets_low",
+148,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts2048to4095octets_high",
+152,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts2048to4095octets_low",
+156,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts4096to8191octets_high",
+160,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts4096to8191octets_low",
+164,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts8192to10239octets_high",
+168,
+0,
+32,
+null
+],
+[
+"ether_stats_pkts8192to10239octets_low",
+172,
+0,
+32,
+null
+]
+]
+},
+"PPCNT_RFC_3635_Counters": {
+"reg_id": 20488,
+"size": 256,
+"request": "00010003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"grp",
+0,
+0,
+6,
+{
+"0": "IEEE_802_3_Counters",
+"1": "RFC_2863_Counters",
+"2": "RFC_2819_Counters",
+"3": "RFC_3635_Counters",
+"5": "Ethernet_Extended_Counters",
+"6": "Ethernet_Discard_Counters",
+"16": "Per_Priority_Counters",
+"17": "Per_Traffic_Class_Counters",
+"18": "Physical_Layer_Counters",
+"19": "Per_Traffic_Class_Congestion_Counters",
+"22": "Physical_Layer_Statistical_Counters",
+"26": "physical_layer_recovery_counters",
+"32": "InfiniBand_Port_Counters",
+"33": "InfiniBand_Extended_Port_Counters",
+"34": "PLR_counters_group",
+"35": "RS_FEC_Histogram_group",
+"37": "InfiniBand_pkts_counters",
+"38": "InfiniBand_General_Counters",
+"44": "Nvlink_Reduction_Counters"
+}
+],
+[
+"port_type",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"2": "host_port_number"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"swid",
+0,
+24,
+8,
+null
+],
+[
+"prio_tc",
+4,
+0,
+5,
+null
+],
+[
+"grp_profile",
+4,
+5,
+3,
+null
+],
+[
+"plane_ind",
+4,
+8,
+4,
+null
+],
+[
+"counters_cap",
+4,
+29,
+1,
+null
+],
+[
+"lp_gl",
+4,
+30,
+1,
+null
+],
+[
+"clr",
+4,
+31,
+1,
+null
+],
+[
+"dot3stats_alignment_errors_high",
+8,
+0,
+32,
+null
+],
+[
+"dot3stats_alignment_errors_low",
+12,
+0,
+32,
+null
+],
+[
+"dot3stats_fcs_errors_high",
+16,
+0,
+32,
+null
+],
+[
+"dot3stats_fcs_errors_low",
+20,
+0,
+32,
+null
+],
+[
+"dot3stats_single_collision_frames_high",
+24,
+0,
+32,
+null
+],
+[
+"dot3stats_single_collision_frames_low",
+28,
+0,
+32,
+null
+],
+[
+"dot3stats_multiple_collision_frames_high",
+32,
+0,
+32,
+null
+],
+[
+"dot3stats_multiple_collision_frames_low",
+36,
+0,
+32,
+null
+],
+[
+"dot3stats_sqe_test_errors_high",
+40,
+0,
+32,
+null
+],
+[
+"dot3stats_sqe_test_errors_low",
+44,
+0,
+32,
+null
+],
+[
+"dot3stats_deferred_transmissions_high",
+48,
+0,
+32,
+null
+],
+[
+"dot3stats_deferred_transmissions_low",
+52,
+0,
+32,
+null
+],
+[
+"dot3stats_late_collisions_high",
+56,
+0,
+32,
+null
+],
+[
+"dot3stats_late_collisions_low",
+60,
+0,
+32,
+null
+],
+[
+"dot3stats_excessive_collisions_high",
+64,
+0,
+32,
+null
+],
+[
+"dot3stats_excessive_collisions_low",
+68,
+0,
+32,
+null
+],
+[
+"dot3stats_internal_mac_transmit_errors_high",
+72,
+0,
+32,
+null
+],
+[
+"dot3stats_internal_mac_transmit_errors_low",
+76,
+0,
+32,
+null
+],
+[
+"dot3stats_carrier_sense_errors_high",
+80,
+0,
+32,
+null
+],
+[
+"dot3stats_carrier_sense_errors_low",
+84,
+0,
+32,
+null
+],
+[
+"dot3stats_frame_too_longs_high",
+88,
+0,
+32,
+null
+],
+[
+"dot3stats_frame_too_longs_low",
+92,
+0,
+32,
+null
+],
+[
+"dot3stats_internal_mac_receive_errors_high",
+96,
+0,
+32,
+null
+],
+[
+"dot3stats_internal_mac_receive_errors_low",
+100,
+0,
+32,
+null
+],
+[
+"dot3stats_symbol_errors_high",
+104,
+0,
+32,
+null
+],
+[
+"dot3stats_symbol_errors_low",
+108,
+0,
+32,
+null
+],
+[
+"dot3control_in_unknown_opcodes_high",
+112,
+0,
+32,
+null
+],
+[
+"dot3control_in_unknown_opcodes_low",
+116,
+0,
+32,
+null
+],
+[
+"dot3in_pause_frames_high",
+120,
+0,
+32,
+null
+],
+[
+"dot3in_pause_frames_low",
+124,
+0,
+32,
+null
+],
+[
+"dot3out_pause_frames_high",
+128,
+0,
+32,
+null
+],
+[
+"dot3out_pause_frames_low",
+132,
+0,
+32,
+null
+]
+]
+},
+"PPCNT_Ethernet_Extended_Counters": {
+"reg_id": 20488,
+"size": 256,
+"request": "00010005000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"grp",
+0,
+0,
+6,
+{
+"0": "IEEE_802_3_Counters",
+"1": "RFC_2863_Counters",
+"2": "RFC_2819_Counters",
+"3": "RFC_3635_Counters",
+"5": "Ethernet_Extended_Counters",
+"6": "Ethernet_Discard_Counters",
+"16": "Per_Priority_Counters",
+"17": "Per_Traffic_Class_Counters",
+"18": "Physical_Layer_Counters",
+"19": "Per_Traffic_Class_Congestion_Counters",
+"22": "Physical_Layer_Statistical_Counters",
+"26": "physical_layer_recovery_counters",
+"32": "InfiniBand_Port_Counters",
+"33": "InfiniBand_Extended_Port_Counters",
+"34": "PLR_counters_group",
+"35": "RS_FEC_Histogram_group",
+"37": "InfiniBand_pkts_counters",
+"38": "InfiniBand_General_Counters",
+"44": "Nvlink_Reduction_Counters"
+}
+],
+[
+"port_type",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"2": "host_port_number"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"swid",
+0,
+24,
+8,
+null
+],
+[
+"prio_tc",
+4,
+0,
+5,
+null
+],
+[
+"grp_profile",
+4,
+5,
+3,
+null
+],
+[
+"plane_ind",
+4,
+8,
+4,
+null
+],
+[
+"counters_cap",
+4,
+29,
+1,
+null
+],
+[
+"lp_gl",
+4,
+30,
+1,
+null
+],
+[
+"clr",
+4,
+31,
+1,
+null
+],
+[
+"port_transmit_wait_high",
+8,
+0,
+32,
+null
+],
+[
+"port_transmit_wait_low",
+12,
+0,
+32,
+null
+],
+[
+"ecn_marked_high",
+16,
+0,
+32,
+null
+],
+[
+"ecn_marked_low",
+20,
+0,
+32,
+null
+],
+[
+"no_buffer_discard_mc_high",
+24,
+0,
+32,
+null
+],
+[
+"no_buffer_discard_mc_low",
+28,
+0,
+32,
+null
+],
+[
+"rx_ebp_high",
+32,
+0,
+32,
+null
+],
+[
+"rx_ebp_low",
+36,
+0,
+32,
+null
+],
+[
+"tx_ebp_high",
+40,
+0,
+32,
+null
+],
+[
+"tx_ebp_low",
+44,
+0,
+32,
+null
+],
+[
+"rx_buffer_almost_full_high",
+48,
+0,
+32,
+null
+],
+[
+"rx_buffer_almost_full_low",
+52,
+0,
+32,
+null
+],
+[
+"rx_buffer_full_high",
+56,
+0,
+32,
+null
+],
+[
+"rx_buffer_full_low",
+60,
+0,
+32,
+null
+],
+[
+"rx_icrc_encapsulated_high",
+64,
+0,
+32,
+null
+],
+[
+"rx_icrc_encapsulated_low",
+68,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts64octets_high",
+88,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts64octets_low",
+92,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts65to127octets_high",
+96,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts65to127octets_low",
+100,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts128to255octets_high",
+104,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts128to255octets_low",
+108,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts256to511octets_high",
+112,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts256to511octets_low",
+116,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts512to1023octets_high",
+120,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts512to1023octets_low",
+124,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts1024to1518octets_high",
+128,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts1024to1518octets_low",
+132,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts1519to2047octets_high",
+136,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts1519to2047octets_low",
+140,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts2048to4095octets_high",
+144,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts2048to4095octets_low",
+148,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts4096to8191octets_high",
+152,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts4096to8191octets_low",
+156,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts8192to10239octets_high",
+160,
+0,
+32,
+null
+],
+[
+"tx_stats_pkts8192to10239octets_low",
+164,
+0,
+32,
+null
+],
+[
+"ece_marked_high",
+168,
+0,
+32,
+null
+],
+[
+"ece_marked_low",
+172,
+0,
+32,
+null
+],
+[
+"tx_int_cksm_err_high",
+176,
+0,
+32,
+null
+],
+[
+"tx_int_cksm_err_low",
+180,
+0,
+32,
+null
+]
+]
+},
+"PPCNT_Ethernet_Discard_Counters": {
+"reg_id": 20488,
+"size": 256,
+"request": "00010006000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"grp",
+0,
+0,
+6,
+{
+"0": "IEEE_802_3_Counters",
+"1": "RFC_2863_Counters",
+"2": "RFC_2819_Counters",
+"3": "RFC_3635_Counters",
+"5": "Ethernet_Extended_Counters",
+"6": "Ethernet_Discard_Counters",
+"16": "Per_Priority_Counters",
+"17": "Per_Traffic_Class_Counters",
+"18": "Physical_Layer_Counters",
+"19": "Per_Traffic_Class_Congestion_Counters",
+"22": "Physical_Layer_Statistical_Counters",
+"26": "physical_layer_recovery_counters",
+"32": "InfiniBand_Port_Counters",
+"33": "InfiniBand_Extended_Port_Counters",
+"34": "PLR_counters_group",
+"35": "RS_FEC_Histogram_group",
+"37": "InfiniBand_pkts_counters",
+"38": "InfiniBand_General_Counters",
+"44": "Nvlink_Reduction_Counters"
+}
+],
+[
+"port_type",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"2": "host_port_number"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"swid",
+0,
+24,
+8,
+null
+],
+[
+"prio_tc",
+4,
+0,
+5,
+null
+],
+[
+"grp_profile",
+4,
+5,
+3,
+null
+],
+[
+"plane_ind",
+4,
+8,
+4,
+null
+],
+[
+"counters_cap",
+4,
+29,
+1,
+null
+],
+[
+"lp_gl",
+4,
+30,
+1,
+null
+],
+[
+"clr",
+4,
+31,
+1,
+null
+],
+[
+"ingress_general_high",
+8,
+0,
+32,
+null
+],
+[
+"ingress_general_low",
+12,
+0,
+32,
+null
+],
+[
+"ingress_policy_engine_high",
+16,
+0,
+32,
+null
+],
+[
+"ingress_policy_engine_low",
+20,
+0,
+32,
+null
+],
+[
+"ingress_vlan_membership_high",
+24,
+0,
+32,
+null
+],
+[
+"ingress_vlan_membership_low",
+28,
+0,
+32,
+null
+],
+[
+"ingress_tag_frame_type_high",
+32,
+0,
+32,
+null
+],
+[
+"ingress_tag_frame_type_low",
+36,
+0,
+32,
+null
+],
+[
+"egress_vlan_membership_high",
+40,
+0,
+32,
+null
+],
+[
+"egress_vlan_membership_low",
+44,
+0,
+32,
+null
+],
+[
+"loopback_filter_high",
+48,
+0,
+32,
+null
+],
+[
+"loopback_filter_low",
+52,
+0,
+32,
+null
+],
+[
+"egress_general_high",
+56,
+0,
+32,
+null
+],
+[
+"egress_general_low",
+60,
+0,
+32,
+null
+],
+[
+"egress_link_down_high",
+64,
+0,
+32,
+null
+],
+[
+"egress_link_down_low",
+68,
+0,
+32,
+null
+],
+[
+"egress_hoq_high",
+72,
+0,
+32,
+null
+],
+[
+"egress_hoq_low",
+76,
+0,
+32,
+null
+],
+[
+"port_isolation_high",
+80,
+0,
+32,
+null
+],
+[
+"port_isolation_low",
+84,
+0,
+32,
+null
+],
+[
+"egress_policy_engine_high",
+88,
+0,
+32,
+null
+],
+[
+"egress_policy_engine_low",
+92,
+0,
+32,
+null
+],
+[
+"egress_stp_filter_high",
+104,
+0,
+32,
+null
+],
+[
+"egress_stp_filter_low",
+108,
+0,
+32,
+null
+],
+[
+"egress_hoq_stall_high",
+112,
+0,
+32,
+null
+],
+[
+"egress_hoq_stall_low",
+116,
+0,
+32,
+null
+],
+[
+"egress_sll_high",
+120,
+0,
+32,
+null
+],
+[
+"egress_sll_low",
+124,
+0,
+32,
+null
+],
+[
+"ingress_discard_all_high",
+128,
+0,
+32,
+null
+],
+[
+"ingress_discard_all_low",
+132,
+0,
+32,
+null
+],
+[
+"ingress_no_tx_high",
+136,
+0,
+32,
+null
+],
+[
+"ingress_no_tx_low",
+140,
+0,
+32,
+null
+],
+[
+"egress_force_discard_high",
+144,
+0,
+32,
+null
+],
+[
+"egress_force_discard_low",
+148,
+0,
+32,
+null
+]
+]
+},
+"PPCNT_Per_Priority_Counters": {
+"reg_id": 20488,
+"size": 256,
+"request": "00010010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"grp",
+0,
+0,
+6,
+{
+"0": "IEEE_802_3_Counters",
+"1": "RFC_2863_Counters",
+"2": "RFC_2819_Counters",
+"3": "RFC_3635_Counters",
+"5": "Ethernet_Extended_Counters",
+"6": "Ethernet_Discard_Counters",
+"16": "Per_Priority_Counters",
+"17": "Per_Traffic_Class_Counters",
+"18": "Physical_Layer_Counters",
+"19": "Per_Traffic_Class_Congestion_Counters",
+"22": "Physical_Layer_Statistical_Counters",
+"26": "physical_layer_recovery_counters",
+"32": "InfiniBand_Port_Counters",
+"33": "InfiniBand_Extended_Port_Counters",
+"34": "PLR_counters_group",
+"35": "RS_FEC_Histogram_group",
+"37": "InfiniBand_pkts_counters",
+"38": "InfiniBand_General_Counters",
+"44": "Nvlink_Reduction_Counters"
+}
+],
+[
+"port_type",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"2": "host_port_number"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"swid",
+0,
+24,
+8,
+null
+],
+[
+"prio_tc",
+4,
+0,
+5,
+null
+],
+[
+"grp_profile",
+4,
+5,
+3,
+null
+],
+[
+"plane_ind",
+4,
+8,
+4,
+null
+],
+[
+"counters_cap",
+4,
+29,
+1,
+null
+],
+[
+"lp_gl",
+4,
+30,
+1,
+null
+],
+[
+"clr",
+4,
+31,
+1,
+null
+],
+[
+"rx_octets_high",
+8,
+0,
+32,
+null
+],
+[
+"rx_octets_low",
+12,
+0,
+32,
+null
+],
+[
+"rx_frames_high",
+40,
+0,
+32,
+null
+],
+[
+"rx_frames_low",
+44,
+0,
+32,
+null
+],
+[
+"tx_octets_high",
+48,
+0,
+32,
+null
+],
+[
+"tx_octets_low",
+52,
+0,
+32,
+null
+],
+[
+"tx_frames_high",
+80,
+0,
+32,
+null
+],
+[
+"tx_frames_low",
+84,
+0,
+32,
+null
+],
+[
+"rx_pause_high",
+88,
+0,
+32,
+null
+],
+[
+"rx_pause_low",
+92,
+0,
+32,
+null
+],
+[
+"rx_pause_duration_high",
+96,
+0,
+32,
+null
+],
+[
+"rx_pause_duration_low",
+100,
+0,
+32,
+null
+],
+[
+"tx_pause_high",
+104,
+0,
+32,
+null
+],
+[
+"tx_pause_low",
+108,
+0,
+32,
+null
+],
+[
+"tx_pause_duration_high",
+112,
+0,
+32,
+null
+],
+[
+"tx_pause_duration_low",
+116,
+0,
+32,
+null
+],
+[
+"rx_pause_transition_high",
+120,
+0,
+32,
+null
+],
+[
+"rx_pause_transition_low",
+124,
+0,
+32,
+null
+],
+[
+"rx_discards_high",
+128,
+0,
+32,
+null
+],
+[
+"rx_discards_low",
+132,
+0,
+32,
+null
+],
+[
+"device_stall_minor_watermark_cnt_high",
+136,
+0,
+32,
+null
+],
+[
+"device_stall_minor_watermark_cnt_low",
+140,
+0,
+32,
+null
+],
+[
+"device_stall_critical_watermark_cnt_high",
+144,
+0,
+32,
+null
+],
+[
+"device_stall_critical_watermark_cnt_low",
+148,
+0,
+32,
+null
+]
+]
+},
+"PPCNT_Per_Traffic_Class_Counters": {
+"reg_id": 20488,
+"size": 256,
+"request": "00010011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"grp",
+0,
+0,
+6,
+{
+"0": "IEEE_802_3_Counters",
+"1": "RFC_2863_Counters",
+"2": "RFC_2819_Counters",
+"3": "RFC_3635_Counters",
+"5": "Ethernet_Extended_Counters",
+"6": "Ethernet_Discard_Counters",
+"16": "Per_Priority_Counters",
+"17": "Per_Traffic_Class_Counters",
+"18": "Physical_Layer_Counters",
+"19": "Per_Traffic_Class_Congestion_Counters",
+"22": "Physical_Layer_Statistical_Counters",
+"26": "physical_layer_recovery_counters",
+"32": "InfiniBand_Port_Counters",
+"33": "InfiniBand_Extended_Port_Counters",
+"34": "PLR_counters_group",
+"35": "RS_FEC_Histogram_group",
+"37": "InfiniBand_pkts_counters",
+"38": "InfiniBand_General_Counters",
+"44": "Nvlink_Reduction_Counters"
+}
+],
+[
+"port_type",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"2": "host_port_number"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"swid",
+0,
+24,
+8,
+null
+],
+[
+"prio_tc",
+4,
+0,
+5,
+null
+],
+[
+"grp_profile",
+4,
+5,
+3,
+null
+],
+[
+"plane_ind",
+4,
+8,
+4,
+null
+],
+[
+"counters_cap",
+4,
+29,
+1,
+null
+],
+[
+"lp_gl",
+4,
+30,
+1,
+null
+],
+[
+"clr",
+4,
+31,
+1,
+null
+],
+[
+"transmit_queue_high",
+8,
+0,
+32,
+null
+],
+[
+"transmit_queue_low",
+12,
+0,
+32,
+null
+],
+[
+"no_buffer_discard_uc_high",
+16,
+0,
+32,
+null
+],
+[
+"no_buffer_discard_uc_low",
+20,
+0,
+32,
+null
+]
+]
+},
+"PPCNT_Per_Traffic_Class_Congestion_Counters": {
+"reg_id": 20488,
+"size": 256,
+"request": "00010013000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"grp",
+0,
+0,
+6,
+{
+"0": "IEEE_802_3_Counters",
+"1": "RFC_2863_Counters",
+"2": "RFC_2819_Counters",
+"3": "RFC_3635_Counters",
+"5": "Ethernet_Extended_Counters",
+"6": "Ethernet_Discard_Counters",
+"16": "Per_Priority_Counters",
+"17": "Per_Traffic_Class_Counters",
+"18": "Physical_Layer_Counters",
+"19": "Per_Traffic_Class_Congestion_Counters",
+"22": "Physical_Layer_Statistical_Counters",
+"26": "physical_layer_recovery_counters",
+"32": "InfiniBand_Port_Counters",
+"33": "InfiniBand_Extended_Port_Counters",
+"34": "PLR_counters_group",
+"35": "RS_FEC_Histogram_group",
+"37": "InfiniBand_pkts_counters",
+"38": "InfiniBand_General_Counters",
+"44": "Nvlink_Reduction_Counters"
+}
+],
+[
+"port_type",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"2": "host_port_number"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"swid",
+0,
+24,
+8,
+null
+],
+[
+"prio_tc",
+4,
+0,
+5,
+null
+],
+[
+"grp_profile",
+4,
+5,
+3,
+null
+],
+[
+"plane_ind",
+4,
+8,
+4,
+null
+],
+[
+"counters_cap",
+4,
+29,
+1,
+null
+],
+[
+"lp_gl",
+4,
+30,
+1,
+null
+],
+[
+"clr",
+4,
+31,
+1,
+null
+],
+[
+"wred_discard_high",
+8,
+0,
+32,
+null
+],
+[
+"wred_discard_low",
+12,
+0,
+32,
+null
+],
+[
+"ecn_marked_tc_high",
+16,
+0,
+32,
+null
+],
+[
+"ecn_marked_tc_low",
+20,
+0,
+32,
+null
+]
+]
+},
+"PPCNT_Physical_Layer_Counters": {
+"reg_id": 20488,
+"size": 256,
+"request": "00010012000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"grp",
+0,
+0,
+6,
+{
+"0": "IEEE_802_3_Counters",
+"1": "RFC_2863_Counters",
+"2": "RFC_2819_Counters",
+"3": "RFC_3635_Counters",
+"5": "Ethernet_Extended_Counters",
+"6": "Ethernet_Discard_Counters",
+"16": "Per_Priority_Counters",
+"17": "Per_Traffic_Class_Counters",
+"18": "Physical_Layer_Counters",
+"19": "Per_Traffic_Class_Congestion_Counters",
+"22": "Physical_Layer_Statistical_Counters",
+"26": "physical_layer_recovery_counters",
+"32": "InfiniBand_Port_Counters",
+"33": "InfiniBand_Extended_Port_Counters",
+"34": "PLR_counters_group",
+"35": "RS_FEC_Histogram_group",
+"37": "InfiniBand_pkts_counters",
+"38": "InfiniBand_General_Counters",
+"44": "Nvlink_Reduction_Counters"
+}
+],
+[
+"port_type",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"2": "host_port_number"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"swid",
+0,
+24,
+8,
+null
+],
+[
+"prio_tc",
+4,
+0,
+5,
+null
+],
+[
+"grp_profile",
+4,
+5,
+3,
+null
+],
+[
+"plane_ind",
+4,
+8,
+4,
+null
+],
+[
+"counters_cap",
+4,
+29,
+1,
+null
+],
+[
+"lp_gl",
+4,
+30,
+1,
+null
+],
+[
+"clr",
+4,
+31,
+1,
+null
+],
+[
+"time_since_last_clear_high",
+8,
+0,
+32,
+null
+],
+[
+"time_since_last_clear_low",
+12,
+0,
+32,
+null
+],
+[
+"symbol_errors_high",
+16,
+0,
+32,
+null
+],
+[
+"symbol_errors_low",
+20,
+0,
+32,
+null
+],
+[
+"sync_headers_errors_high",
+24,
+0,
+32,
+null
+],
+[
+"sync_headers_errors_low",
+28,
+0,
+32,
+null
+],
+[
+"edpl_bip_errors_lane0_high",
+32,
+0,
+32,
+null
+],
+[
+"edpl_bip_errors_lane0_low",
+36,
+0,
+32,
+null
+],
+[
+"edpl_bip_errors_lane1_high",
+40,
+0,
+32,
+null
+],
+[
+"edpl_bip_errors_lane1_low",
+44,
+0,
+32,
+null
+],
+[
+"edpl_bip_errors_lane2_high",
+48,
+0,
+32,
+null
+],
+[
+"edpl_bip_errors_lane2_low",
+52,
+0,
+32,
+null
+],
+[
+"edpl_bip_errors_lane3_high",
+56,
+0,
+32,
+null
+],
+[
+"edpl_bip_errors_lane3_low",
+60,
+0,
+32,
+null
+],
+[
+"fc_fec_corrected_blocks_lane0_high",
+64,
+0,
+32,
+null
+],
+[
+"fc_fec_corrected_blocks_lane0_low",
+68,
+0,
+32,
+null
+],
+[
+"fc_fec_corrected_blocks_lane1_high",
+72,
+0,
+32,
+null
+],
+[
+"fc_fec_corrected_blocks_lane1_low",
+76,
+0,
+32,
+null
+],
+[
+"fc_fec_corrected_blocks_lane2_high",
+80,
+0,
+32,
+null
+],
+[
+"fc_fec_corrected_blocks_lane2_low",
+84,
+0,
+32,
+null
+],
+[
+"fc_fec_corrected_blocks_lane3_high",
+88,
+0,
+32,
+null
+],
+[
+"fc_fec_corrected_blocks_lane3_low",
+92,
+0,
+32,
+null
+],
+[
+"fc_fec_uncorrectable_blocks_lane0_high",
+96,
+0,
+32,
+null
+],
+[
+"fc_fec_uncorrectable_blocks_lane0_low",
+100,
+0,
+32,
+null
+],
+[
+"fc_fec_uncorrectable_blocks_lane1_high",
+104,
+0,
+32,
+null
+],
+[
+"fc_fec_uncorrectable_blocks_lane1_low",
+108,
+0,
+32,
+null
+],
+[
+"fc_fec_uncorrectable_blocks_lane2_high",
+112,
+0,
+32,
+null
+],
+[
+"fc_fec_uncorrectable_blocks_lane2_low",
+116,
+0,
+32,
+null
+],
+[
+"fc_fec_uncorrectable_blocks_lane3_high",
+120,
+0,
+32,
+null
+],
+[
+"fc_fec_uncorrectable_blocks_lane3_low",
+124,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_blocks_high",
+128,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_blocks_low",
+132,
+0,
+32,
+null
+],
+[
+"rs_fec_uncorrectable_blocks_high",
+136,
+0,
+32,
+null
+],
+[
+"rs_fec_uncorrectable_blocks_low",
+140,
+0,
+32,
+null
+],
+[
+"rs_fec_no_errors_blocks_high",
+144,
+0,
+32,
+null
+],
+[
+"rs_fec_no_errors_blocks_low",
+148,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_total_high",
+160,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_total_low",
+164,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane0_high",
+168,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane0_low",
+172,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane1_high",
+176,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane1_low",
+180,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane2_high",
+184,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane2_low",
+188,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane3_high",
+192,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane3_low",
+196,
+0,
+32,
+null
+],
+[
+"link_down_events",
+200,
+0,
+32,
+null
+],
+[
+"successful_recovery_events",
+204,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane4_high",
+208,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane4_low",
+212,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane5_high",
+216,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane5_low",
+220,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane6_high",
+224,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane6_low",
+228,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane7_high",
+232,
+0,
+32,
+null
+],
+[
+"rs_fec_corrected_symbols_lane7_low",
+236,
+0,
+32,
+null
+],
+[
+"unintentional_link_down_events",
+248,
+0,
+32,
+null
+],
+[
+"intentional_link_down_events",
+252,
+0,
+32,
+null
+]
+]
+},
+"PPCNT_Physical_Layer_Statistical_Counters": {
+"reg_id": 20488,
+"size": 256,
+"request": "00010016000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"grp",
+0,
+0,
+6,
+{
+"0": "IEEE_802_3_Counters",
+"1": "RFC_2863_Counters",
+"2": "RFC_2819_Counters",
+"3": "RFC_3635_Counters",
+"5": "Ethernet_Extended_Counters",
+"6": "Ethernet_Discard_Counters",
+"16": "Per_Priority_Counters",
+"17": "Per_Traffic_Class_Counters",
+"18": "Physical_Layer_Counters",
+"19": "Per_Traffic_Class_Congestion_Counters",
+"22": "Physical_Layer_Statistical_Counters",
+"26": "physical_layer_recovery_counters",
+"32": "InfiniBand_Port_Counters",
+"33": "InfiniBand_Extended_Port_Counters",
+"34": "PLR_counters_group",
+"35": "RS_FEC_Histogram_group",
+"37": "InfiniBand_pkts_counters",
+"38": "InfiniBand_General_Counters",
+"44": "Nvlink_Reduction_Counters"
+}
+],
+[
+"port_type",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"2": "host_port_number"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"swid",
+0,
+24,
+8,
+null
+],
+[
+"prio_tc",
+4,
+0,
+5,
+null
+],
+[
+"grp_profile",
+4,
+5,
+3,
+null
+],
+[
+"plane_ind",
+4,
+8,
+4,
+null
+],
+[
+"counters_cap",
+4,
+29,
+1,
+null
+],
+[
+"lp_gl",
+4,
+30,
+1,
+null
+],
+[
+"clr",
+4,
+31,
+1,
+null
+],
+[
+"time_since_last_clear_high",
+8,
+0,
+32,
+null
+],
+[
+"time_since_last_clear_low",
+12,
+0,
+32,
+null
+],
+[
+"phy_received_bits_high",
+16,
+0,
+32,
+null
+],
+[
+"phy_received_bits_low",
+20,
+0,
+32,
+null
+],
+[
+"phy_symbol_errors_high",
+24,
+0,
+32,
+null
+],
+[
+"phy_symbol_errors_low",
+28,
+0,
+32,
+null
+],
+[
+"phy_corrected_bits_high",
+32,
+0,
+32,
+null
+],
+[
+"phy_corrected_bits_low",
+36,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane0_high",
+40,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane0_low",
+44,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane1_high",
+48,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane1_low",
+52,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane2_high",
+56,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane2_low",
+60,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane3_high",
+64,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane3_low",
+68,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane4_high",
+72,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane4_low",
+76,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane5_high",
+80,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane5_low",
+84,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane6_high",
+88,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane6_low",
+92,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane7_high",
+96,
+0,
+32,
+null
+],
+[
+"phy_raw_errors_lane7_low",
+100,
+0,
+32,
+null
+],
+[
+"raw_ber_coef",
+104,
+0,
+4,
+null
+],
+[
+"raw_ber_magnitude",
+104,
+8,
+8,
+null
+],
+[
+"fc_zero_hist",
+104,
+16,
+10,
+null
+],
+[
+"effective_ber_coef",
+108,
+0,
+4,
+null
+],
+[
+"effective_ber_magnitude",
+108,
+8,
+8,
+null
+],
+[
+"estimated_effective_ber_coef",
+108,
+16,
+4,
+null
+],
+[
+"estimated_effective_ber_coef_float",
+108,
+20,
+4,
+null
+],
+[
+"estimated_effective_ber_magnitude",
+108,
+24,
+8,
+null
+],
+[
+"symbol_ber_coef",
+112,
+0,
+4,
+null
+],
+[
+"symbol_ber_magnitude",
+112,
+8,
+8,
+null
+],
+[
+"ucr_ber_coef",
+112,
+16,
+4,
+null
+],
+[
+"ucr_ber_coef_float",
+112,
+20,
+4,
+null
+],
+[
+"ucr_ber_magnitude",
+112,
+24,
+8,
+null
+],
+[
+"raw_ber_coef_lane1",
+116,
+0,
+4,
+null
+],
+[
+"raw_ber_magnitude_lane1",
+116,
+8,
+8,
+null
+],
+[
+"raw_ber_coef_lane0",
+116,
+16,
+4,
+null
+],
+[
+"raw_ber_magnitude_lane0",
+116,
+24,
+8,
+null
+],
+[
+"raw_ber_coef_lane3",
+120,
+0,
+4,
+null
+],
+[
+"raw_ber_magnitude_lane3",
+120,
+8,
+8,
+null
+],
+[
+"raw_ber_coef_lane2",
+120,
+16,
+4,
+null
+],
+[
+"raw_ber_magnitude_lane2",
+120,
+24,
+8,
+null
+],
+[
+"raw_ber_coef_lane5",
+124,
+0,
+4,
+null
+],
+[
+"raw_ber_magnitude_lane5",
+124,
+8,
+8,
+null
+],
+[
+"raw_ber_coef_lane4",
+124,
+16,
+4,
+null
+],
+[
+"raw_ber_magnitude_lane4",
+124,
+24,
+8,
+null
+],
+[
+"raw_ber_coef_lane7",
+128,
+0,
+4,
+null
+],
+[
+"raw_ber_magnitude_lane7",
+128,
+8,
+8,
+null
+],
+[
+"raw_ber_coef_lane6",
+128,
+16,
+4,
+null
+],
+[
+"raw_ber_magnitude_lane6",
+128,
+24,
+8,
+null
+],
+[
+"phy_effective_errors_high",
+132,
+0,
+32,
+null
+],
+[
+"phy_effective_errors_low",
+136,
+0,
+32,
+null
+],
+[
+"time_since_last_link_up",
+156,
+0,
+32,
+null
+],
+[
+"port_up_time",
+160,
+0,
+32,
+null
+]
+]
+},
+"PPCNT_PLR_counters_group": {
+"reg_id": 20488,
+"size": 256,
+"request": "00010022000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"grp",
+0,
+0,
+6,
+{
+"0": "IEEE_802_3_Counters",
+"1": "RFC_2863_Counters",
+"2": "RFC_2819_Counters",
+"3": "RFC_3635_Counters",
+"5": "Ethernet_Extended_Counters",
+"6": "Ethernet_Discard_Counters",
+"16": "Per_Priority_Counters",
+"17": "Per_Traffic_Class_Counters",
+"18": "Physical_Layer_Counters",
+"19": "Per_Traffic_Class_Congestion_Counters",
+"22": "Physical_Layer_Statistical_Counters",
+"26": "physical_layer_recovery_counters",
+"32": "InfiniBand_Port_Counters",
+"33": "InfiniBand_Extended_Port_Counters",
+"34": "PLR_counters_group",
+"35": "RS_FEC_Histogram_group",
+"37": "InfiniBand_pkts_counters",
+"38": "InfiniBand_General_Counters",
+"44": "Nvlink_Reduction_Counters"
+}
+],
+[
+"port_type",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"2": "host_port_number"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"swid",
+0,
+24,
+8,
+null
+],
+[
+"prio_tc",
+4,
+0,
+5,
+null
+],
+[
+"grp_profile",
+4,
+5,
+3,
+null
+],
+[
+"plane_ind",
+4,
+8,
+4,
+null
+],
+[
+"counters_cap",
+4,
+29,
+1,
+null
+],
+[
+"lp_gl",
+4,
+30,
+1,
+null
+],
+[
+"clr",
+4,
+31,
+1,
+null
+],
+[
+"plr_rcv_codes_high",
+8,
+0,
+32,
+null
+],
+[
+"plr_rcv_codes_low",
+12,
+0,
+32,
+null
+],
+[
+"plr_rcv_code_err_high",
+16,
+0,
+32,
+null
+],
+[
+"plr_rcv_code_err_low",
+20,
+0,
+32,
+null
+],
+[
+"plr_rcv_uncorrectable_code_high",
+24,
+0,
+32,
+null
+],
+[
+"plr_rcv_uncorrectable_code_low",
+28,
+0,
+32,
+null
+],
+[
+"plr_xmit_codes_high",
+32,
+0,
+32,
+null
+],
+[
+"plr_xmit_codes_low",
+36,
+0,
+32,
+null
+],
+[
+"plr_xmit_retry_codes_high",
+40,
+0,
+32,
+null
+],
+[
+"plr_xmit_retry_codes_low",
+44,
+0,
+32,
+null
+],
+[
+"plr_xmit_retry_events_high",
+48,
+0,
+32,
+null
+],
+[
+"plr_xmit_retry_events_low",
+52,
+0,
+32,
+null
+],
+[
+"plr_sync_events_high",
+56,
+0,
+32,
+null
+],
+[
+"plr_sync_events_low",
+60,
+0,
+32,
+null
+],
+[
+"plr_codes_loss_high",
+64,
+0,
+32,
+null
+],
+[
+"plr_codes_loss_low",
+68,
+0,
+32,
+null
+],
+[
+"plr_xmit_retry_events_within_t_sec_max_high",
+72,
+0,
+32,
+null
+],
+[
+"plr_xmit_retry_events_within_t_sec_max_low",
+76,
+0,
+32,
+null
+],
+[
+"plr_outstanding_cells",
+88,
+24,
+8,
+null
+],
+[
+"plr_rcv_good_codes_high",
+92,
+0,
+32,
+null
+],
+[
+"plr_rcv_good_codes_low",
+96,
+0,
+32,
+null
+],
+[
+"plr_tx_codes_loss_high",
+100,
+0,
+32,
+null
+],
+[
+"plr_tx_codes_loss_low",
+104,
+0,
+32,
+null
+],
+[
+"plr_tx_max_outstanding_cell_high",
+108,
+0,
+32,
+null
+],
+[
+"plr_tx_max_outstanding_cell_low",
+112,
+0,
+32,
+null
+],
+[
+"plr_rx_block_cs_on_demand_activated_high",
+116,
+0,
+32,
+null
+],
+[
+"plr_rx_block_cs_on_demand_activated_low",
+120,
+0,
+32,
+null
+],
+[
+"plr_rx_new_nack_received_high",
+124,
+0,
+32,
+null
+],
+[
+"plr_rx_new_nack_received_low",
+128,
+0,
+32,
+null
+],
+[
+"plr_tx_new_nack_sent_high",
+132,
+0,
+32,
+null
+],
+[
+"plr_tx_new_nack_sent_low",
+136,
+0,
+32,
+null
+],
+[
+"plr_rx_block_flushed_due_to_csn_high",
+140,
+0,
+32,
+null
+],
+[
+"plr_rx_block_flushed_due_to_csn_low",
+144,
+0,
+32,
+null
+],
+[
+"plr_rx_block_uncorrectable_by_prev_high",
+148,
+0,
+32,
+null
+],
+[
+"plr_rx_block_uncorrectable_by_prev_low",
+152,
+0,
+32,
+null
+]
+]
+},
+"PPCNT_RS_FEC_Histogram_group": {
+"reg_id": 20488,
+"size": 256,
+"request": "00010023000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"grp",
+0,
+0,
+6,
+{
+"0": "IEEE_802_3_Counters",
+"1": "RFC_2863_Counters",
+"2": "RFC_2819_Counters",
+"3": "RFC_3635_Counters",
+"5": "Ethernet_Extended_Counters",
+"6": "Ethernet_Discard_Counters",
+"16": "Per_Priority_Counters",
+"17": "Per_Traffic_Class_Counters",
+"18": "Physical_Layer_Counters",
+"19": "Per_Traffic_Class_Congestion_Counters",
+"22": "Physical_Layer_Statistical_Counters",
+"26": "physical_layer_recovery_counters",
+"32": "InfiniBand_Port_Counters",
+"33": "InfiniBand_Extended_Port_Counters",
+"34": "PLR_counters_group",
+"35": "RS_FEC_Histogram_group",
+"37": "InfiniBand_pkts_counters",
+"38": "InfiniBand_General_Counters",
+"44": "Nvlink_Reduction_Counters"
+}
+],
+[
+"port_type",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"2": "host_port_number"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"swid",
+0,
+24,
+8,
+null
+],
+[
+"prio_tc",
+4,
+0,
+5,
+null
+],
+[
+"grp_profile",
+4,
+5,
+3,
+null
+],
+[
+"plane_ind",
+4,
+8,
+4,
+null
+],
+[
+"counters_cap",
+4,
+29,
+1,
+null
+],
+[
+"lp_gl",
+4,
+30,
+1,
+null
+],
+[
+"clr",
+4,
+31,
+1,
+null
+],
+[
+"hist.hi",
+8,
+0,
+32,
+null
+],
+[
+"hist.lo",
+12,
+0,
+32,
+null
+]
+]
+},
+"PPCNT_physical_layer_recovery_counters": {
+"reg_id": 20488,
+"size": 256,
+"request": "0001001a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"grp",
+0,
+0,
+6,
+{
+"0": "IEEE_802_3_Counters",
+"1": "RFC_2863_Counters",
+"2": "RFC_2819_Counters",
+"3": "RFC_3635_Counters",
+"5": "Ethernet_Extended_Counters",
+"6": "Ethernet_Discard_Counters",
+"16": "Per_Priority_Counters",
+"17": "Per_Traffic_Class_Counters",
+"18": "Physical_Layer_Counters",
+"19": "Per_Traffic_Class_Congestion_Counters",
+"22": "Physical_Layer_Statistical_Counters",
+"26": "physical_layer_recovery_counters",
+"32": "InfiniBand_Port_Counters",
+"33": "InfiniBand_Extended_Port_Counters",
+"34": "PLR_counters_group",
+"35": "RS_FEC_Histogram_group",
+"37": "InfiniBand_pkts_counters",
+"38": "InfiniBand_General_Counters",
+"44": "Nvlink_Reduction_Counters"
+}
+],
+[
+"port_type",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number",
+"2": "host_port_number"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"swid",
+0,
+24,
+8,
+null
+],
+[
+"prio_tc",
+4,
+0,
+5,
+null
+],
+[
+"grp_profile",
+4,
+5,
+3,
+null
+],
+[
+"plane_ind",
+4,
+8,
+4,
+null
+],
+[
+"counters_cap",
+4,
+29,
+1,
+null
+],
+[
+"lp_gl",
+4,
+30,
+1,
+null
+],
+[
+"clr",
+4,
+31,
+1,
+null
+],
+[
+"total_successful_recovery_events",
+8,
+0,
+32,
+null
+],
+[
+"unintentional_link_down_events",
+12,
+0,
+32,
+null
+],
+[
+"intentional_link_down_events",
+16,
+0,
+32,
+null
+],
+[
+"time_in_last_host_logical_recovery",
+20,
+0,
+32,
+null
+],
+[
+"time_in_last_host_serdes_feq_recovery",
+24,
+0,
+32,
+null
+],
+[
+"time_in_last_module_tx_disable_recovery",
+28,
+0,
+32,
+null
+],
+[
+"time_in_last_module_datapath_full_toggle_recovery",
+32,
+0,
+32,
+null
+],
+[
+"total_time_in_host_logical_recovery",
+36,
+0,
+32,
+null
+],
+[
+"total_time_in_host_serdes_feq_recovery",
+40,
+0,
+32,
+null
+],
+[
+"total_time_in_module_tx_disable_recovery",
+44,
+0,
+32,
+null
+],
+[
+"total_time_in_module_datapath_full_toggle_recovery",
+48,
+0,
+32,
+null
+],
+[
+"total_host_logical_recovery_count",
+52,
+0,
+32,
+null
+],
+[
+"total_host_serdes_feq_recovery_count",
+56,
+0,
+32,
+null
+],
+[
+"total_module_tx_disable_recovery_count",
+60,
+0,
+32,
+null
+],
+[
+"total_module_datapath_full_toggle_recovery_count",
+64,
+0,
+32,
+null
+],
+[
+"total_host_logical_succesful_recovery_count",
+68,
+0,
+32,
+null
+],
+[
+"total_host_serdes_feq_succesful_recovery_count",
+72,
+0,
+32,
+null
+],
+[
+"total_module_tx_disable_succesful_recovery_count",
+76,
+0,
+32,
+null
+],
+[
+"total_module_datapath_full_toggle_succesful_recovery_count",
+80,
+0,
+32,
+null
+],
+[
+"time_since_last_recovery",
+84,
+0,
+32,
+null
+],
+[
+"last_host_logical_recovery_attempts_count",
+88,
+0,
+32,
+null
+],
+[
+"last_host_serdes_feq_attempts_count",
+92,
+0,
+32,
+null
+],
+[
+"time_between_last_2_recoveries",
+96,
+0,
+16,
+null
+],
+[
+"excessive_recoveries_events_since_link_up",
+96,
+16,
+16,
+null
+],
+[
+"last_successful_recovery_time",
+104,
+0,
+32,
+null
+],
+[
+"total_successful_recovery_time",
+108,
+0,
+32,
+null
+],
+[
+"last_Successful_recovery_step_attempts",
+112,
+0,
+32,
+null
+],
+[
+"last_rs_fec_uncorrectable_during_recovery_high",
+116,
+0,
+32,
+null
+],
+[
+"last_rs_fec_uncorrectable_during_recovery_low",
+120,
+0,
+32,
+null
+],
+[
+"total_rs_fec_uncorrectable_during_recovery_high",
+124,
+0,
+32,
+null
+],
+[
+"total_rs_fec_uncorrectable_during_recovery_low",
+128,
+0,
+32,
+null
+],
+[
+"wait_for_module_time",
+132,
+0,
+32,
+null
+],
+[
+"time_in_last_step1",
+136,
+0,
+32,
+null
+],
+[
+"time_in_last_step2",
+140,
+0,
+32,
+null
+],
+[
+"total_time_in_step1",
+144,
+0,
+32,
+null
+],
+[
+"total_time_in_step2",
+148,
+0,
+32,
+null
+],
+[
+"total_step1_count",
+152,
+0,
+32,
+null
+],
+[
+"total_step2_count",
+156,
+0,
+32,
+null
+],
+[
+"excessive_recoveries_events_since_device_reset",
+160,
+0,
+16,
+null
+],
+[
+"total_unsuccessful_recovery_events",
+164,
+0,
+32,
+null
+]
+]
+},
+"PTYS": {
+"reg_id": 20484,
+"size": 68,
+"request": "0001000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"proto_mask",
+0,
+0,
+3,
+{
+"1": "InfiniBand",
+"2": "NVLink",
+"4": "Ethernet"
+}
+],
+[
+"transmit_allowed",
+0,
+3,
+1,
+{
+"0": "transmit_not_allowed",
+"1": "transmit_allowed"
+}
+],
+[
+"plane_ind",
+0,
+4,
+4,
+null
+],
+[
+"port_type",
+0,
+8,
+4,
+{
+"0": "Network_Port",
+"1": "Near_End_Port",
+"2": "Internal_IC_Port",
+"3": "Far_End_Port"
+}
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"tx_ready_e",
+0,
+26,
+2,
+null
+],
+[
+"ee_tx_ready",
+0,
+28,
+1,
+null
+],
+[
+"an_disable_cap",
+0,
+29,
+1,
+null
+],
+[
+"an_disable_admin",
+0,
+30,
+1,
+null
+],
+[
+"data_rate_oper",
+4,
+0,
+16,
+null
+],
+[
+"max_port_rate",
+4,
+16,
+12,
+null
+],
+[
+"an_status",
+4,
+28,
+4,
+{
+"0": "Status_is_unavailable",
+"1": "AN_completed_successfully",
+"2": "AN_performed_but_failed",
+"3": "AN_was_not_performed_link_is_up",
+"4": "AN_was_not_performed_link_is_down"
+}
+],
+[
+"ext_eth_proto_capability",
+8,
+0,
+32,
+null
+],
+[
+"eth_proto_capability",
+12,
+0,
+32,
+null
+],
+[
+"ib_proto_capability",
+16,
+0,
+16,
+{
+"1": "SDR",
+"2": "DDR",
+"4": "QDR",
+"8": "FDR10",
+"16": "FDR",
+"32": "EDR",
+"64": "HDR",
+"128": "NDR",
+"256": "XDR"
+}
+],
+[
+"ib_link_width_capability",
+16,
+16,
+16,
+null
+],
+[
+"ext_eth_proto_admin",
+20,
+0,
+32,
+null
+],
+[
+"eth_proto_admin",
+24,
+0,
+32,
+null
+],
+[
+"ib_proto_admin",
+28,
+0,
+16,
+null
+],
+[
+"ib_link_width_admin",
+28,
+16,
+16,
+null
+],
+[
+"ext_eth_proto_oper",
+32,
+0,
+32,
+null
+],
+[
+"eth_proto_oper",
+36,
+0,
+32,
+null
+],
+[
+"ib_proto_oper",
+40,
+0,
+16,
+null
+],
+[
+"ib_link_width_oper",
+40,
+16,
+16,
+null
+],
+[
+"connector_type",
+44,
+0,
+4,
+{
+"0": "No_connector_or_unknown",
+"1": "PORT_NONE",
+"2": "PORT_TP",
+"3": "PORT_AUI",
+"4": "PORT_BNC",
+"5": "PORT_MII",
+"6": "PORT_FIBRE",
+"7": "PORT_DA",
+"8": "PORT_OTHER"
+}
+],
+[
+"lane_rate_oper",
+44,
+4,
+20,
+null
+],
+[
+"xdr_2x_slow_active",
+44,
+24,
+1,
+null
+],
+[
+"xdr_2x_slow_admin",
+44,
+25,
+1,
+null
+],
+[
+"force_lt_frames_admin",
+44,
+28,
+2,
+null
+],
+[
+"force_lt_frames_cap",
+44,
+30,
+1,
+null
+],
+[
+"xdr_2x_slow_cap",
+44,
+31,
+1,
+null
+]
+]
+},
+"PAOS": {
+"reg_id": 20486,
+"size": 16,
+"request": "00010000000000000000000000000000",
+"fields": [
+[
+"oper_status",
+0,
+0,
+4,
+{
+"1": "up",
+"2": "down",
+"4": "down_by_port_failure"
+}
+],
+[
+"plane_ind",
+0,
+4,
+4,
+null
+],
+[
+"admin_status",
+0,
+8,
+4,
+{
+"1": "up",
+"2": "down_by_configuration",
+"3": "up_once",
+"4": "disabled_by_system",
+"6": "sleep"
+}
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"swid",
+0,
+24,
+8,
+null
+],
+[
+"e",
+4,
+0,
+2,
+{
+"0": "Do_not_generate_event",
+"1": "Generate_Event",
+"2": "Generate_Single_Event"
+}
+],
+[
+"physical_state_status",
+4,
+4,
+4,
+{
+"0": "N_A",
+"1": "Sleep",
+"2": "Polling",
+"3": "Disabled",
+"4": "PortConfigurationTraining",
+"5": "LinkUp",
+"6": "LinkErrorRecovery"
+}
+],
+[
+"fd",
+4,
+8,
+1,
+null
+],
+[
+"sleep_cap",
+4,
+9,
+1,
+null
+],
+[
+"ps_e",
+4,
+12,
+4,
+{
+"1": "Sleep",
+"2": "LinkUp",
+"4": "Disabled",
+"8": "PortConfigurationTraining"
+}
+],
+[
+"logical_state_status",
+4,
+16,
+3,
+{
+"0": "N_A",
+"1": "Down",
+"2": "Init",
+"3": "Arm",
+"4": "Active"
+}
+],
+[
+"ls_e",
+4,
+20,
+4,
+{
+"1": "Down",
+"2": "Init",
+"4": "Arm",
+"8": "Active"
+}
+],
+[
+"ee_nmxas",
+4,
+27,
+1,
+null
+],
+[
+"ee_ps",
+4,
+28,
+1,
+null
+],
+[
+"ee_ls",
+4,
+29,
+1,
+null
+],
+[
+"ee",
+4,
+30,
+1,
+null
+],
+[
+"ase",
+4,
+31,
+1,
+null
+],
+[
+"nmx_adminstate_status",
+8,
+0,
+3,
+{
+"0": "N_A",
+"1": "Up",
+"2": "Down",
+"3": "Diag"
+}
+],
+[
+"nmxas_e",
+8,
+4,
+4,
+{
+"1": "Up",
+"2": "Down",
+"4": "Diag"
+}
+],
+[
+"ps_e_ext",
+8,
+12,
+2,
+{
+"1": "Polling",
+"2": "Reserved"
+}
+],
+[
+"last_oper_status",
+8,
+16,
+3,
+{
+"1": "up",
+"2": "down",
+"4": "down_by_port_failure"
+}
+],
+[
+"phy_force_linkup_mode",
+8,
+31,
+1,
+null
+]
+]
+},
+"PPLM": {
+"reg_id": 20515,
+"size": 128,
+"request": "0001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"plr_vld",
+0,
+2,
+1,
+null
+],
+[
+"tx_crc_plr_vld",
+0,
+3,
+1,
+null
+],
+[
+"plane_ind",
+0,
+4,
+4,
+null
+],
+[
+"port_type",
+0,
+8,
+4,
+{
+"0": "Network_Port",
+"1": "Near_End_Port",
+"2": "Internal_IC_Port",
+"3": "Far_End_Port"
+}
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+{
+"0": "Local_port_number",
+"1": "IB_port_number"
+}
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"plr_reject_mode_vld",
+0,
+24,
+1,
+null
+],
+[
+"plr_margin_th_override_to_default",
+0,
+25,
+1,
+null
+],
+[
+"tx_crc_plr_override_to_default",
+0,
+26,
+1,
+null
+],
+[
+"plr_reject_mode_override_to_default",
+0,
+27,
+1,
+null
+],
+[
+"resilink_fec_ind",
+0,
+28,
+1,
+null
+],
+[
+"plr_force_peer_oper",
+0,
+30,
+2,
+null
+],
+[
+"fec_generation",
+4,
+0,
+4,
+{
+"0": "NVL6",
+"1": "NVL7"
+}
+],
+[
+"plr_force_peer_cap",
+4,
+6,
+1,
+null
+],
+[
+"plr_force_peer_admin",
+4,
+7,
+2,
+null
+],
+[
+"plr_margin_th_support",
+4,
+9,
+8,
+null
+],
+[
+"tx_crc_plr_support",
+4,
+18,
+1,
+null
+],
+[
+"plr_reject_mode_support",
+4,
+19,
+4,
+null
+],
+[
+"plr_reject_mode_oper",
+4,
+25,
+2,
+null
+],
+[
+"tx_crc_plr_oper",
+4,
+27,
+1,
+null
+],
+[
+"plr_margin_th_oper",
+4,
+28,
+4,
+null
+],
+[
+"fec_mode_active",
+12,
+0,
+24,
+{
+"0": "No_FEC",
+"1": "Firecode_FEC",
+"2": "Standard_RS_FEC",
+"3": "Standard_LL_RS_FEC",
+"4": "Interleaved_Quad_RS_FEC",
+"5": "Interleaved_Quad_RS_FEC_PLR",
+"6": "Interleaved_Standard_RS_FEC",
+"7": "Standard_RS_KP4_FEC",
+"8": "Interleaved_Octet_RS_FEC_PLR",
+"9": "Ethernet_Consortium_LL_50G_RS_FEC",
+"10": "Interleaved_Ethernet_Consortium_LL_50G_RS_FEC",
+"11": "Interleaved_Standard_RS_FEC_PLR",
+"12": "RS_FEC",
+"13": "LL_FEC",
+"14": "Ethernet_Consortium_LL_50G_RS_FEC_PLR",
+"15": "Interleaved_Ethernet_Consortium_LL_50G_RS_FEC_PLR",
+"16": "RS_FEC_288_258_plus_PLR_Double_FEC_Engine",
+"17": "RS_FEC_288_258_plus_PLR_Quad_FEC_Engine",
+"18": "RS_FEC_288_258_plus_PLR_Octet_FEC_Engine"
+}
+],
+[
+"plr_reject_mode",
+12,
+24,
+2,
+null
+],
+[
+"tx_crc_plr",
+12,
+27,
+1,
+null
+],
+[
+"plr_margin_th",
+12,
+28,
+4,
+null
+],
+[
+"fec_override_cap_10g_40g",
+16,
+0,
+4,
+{
+"1": "No_FEC",
+"2": "Firecode_FEC",
+"4": "Reserved2",
+"8": "Reserved3"
+}
+],
+[
+"fec_override_cap_25g",
+16,
+4,
+4,
+{
+"1": "No_FEC",
+"2": "Firecode_FEC",
+"4": "RS_FEC",
+"8": "Reserved"
+}
+],
+[
+"fec_override_cap_50g",
+16,
+8,
+4,
+{
+"1": "No_FEC",
+"2": "Firecode_FEC",
+"4": "RS_FEC",
+"8": "Reserved"
+}
+],
+[
+"fec_override_cap_100g",
+16,
+12,
+4,
+{
+"1": "No_FEC",
+"2": "Reserved1",
+"4": "RS_FEC",
+"8": "Reserved3"
+}
+],
+[
+"fec_override_cap_56g",
+16,
+16,
+4,
+{
+"1": "No_FEC",
+"2": "Firecode_FEC",
+"4": "Reserved2",
+"8": "Reserved3"
+}
+],
+[
+"rs_fec_correction_bypass_cap",
+16,
+28,
+4,
+{
+"0": "NO_correction_bypass",
+"1": "RS_FEC_correction_bypass"
+}
+],
+[
+"fec_override_admin_10g_40g",
+20,
+0,
+4,
+{
+"1": "No_FEC",
+"2": "Firecode_FEC"
+}
+],
+[
+"fec_override_admin_25g",
+20,
+4,
+4,
+{
+"1": "No_FEC",
+"2": "Firecode_FEC",
+"4": "RS_FEC"
+}
+],
+[
+"fec_override_admin_50g",
+20,
+8,
+4,
+{
+"1": "No_FEC",
+"2": "Firecode_FEC",
+"4": "RS_FEC"
+}
+],
+[
+"fec_override_admin_100g",
+20,
+12,
+4,
+{
+"1": "No_FEC",
+"4": "RS_FEC"
+}
+],
+[
+"fec_override_admin_56g",
+20,
+16,
+4,
+{
+"1": "No_FEC",
+"2": "Firecode_FEC"
+}
+],
+[
+"rs_fec_correction_bypass_admin",
+20,
+28,
+4,
+{
+"0": "auto_mode",
+"1": "NO_correction_bypass",
+"2": "RS_FEC_correction_bypass"
+}
+],
+[
+"fec_override_cap_200g_4x",
+24,
+0,
+16,
+{
+"512": "Fifty50G_Ethernet_Consortium_LL_RS_FEC_272_257plus1"
+}
+],
+[
+"fec_override_cap_400g_8x",
+24,
+16,
+16,
+{
+"512": "Fifty50G_Ethernet_Consortium_LL_RS_FEC_272_257plus1"
+}
+],
+[
+"fec_override_cap_50g_1x",
+28,
+0,
+16,
+{
+"512": "Fifty50G_Ethernet_Consortium_LL_RS_FEC_272_257plus1"
+}
+],
+[
+"fec_override_cap_100g_2x",
+28,
+16,
+16,
+{
+"512": "Fifty50G_Ethernet_Consortium_LL_RS_FEC_272_257plus1"
+}
+],
+[
+"fec_override_admin_200g_4x",
+32,
+0,
+16,
+{
+"128": "RS_FEC_544_514",
+"512": "RS_FEC_272_257_plus_1"
+}
+],
+[
+"fec_override_admin_400g_8x",
+32,
+16,
+16,
+{
+"128": "RS_FEC_544_514",
+"512": "RS_FEC_272_257_plus_1"
+}
+],
+[
+"fec_override_admin_50g_1x",
+36,
+0,
+16,
+{
+"128": "RS_FEC_544_514",
+"512": "RS_FEC_272_257_plus_1"
+}
+],
+[
+"fec_override_admin_100g_2x",
+36,
+16,
+16,
+{
+"128": "RS_FEC_544_514",
+"512": "RS_FEC_272_257_plus_1"
+}
+],
+[
+"fec_override_cap_400g_4x",
+40,
+0,
+16,
+{
+"128": "RS_FEC_544_514",
+"512": "Ethernet_Consortium_LL_50G_RS_FEC_272_257_plus_1"
+}
+],
+[
+"fec_override_cap_800g_8x",
+40,
+16,
+16,
+{
+"128": "RS_FEC_544_514",
+"256": "Reserved",
+"512": "Ethernet_Consortium_LL_50G_RS_FEC"
+}
+],
+[
+"fec_override_cap_100g_1x",
+44,
+0,
+16,
+{
+"64": "Interleaved_RS_FEC_544_514",
+"128": "RS_FEC_544_514",
+"512": "Ethernet_Consortium_Low_Latency_RS_FEC_272_257_plus_1",
+"1024": "Interleaved_Ethernet_Consortium_LL_50G_RS_FEC_272_257_plus_1"
+}
+],
+[
+"fec_override_cap_200g_2x",
+44,
+16,
+16,
+{
+"128": "RS_FEC_544_514",
+"512": "Ethernet_Consortium_LL_50G_RS_FEC_272_257_plus_1"
+}
+],
+[
+"fec_override_admin_400g_4x",
+68,
+0,
+16,
+{
+"0": "Auto_mode",
+"128": "RS_FEC_544_514",
+"512": "Ethernet_Consortium_Low_Latency_RS_FEC_272_257plus_1"
+}
+],
+[
+"fec_override_admin_800g_8x",
+68,
+16,
+16,
+{
+"0": "Auto_mode",
+"128": "RS_FEC_544_514",
+"512": "Ethernet_Consortium_Low_Latency_RS_FEC_272_257plus_1"
+}
+],
+[
+"fec_override_admin_100g_1x",
+72,
+0,
+16,
+{
+"0": "Auto_mode",
+"64": "Interleaved_RS_FEC_544_514",
+"128": "RS_FEC_544_514",
+"512": "Ethernet_Consortium_50G_Low_Latency_RS_FEC_272_257_plus_1",
+"1024": "Interleaved_Ethernet_Consortium_LL_50G_RS_FEC_272_257_plus_1"
+}
+],
+[
+"fec_override_admin_200g_2x",
+72,
+16,
+16,
+{
+"0": "Auto_mode",
+"128": "RS_FEC_544_514",
+"512": "Ethernet_Consortium_Low_Latency_RS_FEC_272_257_plus_1"
+}
+],
+[
+"fec_override_cap_800g_4x",
+88,
+0,
+16,
+{
+"16": "RS_FEC_544_514_Quad_FEC_Engine"
+}
+],
+[
+"fec_override_cap_1600g_8x",
+88,
+16,
+16,
+{
+"16": "RS_FEC_544_514_Quad_FEC_Engine"
+}
+],
+[
+"fec_override_cap_200g_1x",
+92,
+0,
+16,
+{
+"16": "RS_FEC_544_514_Quad_FEC_Engine"
+}
+],
+[
+"fec_override_cap_400g_2x",
+92,
+16,
+16,
+{
+"16": "RS_FEC_544_514_Quad_FEC_Engine"
+}
+],
+[
+"fec_override_admin_800g_4x",
+96,
+0,
+16,
+{
+"0": "Auto_mode",
+"16": "RS_FEC_544_514_Quad_FEC_Engine"
+}
+],
+[
+"fec_override_admin_1600g_8x",
+96,
+16,
+16,
+{
+"0": "Auto_mode",
+"16": "RS_FEC_544_514_Quad_FEC_Engine"
+}
+],
+[
+"fec_override_admin_200g_1x",
+100,
+0,
+16,
+{
+"0": "Auto_mode",
+"16": "RS_FEC_544_514_Quad_FEC_Engine"
+}
+],
+[
+"fec_override_admin_400g_2x",
+100,
+16,
+16,
+{
+"0": "Auto_mode",
+"16": "RS_FEC_544_514_Quad_FEC_Engine"
+}
+]
+]
+},
+"PMLP": {
+"reg_id": 20482,
+"size": 64,
+"request": "00010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"width",
+0,
+0,
+8,
+{
+"0": "unmap_local_port",
+"1": "x1",
+"2": "x2",
+"4": "x4",
+"8": "x8"
+}
+],
+[
+"plane_ind",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"m_lane_m",
+0,
+28,
+1,
+null
+],
+[
+"rxtx",
+0,
+31,
+1,
+null
+],
+[
+"lane_module_mapping.module",
+4,
+0,
+8,
+null
+],
+[
+"lane_module_mapping.slot_index",
+4,
+8,
+4,
+null
+],
+[
+"lane_module_mapping.tx_lane",
+4,
+16,
+4,
+null
+],
+[
+"lane_module_mapping.rx_lane",
+4,
+24,
+4,
+null
+],
+[
+"lane_module_mapping.mode_b_map",
+4,
+30,
+1,
+null
+]
+]
+},
+"SLRG0": {
+"reg_id": 20520,
+"size": 40,
+"request": "00010000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+]
+],
+"version_field": [
+0,
+24,
+4
+],
+"variants": {
+"0": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"grade_lane_speed",
+4,
+0,
+4,
+null
+],
+[
+"time_to_link_up",
+4,
+16,
+16,
+null
+],
+[
+"grade",
+8,
+0,
+24,
+null
+],
+[
+"grade_version",
+8,
+24,
+8,
+null
+],
+[
+"height_eo_neg",
+24,
+0,
+16,
+null
+],
+[
+"height_eo_pos",
+24,
+16,
+16,
+null
+],
+[
+"phase_eo_neg",
+32,
+0,
+16,
+null
+],
+[
+"phase_eo_pos",
+32,
+16,
+16,
+null
+]
+],
+"1": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"grade_lane_speed",
+4,
+0,
+4,
+null
+],
+[
+"time_to_link_up",
+4,
+16,
+16,
+null
+],
+[
+"grade",
+8,
+0,
+24,
+null
+],
+[
+"grade_version",
+8,
+24,
+8,
+null
+],
+[
+"height_eo_neg",
+24,
+0,
+16,
+null
+],
+[
+"height_eo_pos",
+24,
+16,
+16,
+null
+],
+[
+"phase_eo_neg",
+32,
+0,
+16,
+null
+],
+[
+"phase_eo_pos",
+32,
+16,
+16,
+null
+]
+],
+"3": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"grade_lane_speed",
+4,
+0,
+4,
+null
+],
+[
+"grade",
+8,
+0,
+24,
+null
+],
+[
+"grade_version",
+8,
+24,
+8,
+null
+],
+[
+"height_eo_neg_up",
+12,
+0,
+16,
+null
+],
+[
+"height_eo_pos_up",
+12,
+16,
+16,
+null
+],
+[
+"height_eo_pos_mid",
+16,
+0,
+16,
+null
+],
+[
+"phase_eo_neg_up",
+16,
+16,
+8,
+null
+],
+[
+"phase_eo_pos_up",
+16,
+24,
+8,
+null
+],
+[
+"phase_eo_neg_mid",
+20,
+0,
+8,
+null
+],
+[
+"phase_eo_pos_mid",
+20,
+8,
+8,
+null
+],
+[
+"height_eo_neg_mid",
+20,
+16,
+16,
+null
+],
+[
+"height_eo_neg_low",
+24,
+0,
+16,
+null
+],
+[
+"height_eo_pos_low",
+24,
+16,
+16,
+null
+],
+[
+"phase_eo_neg_low",
+28,
+16,
+8,
+null
+],
+[
+"phase_eo_pos_low",
+28,
+24,
+8,
+null
+],
+[
+"up_eye_grade",
+32,
+0,
+16,
+null
+],
+[
+"mid_eye_grade",
+32,
+16,
+16,
+null
+],
+[
+"dn_eye_grade",
+36,
+0,
+16,
+null
+]
+],
+"4": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+8,
+null
+],
+[
+"fom_mode",
+8,
+16,
+3,
+{
+"0": "FOM_MODE_EYEC",
+"1": "FOM_MODE_EYEO",
+"2": "FOM_MODE_EYEM",
+"3": "FOM_MODE_BER",
+"4": "FOM_MODE_EYEC_VN",
+"5": "FOM_MODE_EYEC_VP",
+"6": "FOM_MODE_EYEM_VN",
+"7": "FOM_MODE_EYEM_VP"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"lower_eye",
+12,
+0,
+8,
+null
+],
+[
+"mid_eye",
+12,
+8,
+8,
+null
+],
+[
+"upper_eye",
+12,
+16,
+8,
+null
+],
+[
+"last_fom",
+12,
+24,
+8,
+null
+]
+],
+"5": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+16,
+null
+],
+[
+"fom_mode",
+8,
+16,
+4,
+{
+"0": "FOM_MODE_EYE_OPEN",
+"1": "FOM_MODE_EYEO_SNR",
+"2": "FOM_MODE_NORM_SNR",
+"3": "FOM_MODE_EYE_LVLN",
+"4": "FOM_MODE_EYE_LVLP",
+"5": "FOM_MODE_THRES_NERR",
+"6": "FOM_MODE_CDR_NERR",
+"7": "FOM_MODE_CSDET_NERR",
+"8": "FOM_MODE_MLSE_NERR",
+"9": "FOM_MODE_SFEC_NERR",
+"10": "FOM_MODE_MLSD_NERR"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"upper_eye",
+12,
+0,
+16,
+null
+],
+[
+"last_fom",
+12,
+16,
+16,
+null
+],
+[
+"lower_eye",
+16,
+0,
+16,
+null
+],
+[
+"mid_eye",
+16,
+16,
+16,
+null
+]
+],
+"6": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+16,
+null
+],
+[
+"fom_mode",
+8,
+16,
+4,
+{
+"0": "FOM_MODE_EYE_OPEN",
+"1": "FOM_MODE_EYEO_SNR",
+"2": "FOM_MODE_NORM_SNR",
+"3": "FOM_MODE_EYE_LVLN",
+"4": "FOM_MODE_EYE_LVLP",
+"5": "FOM_MODE_THRES_NERR",
+"6": "FOM_MODE_CDR_NERR",
+"7": "FOM_MODE_CSDET_NERR",
+"8": "FOM_MODE_MLSE_NERR",
+"9": "FOM_MODE_SFEC_NERR"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"upper_eye",
+12,
+0,
+16,
+null
+],
+[
+"last_fom",
+12,
+16,
+16,
+null
+],
+[
+"lower_eye",
+16,
+0,
+16,
+null
+],
+[
+"mid_eye",
+16,
+16,
+16,
+null
+]
+],
+"7": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+16,
+null
+],
+[
+"fom_mode",
+8,
+16,
+4,
+{
+"0": "FOM_MODE_EYE_OPEN",
+"1": "FOM_MODE_EYEO_SNR",
+"2": "FOM_MODE_NORM_SNR",
+"3": "FOM_MODE_EYE_LVLN",
+"4": "FOM_MODE_EYE_LVLP",
+"5": "FOM_MODE_THRES_NERR",
+"6": "FOM_MODE_CDR_NERR",
+"7": "FOM_MODE_CSDET_NERR",
+"8": "FOM_MODE_MLSE_NERR",
+"9": "FOM_MODE_SFEC_NERR",
+"10": "FOM_MODE_MLSD_NERR"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"upper_eye",
+12,
+0,
+16,
+null
+],
+[
+"last_fom",
+12,
+16,
+16,
+null
+],
+[
+"lower_eye",
+16,
+0,
+16,
+null
+],
+[
+"mid_eye",
+16,
+16,
+16,
+null
+]
+]
+}
+},
+"SLTP0": {
+"reg_id": 20519,
+"size": 76,
+"request": "00010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+]
+],
+"version_field": [
+0,
+24,
+4
+],
+"variants": {
+"0": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_tap2",
+8,
+0,
+8,
+null
+],
+[
+"ob_tap1",
+8,
+8,
+8,
+null
+],
+[
+"ob_tap0",
+8,
+16,
+8,
+null
+],
+[
+"polarity",
+8,
+24,
+1,
+null
+],
+[
+"ob_bias",
+12,
+0,
+8,
+null
+],
+[
+"ob_reg",
+12,
+8,
+8,
+null
+],
+[
+"ob_preemp_mode",
+12,
+16,
+4,
+null
+],
+[
+"ob_leva",
+12,
+20,
+4,
+null
+],
+[
+"ob_bad_stat",
+16,
+29,
+2,
+null
+],
+[
+"ob_norm",
+16,
+31,
+1,
+null
+]
+],
+"1": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_tap2",
+8,
+0,
+8,
+null
+],
+[
+"ob_tap1",
+8,
+8,
+8,
+null
+],
+[
+"ob_tap0",
+8,
+16,
+8,
+null
+],
+[
+"polarity",
+8,
+24,
+1,
+null
+],
+[
+"ob_bias",
+12,
+0,
+8,
+null
+],
+[
+"ob_reg",
+12,
+8,
+8,
+null
+],
+[
+"ob_preemp_mode",
+12,
+16,
+4,
+null
+],
+[
+"ob_leva",
+12,
+20,
+4,
+null
+],
+[
+"ob_bad_stat",
+16,
+29,
+2,
+null
+],
+[
+"ob_norm",
+16,
+31,
+1,
+null
+]
+],
+"3": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"post_tap",
+8,
+0,
+8,
+null
+],
+[
+"main_tap",
+8,
+8,
+8,
+null
+],
+[
+"pre_tap",
+8,
+16,
+8,
+null
+],
+[
+"pre_2_tap",
+8,
+24,
+8,
+null
+],
+[
+"ob_alev_out",
+12,
+0,
+5,
+null
+],
+[
+"ob_amp",
+12,
+8,
+7,
+null
+],
+[
+"ob_m2lp",
+12,
+25,
+7,
+null
+],
+[
+"ob_bad_stat",
+16,
+16,
+16,
+{
+"0": "configuration_warning",
+"11": "Illegal_ob_combination",
+"12": "Illegal_ob_m2lp",
+"13": "Illegal_ob_amp",
+"14": "Illegal_ob_alev_out",
+"15": "Illegal_taps"
+}
+],
+[
+"regp_bfm1n",
+20,
+0,
+8,
+null
+],
+[
+"regn_bfm1p",
+20,
+8,
+8,
+null
+],
+[
+"obnlev",
+20,
+16,
+8,
+null
+],
+[
+"obplev",
+20,
+24,
+8,
+null
+]
+],
+"4": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"fir_pre2",
+4,
+0,
+8,
+null
+],
+[
+"fir_pre3",
+4,
+8,
+8,
+null
+],
+[
+"ob_bad_stat",
+4,
+16,
+8,
+{
+"1": "pre3_is_out_of_range",
+"2": "pre2_is_out_of_range",
+"4": "pre1_is_out_of_range",
+"8": "main_tap_is_out_of_range",
+"16": "post1_is_out_of_range",
+"32": "sum_of_taps_is_out_of_range",
+"64": "taps_not_alinged_with_speed"
+}
+],
+[
+"drv_amp",
+4,
+24,
+6,
+null
+],
+[
+"gen_speed",
+8,
+0,
+4,
+null
+],
+[
+"fir_post1",
+8,
+8,
+8,
+null
+],
+[
+"fir_main",
+8,
+16,
+8,
+null
+],
+[
+"fir_pre1",
+8,
+24,
+8,
+null
+],
+[
+"local_preset",
+12,
+0,
+4,
+null
+],
+[
+"local_preset_valid",
+12,
+7,
+1,
+null
+],
+[
+"remote_preset",
+12,
+8,
+4,
+null
+],
+[
+"remote_preset_valid",
+12,
+15,
+1,
+null
+]
+],
+"5": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_bad_stat",
+4,
+0,
+16,
+{
+"1": "tap0_is_out_of_range",
+"2": "tap1_is_out_of_range",
+"4": "tap2_is_out_of_range",
+"8": "tap3_is_out_of_range",
+"16": "tap4_is_out_of_range",
+"32": "tap5_is_out_of_range",
+"64": "tap6_is_out_of_range",
+"128": "tap7_is_out_of_range",
+"256": "tap8_is_out_of_range",
+"512": "tap9_is_out_of_range",
+"1024": "tap10_is_out_of_range",
+"2048": "tap11_is_out_of_range",
+"4096": "sum_of_taps_is_out_of_range"
+}
+],
+[
+"status_invalid_reason",
+4,
+16,
+4,
+{
+"0": "n_a",
+"1": "tx_disabled",
+"2": "pending_lt",
+"3": "non_linear_settings"
+}
+],
+[
+"lt_preset_sel",
+4,
+24,
+3,
+null
+],
+[
+"vs_peer_db",
+4,
+28,
+2,
+null
+],
+[
+"lt_preset_sel_cap",
+4,
+30,
+1,
+null
+],
+[
+"no_db_set",
+4,
+31,
+1,
+null
+],
+[
+"tap0",
+8,
+0,
+8,
+null
+],
+[
+"tap1",
+8,
+8,
+8,
+null
+],
+[
+"tap2",
+8,
+16,
+8,
+null
+],
+[
+"tap3",
+8,
+24,
+8,
+null
+],
+[
+"tap4",
+12,
+0,
+8,
+null
+],
+[
+"tap5",
+12,
+8,
+8,
+null
+],
+[
+"tap6",
+12,
+16,
+8,
+null
+],
+[
+"tap7",
+12,
+24,
+8,
+null
+],
+[
+"tap8",
+16,
+0,
+8,
+null
+],
+[
+"tap9",
+16,
+8,
+8,
+null
+],
+[
+"tap10",
+16,
+16,
+8,
+null
+],
+[
+"tap11",
+16,
+24,
+8,
+null
+],
+[
+"drv_amp",
+20,
+26,
+6,
+null
+],
+[
+"gen_speed",
+24,
+0,
+4,
+null
+],
+[
+"local_preset",
+24,
+8,
+4,
+null
+],
+[
+"local_preset_valid",
+24,
+15,
+1,
+null
+],
+[
+"remote_preset",
+24,
+16,
+4,
+null
+],
+[
+"remote_preset_valid",
+24,
+23,
+1,
+null
+],
+[
+"get_main_location",
+24,
+29,
+1,
+null
+],
+[
+"set_main_location",
+24,
+30,
+1,
+null
+]
+],
+"6": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_bad_stat",
+4,
+0,
+16,
+{
+"1": "tap0_is_out_of_range",
+"2": "tap1_is_out_of_range",
+"4": "tap2_is_out_of_range",
+"8": "tap3_is_out_of_range",
+"16": "tap4_is_out_of_range",
+"32": "tap5_is_out_of_range",
+"64": "tap6_is_out_of_range",
+"128": "tap7_is_out_of_range",
+"256": "tap8_is_out_of_range",
+"512": "sum_of_taps_is_out_of_range",
+"1024": "tap10_is_out_of_range",
+"2048": "tap11_is_out_of_range"
+}
+],
+[
+"mode_b_idx",
+4,
+23,
+1,
+{
+"0": "mode_a",
+"1": "mode_b"
+}
+],
+[
+"lt_preset_sel",
+4,
+24,
+3,
+null
+],
+[
+"vs_peer_db",
+4,
+28,
+2,
+null
+],
+[
+"lt_preset_sel_cap",
+4,
+30,
+1,
+null
+],
+[
+"no_db_set",
+4,
+31,
+1,
+null
+],
+[
+"tap0",
+8,
+0,
+8,
+null
+],
+[
+"tap1",
+8,
+8,
+8,
+null
+],
+[
+"tap2",
+8,
+16,
+8,
+null
+],
+[
+"tap3",
+8,
+24,
+8,
+null
+],
+[
+"tap4",
+12,
+0,
+8,
+null
+],
+[
+"tap5",
+12,
+8,
+8,
+null
+],
+[
+"tap6",
+12,
+16,
+8,
+null
+],
+[
+"tap7",
+12,
+24,
+8,
+null
+],
+[
+"tap8",
+16,
+0,
+8,
+null
+],
+[
+"tap9",
+16,
+8,
+8,
+null
+],
+[
+"tap10",
+16,
+16,
+8,
+null
+],
+[
+"tap11",
+16,
+24,
+8,
+null
+],
+[
+"drv_amp",
+20,
+26,
+6,
+null
+]
+],
+"7": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_bad_stat",
+4,
+0,
+16,
+{
+"1": "tap0_is_out_of_range",
+"2": "tap1_is_out_of_range",
+"4": "tap2_is_out_of_range",
+"8": "tap3_is_out_of_range",
+"16": "tap4_is_out_of_range",
+"32": "tap5_is_out_of_range",
+"64": "tap6_is_out_of_range",
+"128": "tap7_is_out_of_range",
+"256": "tap8_is_out_of_range",
+"512": "tap9_is_out_of_range",
+"1024": "tap10_is_out_of_range",
+"2048": "tap11_is_out_of_range",
+"4096": "sum_of_taps_is_out_of_range"
+}
+],
+[
+"status_invalid_reason",
+4,
+16,
+4,
+{
+"0": "n_a",
+"1": "tx_disabled",
+"2": "pending_lt",
+"3": "non_linear_settings"
+}
+],
+[
+"mode_b_idx",
+4,
+23,
+1,
+{
+"0": "mode_a",
+"1": "mode_b"
+}
+],
+[
+"lt_preset_sel",
+4,
+24,
+3,
+null
+],
+[
+"vs_peer_db",
+4,
+28,
+2,
+null
+],
+[
+"lt_preset_sel_cap",
+4,
+30,
+1,
+null
+],
+[
+"no_db_set",
+4,
+31,
+1,
+null
+],
+[
+"tap0",
+8,
+0,
+8,
+null
+],
+[
+"tap1",
+8,
+8,
+8,
+null
+],
+[
+"tap2",
+8,
+16,
+8,
+null
+],
+[
+"tap3",
+8,
+24,
+8,
+null
+],
+[
+"tap4",
+12,
+0,
+8,
+null
+],
+[
+"tap5",
+12,
+8,
+8,
+null
+]
+]
+}
+},
+"SLRG1": {
+"reg_id": 20520,
+"size": 40,
+"request": "00010100000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+]
+],
+"version_field": [
+0,
+24,
+4
+],
+"variants": {
+"0": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"grade_lane_speed",
+4,
+0,
+4,
+null
+],
+[
+"time_to_link_up",
+4,
+16,
+16,
+null
+],
+[
+"grade",
+8,
+0,
+24,
+null
+],
+[
+"grade_version",
+8,
+24,
+8,
+null
+],
+[
+"height_eo_neg",
+24,
+0,
+16,
+null
+],
+[
+"height_eo_pos",
+24,
+16,
+16,
+null
+],
+[
+"phase_eo_neg",
+32,
+0,
+16,
+null
+],
+[
+"phase_eo_pos",
+32,
+16,
+16,
+null
+]
+],
+"1": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"grade_lane_speed",
+4,
+0,
+4,
+null
+],
+[
+"time_to_link_up",
+4,
+16,
+16,
+null
+],
+[
+"grade",
+8,
+0,
+24,
+null
+],
+[
+"grade_version",
+8,
+24,
+8,
+null
+],
+[
+"height_eo_neg",
+24,
+0,
+16,
+null
+],
+[
+"height_eo_pos",
+24,
+16,
+16,
+null
+],
+[
+"phase_eo_neg",
+32,
+0,
+16,
+null
+],
+[
+"phase_eo_pos",
+32,
+16,
+16,
+null
+]
+],
+"3": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"grade_lane_speed",
+4,
+0,
+4,
+null
+],
+[
+"grade",
+8,
+0,
+24,
+null
+],
+[
+"grade_version",
+8,
+24,
+8,
+null
+],
+[
+"height_eo_neg_up",
+12,
+0,
+16,
+null
+],
+[
+"height_eo_pos_up",
+12,
+16,
+16,
+null
+],
+[
+"height_eo_pos_mid",
+16,
+0,
+16,
+null
+],
+[
+"phase_eo_neg_up",
+16,
+16,
+8,
+null
+],
+[
+"phase_eo_pos_up",
+16,
+24,
+8,
+null
+],
+[
+"phase_eo_neg_mid",
+20,
+0,
+8,
+null
+],
+[
+"phase_eo_pos_mid",
+20,
+8,
+8,
+null
+],
+[
+"height_eo_neg_mid",
+20,
+16,
+16,
+null
+],
+[
+"height_eo_neg_low",
+24,
+0,
+16,
+null
+],
+[
+"height_eo_pos_low",
+24,
+16,
+16,
+null
+],
+[
+"phase_eo_neg_low",
+28,
+16,
+8,
+null
+],
+[
+"phase_eo_pos_low",
+28,
+24,
+8,
+null
+],
+[
+"up_eye_grade",
+32,
+0,
+16,
+null
+],
+[
+"mid_eye_grade",
+32,
+16,
+16,
+null
+],
+[
+"dn_eye_grade",
+36,
+0,
+16,
+null
+]
+],
+"4": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+8,
+null
+],
+[
+"fom_mode",
+8,
+16,
+3,
+{
+"0": "FOM_MODE_EYEC",
+"1": "FOM_MODE_EYEO",
+"2": "FOM_MODE_EYEM",
+"3": "FOM_MODE_BER",
+"4": "FOM_MODE_EYEC_VN",
+"5": "FOM_MODE_EYEC_VP",
+"6": "FOM_MODE_EYEM_VN",
+"7": "FOM_MODE_EYEM_VP"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"lower_eye",
+12,
+0,
+8,
+null
+],
+[
+"mid_eye",
+12,
+8,
+8,
+null
+],
+[
+"upper_eye",
+12,
+16,
+8,
+null
+],
+[
+"last_fom",
+12,
+24,
+8,
+null
+]
+],
+"5": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+16,
+null
+],
+[
+"fom_mode",
+8,
+16,
+4,
+{
+"0": "FOM_MODE_EYE_OPEN",
+"1": "FOM_MODE_EYEO_SNR",
+"2": "FOM_MODE_NORM_SNR",
+"3": "FOM_MODE_EYE_LVLN",
+"4": "FOM_MODE_EYE_LVLP",
+"5": "FOM_MODE_THRES_NERR",
+"6": "FOM_MODE_CDR_NERR",
+"7": "FOM_MODE_CSDET_NERR",
+"8": "FOM_MODE_MLSE_NERR",
+"9": "FOM_MODE_SFEC_NERR",
+"10": "FOM_MODE_MLSD_NERR"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"upper_eye",
+12,
+0,
+16,
+null
+],
+[
+"last_fom",
+12,
+16,
+16,
+null
+],
+[
+"lower_eye",
+16,
+0,
+16,
+null
+],
+[
+"mid_eye",
+16,
+16,
+16,
+null
+]
+],
+"6": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+16,
+null
+],
+[
+"fom_mode",
+8,
+16,
+4,
+{
+"0": "FOM_MODE_EYE_OPEN",
+"1": "FOM_MODE_EYEO_SNR",
+"2": "FOM_MODE_NORM_SNR",
+"3": "FOM_MODE_EYE_LVLN",
+"4": "FOM_MODE_EYE_LVLP",
+"5": "FOM_MODE_THRES_NERR",
+"6": "FOM_MODE_CDR_NERR",
+"7": "FOM_MODE_CSDET_NERR",
+"8": "FOM_MODE_MLSE_NERR",
+"9": "FOM_MODE_SFEC_NERR"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"upper_eye",
+12,
+0,
+16,
+null
+],
+[
+"last_fom",
+12,
+16,
+16,
+null
+],
+[
+"lower_eye",
+16,
+0,
+16,
+null
+],
+[
+"mid_eye",
+16,
+16,
+16,
+null
+]
+],
+"7": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+16,
+null
+],
+[
+"fom_mode",
+8,
+16,
+4,
+{
+"0": "FOM_MODE_EYE_OPEN",
+"1": "FOM_MODE_EYEO_SNR",
+"2": "FOM_MODE_NORM_SNR",
+"3": "FOM_MODE_EYE_LVLN",
+"4": "FOM_MODE_EYE_LVLP",
+"5": "FOM_MODE_THRES_NERR",
+"6": "FOM_MODE_CDR_NERR",
+"7": "FOM_MODE_CSDET_NERR",
+"8": "FOM_MODE_MLSE_NERR",
+"9": "FOM_MODE_SFEC_NERR",
+"10": "FOM_MODE_MLSD_NERR"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"upper_eye",
+12,
+0,
+16,
+null
+],
+[
+"last_fom",
+12,
+16,
+16,
+null
+],
+[
+"lower_eye",
+16,
+0,
+16,
+null
+],
+[
+"mid_eye",
+16,
+16,
+16,
+null
+]
+]
+}
+},
+"SLTP1": {
+"reg_id": 20519,
+"size": 76,
+"request": "00010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+]
+],
+"version_field": [
+0,
+24,
+4
+],
+"variants": {
+"0": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_tap2",
+8,
+0,
+8,
+null
+],
+[
+"ob_tap1",
+8,
+8,
+8,
+null
+],
+[
+"ob_tap0",
+8,
+16,
+8,
+null
+],
+[
+"polarity",
+8,
+24,
+1,
+null
+],
+[
+"ob_bias",
+12,
+0,
+8,
+null
+],
+[
+"ob_reg",
+12,
+8,
+8,
+null
+],
+[
+"ob_preemp_mode",
+12,
+16,
+4,
+null
+],
+[
+"ob_leva",
+12,
+20,
+4,
+null
+],
+[
+"ob_bad_stat",
+16,
+29,
+2,
+null
+],
+[
+"ob_norm",
+16,
+31,
+1,
+null
+]
+],
+"1": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_tap2",
+8,
+0,
+8,
+null
+],
+[
+"ob_tap1",
+8,
+8,
+8,
+null
+],
+[
+"ob_tap0",
+8,
+16,
+8,
+null
+],
+[
+"polarity",
+8,
+24,
+1,
+null
+],
+[
+"ob_bias",
+12,
+0,
+8,
+null
+],
+[
+"ob_reg",
+12,
+8,
+8,
+null
+],
+[
+"ob_preemp_mode",
+12,
+16,
+4,
+null
+],
+[
+"ob_leva",
+12,
+20,
+4,
+null
+],
+[
+"ob_bad_stat",
+16,
+29,
+2,
+null
+],
+[
+"ob_norm",
+16,
+31,
+1,
+null
+]
+],
+"3": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"post_tap",
+8,
+0,
+8,
+null
+],
+[
+"main_tap",
+8,
+8,
+8,
+null
+],
+[
+"pre_tap",
+8,
+16,
+8,
+null
+],
+[
+"pre_2_tap",
+8,
+24,
+8,
+null
+],
+[
+"ob_alev_out",
+12,
+0,
+5,
+null
+],
+[
+"ob_amp",
+12,
+8,
+7,
+null
+],
+[
+"ob_m2lp",
+12,
+25,
+7,
+null
+],
+[
+"ob_bad_stat",
+16,
+16,
+16,
+{
+"0": "configuration_warning",
+"11": "Illegal_ob_combination",
+"12": "Illegal_ob_m2lp",
+"13": "Illegal_ob_amp",
+"14": "Illegal_ob_alev_out",
+"15": "Illegal_taps"
+}
+],
+[
+"regp_bfm1n",
+20,
+0,
+8,
+null
+],
+[
+"regn_bfm1p",
+20,
+8,
+8,
+null
+],
+[
+"obnlev",
+20,
+16,
+8,
+null
+],
+[
+"obplev",
+20,
+24,
+8,
+null
+]
+],
+"4": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"fir_pre2",
+4,
+0,
+8,
+null
+],
+[
+"fir_pre3",
+4,
+8,
+8,
+null
+],
+[
+"ob_bad_stat",
+4,
+16,
+8,
+{
+"1": "pre3_is_out_of_range",
+"2": "pre2_is_out_of_range",
+"4": "pre1_is_out_of_range",
+"8": "main_tap_is_out_of_range",
+"16": "post1_is_out_of_range",
+"32": "sum_of_taps_is_out_of_range",
+"64": "taps_not_alinged_with_speed"
+}
+],
+[
+"drv_amp",
+4,
+24,
+6,
+null
+],
+[
+"gen_speed",
+8,
+0,
+4,
+null
+],
+[
+"fir_post1",
+8,
+8,
+8,
+null
+],
+[
+"fir_main",
+8,
+16,
+8,
+null
+],
+[
+"fir_pre1",
+8,
+24,
+8,
+null
+],
+[
+"local_preset",
+12,
+0,
+4,
+null
+],
+[
+"local_preset_valid",
+12,
+7,
+1,
+null
+],
+[
+"remote_preset",
+12,
+8,
+4,
+null
+],
+[
+"remote_preset_valid",
+12,
+15,
+1,
+null
+]
+],
+"5": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_bad_stat",
+4,
+0,
+16,
+{
+"1": "tap0_is_out_of_range",
+"2": "tap1_is_out_of_range",
+"4": "tap2_is_out_of_range",
+"8": "tap3_is_out_of_range",
+"16": "tap4_is_out_of_range",
+"32": "tap5_is_out_of_range",
+"64": "tap6_is_out_of_range",
+"128": "tap7_is_out_of_range",
+"256": "tap8_is_out_of_range",
+"512": "tap9_is_out_of_range",
+"1024": "tap10_is_out_of_range",
+"2048": "tap11_is_out_of_range",
+"4096": "sum_of_taps_is_out_of_range"
+}
+],
+[
+"status_invalid_reason",
+4,
+16,
+4,
+{
+"0": "n_a",
+"1": "tx_disabled",
+"2": "pending_lt",
+"3": "non_linear_settings"
+}
+],
+[
+"lt_preset_sel",
+4,
+24,
+3,
+null
+],
+[
+"vs_peer_db",
+4,
+28,
+2,
+null
+],
+[
+"lt_preset_sel_cap",
+4,
+30,
+1,
+null
+],
+[
+"no_db_set",
+4,
+31,
+1,
+null
+],
+[
+"tap0",
+8,
+0,
+8,
+null
+],
+[
+"tap1",
+8,
+8,
+8,
+null
+],
+[
+"tap2",
+8,
+16,
+8,
+null
+],
+[
+"tap3",
+8,
+24,
+8,
+null
+],
+[
+"tap4",
+12,
+0,
+8,
+null
+],
+[
+"tap5",
+12,
+8,
+8,
+null
+],
+[
+"tap6",
+12,
+16,
+8,
+null
+],
+[
+"tap7",
+12,
+24,
+8,
+null
+],
+[
+"tap8",
+16,
+0,
+8,
+null
+],
+[
+"tap9",
+16,
+8,
+8,
+null
+],
+[
+"tap10",
+16,
+16,
+8,
+null
+],
+[
+"tap11",
+16,
+24,
+8,
+null
+],
+[
+"drv_amp",
+20,
+26,
+6,
+null
+],
+[
+"gen_speed",
+24,
+0,
+4,
+null
+],
+[
+"local_preset",
+24,
+8,
+4,
+null
+],
+[
+"local_preset_valid",
+24,
+15,
+1,
+null
+],
+[
+"remote_preset",
+24,
+16,
+4,
+null
+],
+[
+"remote_preset_valid",
+24,
+23,
+1,
+null
+],
+[
+"get_main_location",
+24,
+29,
+1,
+null
+],
+[
+"set_main_location",
+24,
+30,
+1,
+null
+]
+],
+"6": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_bad_stat",
+4,
+0,
+16,
+{
+"1": "tap0_is_out_of_range",
+"2": "tap1_is_out_of_range",
+"4": "tap2_is_out_of_range",
+"8": "tap3_is_out_of_range",
+"16": "tap4_is_out_of_range",
+"32": "tap5_is_out_of_range",
+"64": "tap6_is_out_of_range",
+"128": "tap7_is_out_of_range",
+"256": "tap8_is_out_of_range",
+"512": "sum_of_taps_is_out_of_range",
+"1024": "tap10_is_out_of_range",
+"2048": "tap11_is_out_of_range"
+}
+],
+[
+"mode_b_idx",
+4,
+23,
+1,
+{
+"0": "mode_a",
+"1": "mode_b"
+}
+],
+[
+"lt_preset_sel",
+4,
+24,
+3,
+null
+],
+[
+"vs_peer_db",
+4,
+28,
+2,
+null
+],
+[
+"lt_preset_sel_cap",
+4,
+30,
+1,
+null
+],
+[
+"no_db_set",
+4,
+31,
+1,
+null
+],
+[
+"tap0",
+8,
+0,
+8,
+null
+],
+[
+"tap1",
+8,
+8,
+8,
+null
+],
+[
+"tap2",
+8,
+16,
+8,
+null
+],
+[
+"tap3",
+8,
+24,
+8,
+null
+],
+[
+"tap4",
+12,
+0,
+8,
+null
+],
+[
+"tap5",
+12,
+8,
+8,
+null
+],
+[
+"tap6",
+12,
+16,
+8,
+null
+],
+[
+"tap7",
+12,
+24,
+8,
+null
+],
+[
+"tap8",
+16,
+0,
+8,
+null
+],
+[
+"tap9",
+16,
+8,
+8,
+null
+],
+[
+"tap10",
+16,
+16,
+8,
+null
+],
+[
+"tap11",
+16,
+24,
+8,
+null
+],
+[
+"drv_amp",
+20,
+26,
+6,
+null
+]
+],
+"7": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_bad_stat",
+4,
+0,
+16,
+{
+"1": "tap0_is_out_of_range",
+"2": "tap1_is_out_of_range",
+"4": "tap2_is_out_of_range",
+"8": "tap3_is_out_of_range",
+"16": "tap4_is_out_of_range",
+"32": "tap5_is_out_of_range",
+"64": "tap6_is_out_of_range",
+"128": "tap7_is_out_of_range",
+"256": "tap8_is_out_of_range",
+"512": "tap9_is_out_of_range",
+"1024": "tap10_is_out_of_range",
+"2048": "tap11_is_out_of_range",
+"4096": "sum_of_taps_is_out_of_range"
+}
+],
+[
+"status_invalid_reason",
+4,
+16,
+4,
+{
+"0": "n_a",
+"1": "tx_disabled",
+"2": "pending_lt",
+"3": "non_linear_settings"
+}
+],
+[
+"mode_b_idx",
+4,
+23,
+1,
+{
+"0": "mode_a",
+"1": "mode_b"
+}
+],
+[
+"lt_preset_sel",
+4,
+24,
+3,
+null
+],
+[
+"vs_peer_db",
+4,
+28,
+2,
+null
+],
+[
+"lt_preset_sel_cap",
+4,
+30,
+1,
+null
+],
+[
+"no_db_set",
+4,
+31,
+1,
+null
+],
+[
+"tap0",
+8,
+0,
+8,
+null
+],
+[
+"tap1",
+8,
+8,
+8,
+null
+],
+[
+"tap2",
+8,
+16,
+8,
+null
+],
+[
+"tap3",
+8,
+24,
+8,
+null
+],
+[
+"tap4",
+12,
+0,
+8,
+null
+],
+[
+"tap5",
+12,
+8,
+8,
+null
+]
+]
+}
+},
+"SLRG2": {
+"reg_id": 20520,
+"size": 40,
+"request": "00010200000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+]
+],
+"version_field": [
+0,
+24,
+4
+],
+"variants": {
+"0": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"grade_lane_speed",
+4,
+0,
+4,
+null
+],
+[
+"time_to_link_up",
+4,
+16,
+16,
+null
+],
+[
+"grade",
+8,
+0,
+24,
+null
+],
+[
+"grade_version",
+8,
+24,
+8,
+null
+],
+[
+"height_eo_neg",
+24,
+0,
+16,
+null
+],
+[
+"height_eo_pos",
+24,
+16,
+16,
+null
+],
+[
+"phase_eo_neg",
+32,
+0,
+16,
+null
+],
+[
+"phase_eo_pos",
+32,
+16,
+16,
+null
+]
+],
+"1": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"grade_lane_speed",
+4,
+0,
+4,
+null
+],
+[
+"time_to_link_up",
+4,
+16,
+16,
+null
+],
+[
+"grade",
+8,
+0,
+24,
+null
+],
+[
+"grade_version",
+8,
+24,
+8,
+null
+],
+[
+"height_eo_neg",
+24,
+0,
+16,
+null
+],
+[
+"height_eo_pos",
+24,
+16,
+16,
+null
+],
+[
+"phase_eo_neg",
+32,
+0,
+16,
+null
+],
+[
+"phase_eo_pos",
+32,
+16,
+16,
+null
+]
+],
+"3": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"grade_lane_speed",
+4,
+0,
+4,
+null
+],
+[
+"grade",
+8,
+0,
+24,
+null
+],
+[
+"grade_version",
+8,
+24,
+8,
+null
+],
+[
+"height_eo_neg_up",
+12,
+0,
+16,
+null
+],
+[
+"height_eo_pos_up",
+12,
+16,
+16,
+null
+],
+[
+"height_eo_pos_mid",
+16,
+0,
+16,
+null
+],
+[
+"phase_eo_neg_up",
+16,
+16,
+8,
+null
+],
+[
+"phase_eo_pos_up",
+16,
+24,
+8,
+null
+],
+[
+"phase_eo_neg_mid",
+20,
+0,
+8,
+null
+],
+[
+"phase_eo_pos_mid",
+20,
+8,
+8,
+null
+],
+[
+"height_eo_neg_mid",
+20,
+16,
+16,
+null
+],
+[
+"height_eo_neg_low",
+24,
+0,
+16,
+null
+],
+[
+"height_eo_pos_low",
+24,
+16,
+16,
+null
+],
+[
+"phase_eo_neg_low",
+28,
+16,
+8,
+null
+],
+[
+"phase_eo_pos_low",
+28,
+24,
+8,
+null
+],
+[
+"up_eye_grade",
+32,
+0,
+16,
+null
+],
+[
+"mid_eye_grade",
+32,
+16,
+16,
+null
+],
+[
+"dn_eye_grade",
+36,
+0,
+16,
+null
+]
+],
+"4": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+8,
+null
+],
+[
+"fom_mode",
+8,
+16,
+3,
+{
+"0": "FOM_MODE_EYEC",
+"1": "FOM_MODE_EYEO",
+"2": "FOM_MODE_EYEM",
+"3": "FOM_MODE_BER",
+"4": "FOM_MODE_EYEC_VN",
+"5": "FOM_MODE_EYEC_VP",
+"6": "FOM_MODE_EYEM_VN",
+"7": "FOM_MODE_EYEM_VP"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"lower_eye",
+12,
+0,
+8,
+null
+],
+[
+"mid_eye",
+12,
+8,
+8,
+null
+],
+[
+"upper_eye",
+12,
+16,
+8,
+null
+],
+[
+"last_fom",
+12,
+24,
+8,
+null
+]
+],
+"5": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+16,
+null
+],
+[
+"fom_mode",
+8,
+16,
+4,
+{
+"0": "FOM_MODE_EYE_OPEN",
+"1": "FOM_MODE_EYEO_SNR",
+"2": "FOM_MODE_NORM_SNR",
+"3": "FOM_MODE_EYE_LVLN",
+"4": "FOM_MODE_EYE_LVLP",
+"5": "FOM_MODE_THRES_NERR",
+"6": "FOM_MODE_CDR_NERR",
+"7": "FOM_MODE_CSDET_NERR",
+"8": "FOM_MODE_MLSE_NERR",
+"9": "FOM_MODE_SFEC_NERR",
+"10": "FOM_MODE_MLSD_NERR"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"upper_eye",
+12,
+0,
+16,
+null
+],
+[
+"last_fom",
+12,
+16,
+16,
+null
+],
+[
+"lower_eye",
+16,
+0,
+16,
+null
+],
+[
+"mid_eye",
+16,
+16,
+16,
+null
+]
+],
+"6": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+16,
+null
+],
+[
+"fom_mode",
+8,
+16,
+4,
+{
+"0": "FOM_MODE_EYE_OPEN",
+"1": "FOM_MODE_EYEO_SNR",
+"2": "FOM_MODE_NORM_SNR",
+"3": "FOM_MODE_EYE_LVLN",
+"4": "FOM_MODE_EYE_LVLP",
+"5": "FOM_MODE_THRES_NERR",
+"6": "FOM_MODE_CDR_NERR",
+"7": "FOM_MODE_CSDET_NERR",
+"8": "FOM_MODE_MLSE_NERR",
+"9": "FOM_MODE_SFEC_NERR"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"upper_eye",
+12,
+0,
+16,
+null
+],
+[
+"last_fom",
+12,
+16,
+16,
+null
+],
+[
+"lower_eye",
+16,
+0,
+16,
+null
+],
+[
+"mid_eye",
+16,
+16,
+16,
+null
+]
+],
+"7": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+16,
+null
+],
+[
+"fom_mode",
+8,
+16,
+4,
+{
+"0": "FOM_MODE_EYE_OPEN",
+"1": "FOM_MODE_EYEO_SNR",
+"2": "FOM_MODE_NORM_SNR",
+"3": "FOM_MODE_EYE_LVLN",
+"4": "FOM_MODE_EYE_LVLP",
+"5": "FOM_MODE_THRES_NERR",
+"6": "FOM_MODE_CDR_NERR",
+"7": "FOM_MODE_CSDET_NERR",
+"8": "FOM_MODE_MLSE_NERR",
+"9": "FOM_MODE_SFEC_NERR",
+"10": "FOM_MODE_MLSD_NERR"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"upper_eye",
+12,
+0,
+16,
+null
+],
+[
+"last_fom",
+12,
+16,
+16,
+null
+],
+[
+"lower_eye",
+16,
+0,
+16,
+null
+],
+[
+"mid_eye",
+16,
+16,
+16,
+null
+]
+]
+}
+},
+"SLTP2": {
+"reg_id": 20519,
+"size": 76,
+"request": "00010200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+]
+],
+"version_field": [
+0,
+24,
+4
+],
+"variants": {
+"0": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_tap2",
+8,
+0,
+8,
+null
+],
+[
+"ob_tap1",
+8,
+8,
+8,
+null
+],
+[
+"ob_tap0",
+8,
+16,
+8,
+null
+],
+[
+"polarity",
+8,
+24,
+1,
+null
+],
+[
+"ob_bias",
+12,
+0,
+8,
+null
+],
+[
+"ob_reg",
+12,
+8,
+8,
+null
+],
+[
+"ob_preemp_mode",
+12,
+16,
+4,
+null
+],
+[
+"ob_leva",
+12,
+20,
+4,
+null
+],
+[
+"ob_bad_stat",
+16,
+29,
+2,
+null
+],
+[
+"ob_norm",
+16,
+31,
+1,
+null
+]
+],
+"1": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_tap2",
+8,
+0,
+8,
+null
+],
+[
+"ob_tap1",
+8,
+8,
+8,
+null
+],
+[
+"ob_tap0",
+8,
+16,
+8,
+null
+],
+[
+"polarity",
+8,
+24,
+1,
+null
+],
+[
+"ob_bias",
+12,
+0,
+8,
+null
+],
+[
+"ob_reg",
+12,
+8,
+8,
+null
+],
+[
+"ob_preemp_mode",
+12,
+16,
+4,
+null
+],
+[
+"ob_leva",
+12,
+20,
+4,
+null
+],
+[
+"ob_bad_stat",
+16,
+29,
+2,
+null
+],
+[
+"ob_norm",
+16,
+31,
+1,
+null
+]
+],
+"3": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"post_tap",
+8,
+0,
+8,
+null
+],
+[
+"main_tap",
+8,
+8,
+8,
+null
+],
+[
+"pre_tap",
+8,
+16,
+8,
+null
+],
+[
+"pre_2_tap",
+8,
+24,
+8,
+null
+],
+[
+"ob_alev_out",
+12,
+0,
+5,
+null
+],
+[
+"ob_amp",
+12,
+8,
+7,
+null
+],
+[
+"ob_m2lp",
+12,
+25,
+7,
+null
+],
+[
+"ob_bad_stat",
+16,
+16,
+16,
+{
+"0": "configuration_warning",
+"11": "Illegal_ob_combination",
+"12": "Illegal_ob_m2lp",
+"13": "Illegal_ob_amp",
+"14": "Illegal_ob_alev_out",
+"15": "Illegal_taps"
+}
+],
+[
+"regp_bfm1n",
+20,
+0,
+8,
+null
+],
+[
+"regn_bfm1p",
+20,
+8,
+8,
+null
+],
+[
+"obnlev",
+20,
+16,
+8,
+null
+],
+[
+"obplev",
+20,
+24,
+8,
+null
+]
+],
+"4": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"fir_pre2",
+4,
+0,
+8,
+null
+],
+[
+"fir_pre3",
+4,
+8,
+8,
+null
+],
+[
+"ob_bad_stat",
+4,
+16,
+8,
+{
+"1": "pre3_is_out_of_range",
+"2": "pre2_is_out_of_range",
+"4": "pre1_is_out_of_range",
+"8": "main_tap_is_out_of_range",
+"16": "post1_is_out_of_range",
+"32": "sum_of_taps_is_out_of_range",
+"64": "taps_not_alinged_with_speed"
+}
+],
+[
+"drv_amp",
+4,
+24,
+6,
+null
+],
+[
+"gen_speed",
+8,
+0,
+4,
+null
+],
+[
+"fir_post1",
+8,
+8,
+8,
+null
+],
+[
+"fir_main",
+8,
+16,
+8,
+null
+],
+[
+"fir_pre1",
+8,
+24,
+8,
+null
+],
+[
+"local_preset",
+12,
+0,
+4,
+null
+],
+[
+"local_preset_valid",
+12,
+7,
+1,
+null
+],
+[
+"remote_preset",
+12,
+8,
+4,
+null
+],
+[
+"remote_preset_valid",
+12,
+15,
+1,
+null
+]
+],
+"5": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_bad_stat",
+4,
+0,
+16,
+{
+"1": "tap0_is_out_of_range",
+"2": "tap1_is_out_of_range",
+"4": "tap2_is_out_of_range",
+"8": "tap3_is_out_of_range",
+"16": "tap4_is_out_of_range",
+"32": "tap5_is_out_of_range",
+"64": "tap6_is_out_of_range",
+"128": "tap7_is_out_of_range",
+"256": "tap8_is_out_of_range",
+"512": "tap9_is_out_of_range",
+"1024": "tap10_is_out_of_range",
+"2048": "tap11_is_out_of_range",
+"4096": "sum_of_taps_is_out_of_range"
+}
+],
+[
+"status_invalid_reason",
+4,
+16,
+4,
+{
+"0": "n_a",
+"1": "tx_disabled",
+"2": "pending_lt",
+"3": "non_linear_settings"
+}
+],
+[
+"lt_preset_sel",
+4,
+24,
+3,
+null
+],
+[
+"vs_peer_db",
+4,
+28,
+2,
+null
+],
+[
+"lt_preset_sel_cap",
+4,
+30,
+1,
+null
+],
+[
+"no_db_set",
+4,
+31,
+1,
+null
+],
+[
+"tap0",
+8,
+0,
+8,
+null
+],
+[
+"tap1",
+8,
+8,
+8,
+null
+],
+[
+"tap2",
+8,
+16,
+8,
+null
+],
+[
+"tap3",
+8,
+24,
+8,
+null
+],
+[
+"tap4",
+12,
+0,
+8,
+null
+],
+[
+"tap5",
+12,
+8,
+8,
+null
+],
+[
+"tap6",
+12,
+16,
+8,
+null
+],
+[
+"tap7",
+12,
+24,
+8,
+null
+],
+[
+"tap8",
+16,
+0,
+8,
+null
+],
+[
+"tap9",
+16,
+8,
+8,
+null
+],
+[
+"tap10",
+16,
+16,
+8,
+null
+],
+[
+"tap11",
+16,
+24,
+8,
+null
+],
+[
+"drv_amp",
+20,
+26,
+6,
+null
+],
+[
+"gen_speed",
+24,
+0,
+4,
+null
+],
+[
+"local_preset",
+24,
+8,
+4,
+null
+],
+[
+"local_preset_valid",
+24,
+15,
+1,
+null
+],
+[
+"remote_preset",
+24,
+16,
+4,
+null
+],
+[
+"remote_preset_valid",
+24,
+23,
+1,
+null
+],
+[
+"get_main_location",
+24,
+29,
+1,
+null
+],
+[
+"set_main_location",
+24,
+30,
+1,
+null
+]
+],
+"6": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_bad_stat",
+4,
+0,
+16,
+{
+"1": "tap0_is_out_of_range",
+"2": "tap1_is_out_of_range",
+"4": "tap2_is_out_of_range",
+"8": "tap3_is_out_of_range",
+"16": "tap4_is_out_of_range",
+"32": "tap5_is_out_of_range",
+"64": "tap6_is_out_of_range",
+"128": "tap7_is_out_of_range",
+"256": "tap8_is_out_of_range",
+"512": "sum_of_taps_is_out_of_range",
+"1024": "tap10_is_out_of_range",
+"2048": "tap11_is_out_of_range"
+}
+],
+[
+"mode_b_idx",
+4,
+23,
+1,
+{
+"0": "mode_a",
+"1": "mode_b"
+}
+],
+[
+"lt_preset_sel",
+4,
+24,
+3,
+null
+],
+[
+"vs_peer_db",
+4,
+28,
+2,
+null
+],
+[
+"lt_preset_sel_cap",
+4,
+30,
+1,
+null
+],
+[
+"no_db_set",
+4,
+31,
+1,
+null
+],
+[
+"tap0",
+8,
+0,
+8,
+null
+],
+[
+"tap1",
+8,
+8,
+8,
+null
+],
+[
+"tap2",
+8,
+16,
+8,
+null
+],
+[
+"tap3",
+8,
+24,
+8,
+null
+],
+[
+"tap4",
+12,
+0,
+8,
+null
+],
+[
+"tap5",
+12,
+8,
+8,
+null
+],
+[
+"tap6",
+12,
+16,
+8,
+null
+],
+[
+"tap7",
+12,
+24,
+8,
+null
+],
+[
+"tap8",
+16,
+0,
+8,
+null
+],
+[
+"tap9",
+16,
+8,
+8,
+null
+],
+[
+"tap10",
+16,
+16,
+8,
+null
+],
+[
+"tap11",
+16,
+24,
+8,
+null
+],
+[
+"drv_amp",
+20,
+26,
+6,
+null
+]
+],
+"7": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_bad_stat",
+4,
+0,
+16,
+{
+"1": "tap0_is_out_of_range",
+"2": "tap1_is_out_of_range",
+"4": "tap2_is_out_of_range",
+"8": "tap3_is_out_of_range",
+"16": "tap4_is_out_of_range",
+"32": "tap5_is_out_of_range",
+"64": "tap6_is_out_of_range",
+"128": "tap7_is_out_of_range",
+"256": "tap8_is_out_of_range",
+"512": "tap9_is_out_of_range",
+"1024": "tap10_is_out_of_range",
+"2048": "tap11_is_out_of_range",
+"4096": "sum_of_taps_is_out_of_range"
+}
+],
+[
+"status_invalid_reason",
+4,
+16,
+4,
+{
+"0": "n_a",
+"1": "tx_disabled",
+"2": "pending_lt",
+"3": "non_linear_settings"
+}
+],
+[
+"mode_b_idx",
+4,
+23,
+1,
+{
+"0": "mode_a",
+"1": "mode_b"
+}
+],
+[
+"lt_preset_sel",
+4,
+24,
+3,
+null
+],
+[
+"vs_peer_db",
+4,
+28,
+2,
+null
+],
+[
+"lt_preset_sel_cap",
+4,
+30,
+1,
+null
+],
+[
+"no_db_set",
+4,
+31,
+1,
+null
+],
+[
+"tap0",
+8,
+0,
+8,
+null
+],
+[
+"tap1",
+8,
+8,
+8,
+null
+],
+[
+"tap2",
+8,
+16,
+8,
+null
+],
+[
+"tap3",
+8,
+24,
+8,
+null
+],
+[
+"tap4",
+12,
+0,
+8,
+null
+],
+[
+"tap5",
+12,
+8,
+8,
+null
+]
+]
+}
+},
+"SLRG3": {
+"reg_id": 20520,
+"size": 40,
+"request": "00010300000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+]
+],
+"version_field": [
+0,
+24,
+4
+],
+"variants": {
+"0": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"grade_lane_speed",
+4,
+0,
+4,
+null
+],
+[
+"time_to_link_up",
+4,
+16,
+16,
+null
+],
+[
+"grade",
+8,
+0,
+24,
+null
+],
+[
+"grade_version",
+8,
+24,
+8,
+null
+],
+[
+"height_eo_neg",
+24,
+0,
+16,
+null
+],
+[
+"height_eo_pos",
+24,
+16,
+16,
+null
+],
+[
+"phase_eo_neg",
+32,
+0,
+16,
+null
+],
+[
+"phase_eo_pos",
+32,
+16,
+16,
+null
+]
+],
+"1": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"grade_lane_speed",
+4,
+0,
+4,
+null
+],
+[
+"time_to_link_up",
+4,
+16,
+16,
+null
+],
+[
+"grade",
+8,
+0,
+24,
+null
+],
+[
+"grade_version",
+8,
+24,
+8,
+null
+],
+[
+"height_eo_neg",
+24,
+0,
+16,
+null
+],
+[
+"height_eo_pos",
+24,
+16,
+16,
+null
+],
+[
+"phase_eo_neg",
+32,
+0,
+16,
+null
+],
+[
+"phase_eo_pos",
+32,
+16,
+16,
+null
+]
+],
+"3": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"grade_lane_speed",
+4,
+0,
+4,
+null
+],
+[
+"grade",
+8,
+0,
+24,
+null
+],
+[
+"grade_version",
+8,
+24,
+8,
+null
+],
+[
+"height_eo_neg_up",
+12,
+0,
+16,
+null
+],
+[
+"height_eo_pos_up",
+12,
+16,
+16,
+null
+],
+[
+"height_eo_pos_mid",
+16,
+0,
+16,
+null
+],
+[
+"phase_eo_neg_up",
+16,
+16,
+8,
+null
+],
+[
+"phase_eo_pos_up",
+16,
+24,
+8,
+null
+],
+[
+"phase_eo_neg_mid",
+20,
+0,
+8,
+null
+],
+[
+"phase_eo_pos_mid",
+20,
+8,
+8,
+null
+],
+[
+"height_eo_neg_mid",
+20,
+16,
+16,
+null
+],
+[
+"height_eo_neg_low",
+24,
+0,
+16,
+null
+],
+[
+"height_eo_pos_low",
+24,
+16,
+16,
+null
+],
+[
+"phase_eo_neg_low",
+28,
+16,
+8,
+null
+],
+[
+"phase_eo_pos_low",
+28,
+24,
+8,
+null
+],
+[
+"up_eye_grade",
+32,
+0,
+16,
+null
+],
+[
+"mid_eye_grade",
+32,
+16,
+16,
+null
+],
+[
+"dn_eye_grade",
+36,
+0,
+16,
+null
+]
+],
+"4": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+8,
+null
+],
+[
+"fom_mode",
+8,
+16,
+3,
+{
+"0": "FOM_MODE_EYEC",
+"1": "FOM_MODE_EYEO",
+"2": "FOM_MODE_EYEM",
+"3": "FOM_MODE_BER",
+"4": "FOM_MODE_EYEC_VN",
+"5": "FOM_MODE_EYEC_VP",
+"6": "FOM_MODE_EYEM_VN",
+"7": "FOM_MODE_EYEM_VP"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"lower_eye",
+12,
+0,
+8,
+null
+],
+[
+"mid_eye",
+12,
+8,
+8,
+null
+],
+[
+"upper_eye",
+12,
+16,
+8,
+null
+],
+[
+"last_fom",
+12,
+24,
+8,
+null
+]
+],
+"5": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+16,
+null
+],
+[
+"fom_mode",
+8,
+16,
+4,
+{
+"0": "FOM_MODE_EYE_OPEN",
+"1": "FOM_MODE_EYEO_SNR",
+"2": "FOM_MODE_NORM_SNR",
+"3": "FOM_MODE_EYE_LVLN",
+"4": "FOM_MODE_EYE_LVLP",
+"5": "FOM_MODE_THRES_NERR",
+"6": "FOM_MODE_CDR_NERR",
+"7": "FOM_MODE_CSDET_NERR",
+"8": "FOM_MODE_MLSE_NERR",
+"9": "FOM_MODE_SFEC_NERR",
+"10": "FOM_MODE_MLSD_NERR"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"upper_eye",
+12,
+0,
+16,
+null
+],
+[
+"last_fom",
+12,
+16,
+16,
+null
+],
+[
+"lower_eye",
+16,
+0,
+16,
+null
+],
+[
+"mid_eye",
+16,
+16,
+16,
+null
+]
+],
+"6": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+16,
+null
+],
+[
+"fom_mode",
+8,
+16,
+4,
+{
+"0": "FOM_MODE_EYE_OPEN",
+"1": "FOM_MODE_EYEO_SNR",
+"2": "FOM_MODE_NORM_SNR",
+"3": "FOM_MODE_EYE_LVLN",
+"4": "FOM_MODE_EYE_LVLP",
+"5": "FOM_MODE_THRES_NERR",
+"6": "FOM_MODE_CDR_NERR",
+"7": "FOM_MODE_CSDET_NERR",
+"8": "FOM_MODE_MLSE_NERR",
+"9": "FOM_MODE_SFEC_NERR"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"upper_eye",
+12,
+0,
+16,
+null
+],
+[
+"last_fom",
+12,
+16,
+16,
+null
+],
+[
+"lower_eye",
+16,
+0,
+16,
+null
+],
+[
+"mid_eye",
+16,
+16,
+16,
+null
+]
+],
+"7": [
+[
+"all_lanes",
+0,
+1,
+1,
+{
+"0": "per_lane_measurement",
+"1": "all_lane_measurement"
+}
+],
+[
+"measurements_thresholds",
+0,
+2,
+1,
+{
+"0": "measurements_page",
+"1": "measurements_threshold_page"
+}
+],
+[
+"port_type",
+0,
+4,
+4,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port",
+"4": "Main_Die_to_Die"
+}
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"lp_msb",
+0,
+12,
+2,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+4,
+null
+],
+[
+"fom_measurement",
+4,
+0,
+4,
+null
+],
+[
+"initial_fom",
+8,
+0,
+16,
+null
+],
+[
+"fom_mode",
+8,
+16,
+4,
+{
+"0": "FOM_MODE_EYE_OPEN",
+"1": "FOM_MODE_EYEO_SNR",
+"2": "FOM_MODE_NORM_SNR",
+"3": "FOM_MODE_EYE_LVLN",
+"4": "FOM_MODE_EYE_LVLP",
+"5": "FOM_MODE_THRES_NERR",
+"6": "FOM_MODE_CDR_NERR",
+"7": "FOM_MODE_CSDET_NERR",
+"8": "FOM_MODE_MLSE_NERR",
+"9": "FOM_MODE_SFEC_NERR",
+"10": "FOM_MODE_MLSD_NERR"
+}
+],
+[
+"fom_meas_type_read",
+8,
+31,
+1,
+null
+],
+[
+"upper_eye",
+12,
+0,
+16,
+null
+],
+[
+"last_fom",
+12,
+16,
+16,
+null
+],
+[
+"lower_eye",
+16,
+0,
+16,
+null
+],
+[
+"mid_eye",
+16,
+16,
+16,
+null
+]
+]
+}
+},
+"SLTP3": {
+"reg_id": 20519,
+"size": 76,
+"request": "00010300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"fields": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+]
+],
+"version_field": [
+0,
+24,
+4
+],
+"variants": {
+"0": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_tap2",
+8,
+0,
+8,
+null
+],
+[
+"ob_tap1",
+8,
+8,
+8,
+null
+],
+[
+"ob_tap0",
+8,
+16,
+8,
+null
+],
+[
+"polarity",
+8,
+24,
+1,
+null
+],
+[
+"ob_bias",
+12,
+0,
+8,
+null
+],
+[
+"ob_reg",
+12,
+8,
+8,
+null
+],
+[
+"ob_preemp_mode",
+12,
+16,
+4,
+null
+],
+[
+"ob_leva",
+12,
+20,
+4,
+null
+],
+[
+"ob_bad_stat",
+16,
+29,
+2,
+null
+],
+[
+"ob_norm",
+16,
+31,
+1,
+null
+]
+],
+"1": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_tap2",
+8,
+0,
+8,
+null
+],
+[
+"ob_tap1",
+8,
+8,
+8,
+null
+],
+[
+"ob_tap0",
+8,
+16,
+8,
+null
+],
+[
+"polarity",
+8,
+24,
+1,
+null
+],
+[
+"ob_bias",
+12,
+0,
+8,
+null
+],
+[
+"ob_reg",
+12,
+8,
+8,
+null
+],
+[
+"ob_preemp_mode",
+12,
+16,
+4,
+null
+],
+[
+"ob_leva",
+12,
+20,
+4,
+null
+],
+[
+"ob_bad_stat",
+16,
+29,
+2,
+null
+],
+[
+"ob_norm",
+16,
+31,
+1,
+null
+]
+],
+"3": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"post_tap",
+8,
+0,
+8,
+null
+],
+[
+"main_tap",
+8,
+8,
+8,
+null
+],
+[
+"pre_tap",
+8,
+16,
+8,
+null
+],
+[
+"pre_2_tap",
+8,
+24,
+8,
+null
+],
+[
+"ob_alev_out",
+12,
+0,
+5,
+null
+],
+[
+"ob_amp",
+12,
+8,
+7,
+null
+],
+[
+"ob_m2lp",
+12,
+25,
+7,
+null
+],
+[
+"ob_bad_stat",
+16,
+16,
+16,
+{
+"0": "configuration_warning",
+"11": "Illegal_ob_combination",
+"12": "Illegal_ob_m2lp",
+"13": "Illegal_ob_amp",
+"14": "Illegal_ob_alev_out",
+"15": "Illegal_taps"
+}
+],
+[
+"regp_bfm1n",
+20,
+0,
+8,
+null
+],
+[
+"regn_bfm1p",
+20,
+8,
+8,
+null
+],
+[
+"obnlev",
+20,
+16,
+8,
+null
+],
+[
+"obplev",
+20,
+24,
+8,
+null
+]
+],
+"4": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"fir_pre2",
+4,
+0,
+8,
+null
+],
+[
+"fir_pre3",
+4,
+8,
+8,
+null
+],
+[
+"ob_bad_stat",
+4,
+16,
+8,
+{
+"1": "pre3_is_out_of_range",
+"2": "pre2_is_out_of_range",
+"4": "pre1_is_out_of_range",
+"8": "main_tap_is_out_of_range",
+"16": "post1_is_out_of_range",
+"32": "sum_of_taps_is_out_of_range",
+"64": "taps_not_alinged_with_speed"
+}
+],
+[
+"drv_amp",
+4,
+24,
+6,
+null
+],
+[
+"gen_speed",
+8,
+0,
+4,
+null
+],
+[
+"fir_post1",
+8,
+8,
+8,
+null
+],
+[
+"fir_main",
+8,
+16,
+8,
+null
+],
+[
+"fir_pre1",
+8,
+24,
+8,
+null
+],
+[
+"local_preset",
+12,
+0,
+4,
+null
+],
+[
+"local_preset_valid",
+12,
+7,
+1,
+null
+],
+[
+"remote_preset",
+12,
+8,
+4,
+null
+],
+[
+"remote_preset_valid",
+12,
+15,
+1,
+null
+]
+],
+"5": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_bad_stat",
+4,
+0,
+16,
+{
+"1": "tap0_is_out_of_range",
+"2": "tap1_is_out_of_range",
+"4": "tap2_is_out_of_range",
+"8": "tap3_is_out_of_range",
+"16": "tap4_is_out_of_range",
+"32": "tap5_is_out_of_range",
+"64": "tap6_is_out_of_range",
+"128": "tap7_is_out_of_range",
+"256": "tap8_is_out_of_range",
+"512": "tap9_is_out_of_range",
+"1024": "tap10_is_out_of_range",
+"2048": "tap11_is_out_of_range",
+"4096": "sum_of_taps_is_out_of_range"
+}
+],
+[
+"status_invalid_reason",
+4,
+16,
+4,
+{
+"0": "n_a",
+"1": "tx_disabled",
+"2": "pending_lt",
+"3": "non_linear_settings"
+}
+],
+[
+"lt_preset_sel",
+4,
+24,
+3,
+null
+],
+[
+"vs_peer_db",
+4,
+28,
+2,
+null
+],
+[
+"lt_preset_sel_cap",
+4,
+30,
+1,
+null
+],
+[
+"no_db_set",
+4,
+31,
+1,
+null
+],
+[
+"tap0",
+8,
+0,
+8,
+null
+],
+[
+"tap1",
+8,
+8,
+8,
+null
+],
+[
+"tap2",
+8,
+16,
+8,
+null
+],
+[
+"tap3",
+8,
+24,
+8,
+null
+],
+[
+"tap4",
+12,
+0,
+8,
+null
+],
+[
+"tap5",
+12,
+8,
+8,
+null
+],
+[
+"tap6",
+12,
+16,
+8,
+null
+],
+[
+"tap7",
+12,
+24,
+8,
+null
+],
+[
+"tap8",
+16,
+0,
+8,
+null
+],
+[
+"tap9",
+16,
+8,
+8,
+null
+],
+[
+"tap10",
+16,
+16,
+8,
+null
+],
+[
+"tap11",
+16,
+24,
+8,
+null
+],
+[
+"drv_amp",
+20,
+26,
+6,
+null
+],
+[
+"gen_speed",
+24,
+0,
+4,
+null
+],
+[
+"local_preset",
+24,
+8,
+4,
+null
+],
+[
+"local_preset_valid",
+24,
+15,
+1,
+null
+],
+[
+"remote_preset",
+24,
+16,
+4,
+null
+],
+[
+"remote_preset_valid",
+24,
+23,
+1,
+null
+],
+[
+"get_main_location",
+24,
+29,
+1,
+null
+],
+[
+"set_main_location",
+24,
+30,
+1,
+null
+]
+],
+"6": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_bad_stat",
+4,
+0,
+16,
+{
+"1": "tap0_is_out_of_range",
+"2": "tap1_is_out_of_range",
+"4": "tap2_is_out_of_range",
+"8": "tap3_is_out_of_range",
+"16": "tap4_is_out_of_range",
+"32": "tap5_is_out_of_range",
+"64": "tap6_is_out_of_range",
+"128": "tap7_is_out_of_range",
+"256": "tap8_is_out_of_range",
+"512": "sum_of_taps_is_out_of_range",
+"1024": "tap10_is_out_of_range",
+"2048": "tap11_is_out_of_range"
+}
+],
+[
+"mode_b_idx",
+4,
+23,
+1,
+{
+"0": "mode_a",
+"1": "mode_b"
+}
+],
+[
+"lt_preset_sel",
+4,
+24,
+3,
+null
+],
+[
+"vs_peer_db",
+4,
+28,
+2,
+null
+],
+[
+"lt_preset_sel_cap",
+4,
+30,
+1,
+null
+],
+[
+"no_db_set",
+4,
+31,
+1,
+null
+],
+[
+"tap0",
+8,
+0,
+8,
+null
+],
+[
+"tap1",
+8,
+8,
+8,
+null
+],
+[
+"tap2",
+8,
+16,
+8,
+null
+],
+[
+"tap3",
+8,
+24,
+8,
+null
+],
+[
+"tap4",
+12,
+0,
+8,
+null
+],
+[
+"tap5",
+12,
+8,
+8,
+null
+],
+[
+"tap6",
+12,
+16,
+8,
+null
+],
+[
+"tap7",
+12,
+24,
+8,
+null
+],
+[
+"tap8",
+16,
+0,
+8,
+null
+],
+[
+"tap9",
+16,
+8,
+8,
+null
+],
+[
+"tap10",
+16,
+16,
+8,
+null
+],
+[
+"tap11",
+16,
+24,
+8,
+null
+],
+[
+"drv_amp",
+20,
+26,
+6,
+null
+]
+],
+"7": [
+[
+"c_db",
+0,
+0,
+1,
+null
+],
+[
+"port_type",
+0,
+1,
+3,
+{
+"0": "Network_Port",
+"1": "NearEnd_Port",
+"2": "Internal_IC_LR_Port",
+"3": "FarEnd_Port"
+}
+],
+[
+"lane_speed",
+0,
+4,
+4,
+null
+],
+[
+"lane",
+0,
+8,
+4,
+null
+],
+[
+"conf_mod",
+0,
+12,
+1,
+{
+"0": "tx_linear",
+"1": "tx_lut"
+}
+],
+[
+"tx_policy",
+0,
+13,
+1,
+null
+],
+[
+"pnat",
+0,
+14,
+2,
+null
+],
+[
+"local_port",
+0,
+16,
+8,
+null
+],
+[
+"version",
+0,
+24,
+4,
+{
+"0": "prod_40nm",
+"1": "prod_28nm",
+"3": "prod_16nm",
+"4": "prod_7nm",
+"5": "prod_5nm",
+"6": "serdes_gen_8",
+"7": "prod_3nm_serdes_gen_7p5",
+"8": "serdes_gen_7p2"
+}
+],
+[
+"status",
+0,
+28,
+1,
+null
+],
+[
+"lp_msb",
+0,
+30,
+2,
+null
+],
+[
+"ob_bad_stat",
+4,
+0,
+16,
+{
+"1": "tap0_is_out_of_range",
+"2": "tap1_is_out_of_range",
+"4": "tap2_is_out_of_range",
+"8": "tap3_is_out_of_range",
+"16": "tap4_is_out_of_range",
+"32": "tap5_is_out_of_range",
+"64": "tap6_is_out_of_range",
+"128": "tap7_is_out_of_range",
+"256": "tap8_is_out_of_range",
+"512": "tap9_is_out_of_range",
+"1024": "tap10_is_out_of_range",
+"2048": "tap11_is_out_of_range",
+"4096": "sum_of_taps_is_out_of_range"
+}
+],
+[
+"status_invalid_reason",
+4,
+16,
+4,
+{
+"0": "n_a",
+"1": "tx_disabled",
+"2": "pending_lt",
+"3": "non_linear_settings"
+}
+],
+[
+"mode_b_idx",
+4,
+23,
+1,
+{
+"0": "mode_a",
+"1": "mode_b"
+}
+],
+[
+"lt_preset_sel",
+4,
+24,
+3,
+null
+],
+[
+"vs_peer_db",
+4,
+28,
+2,
+null
+],
+[
+"lt_preset_sel_cap",
+4,
+30,
+1,
+null
+],
+[
+"no_db_set",
+4,
+31,
+1,
+null
+],
+[
+"tap0",
+8,
+0,
+8,
+null
+],
+[
+"tap1",
+8,
+8,
+8,
+null
+],
+[
+"tap2",
+8,
+16,
+8,
+null
+],
+[
+"tap3",
+8,
+24,
+8,
+null
+],
+[
+"tap4",
+12,
+0,
+8,
+null
+],
+[
+"tap5",
+12,
+8,
+8,
+null
+]
+]
+}
+}
+}
+}

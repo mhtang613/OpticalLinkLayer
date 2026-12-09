@@ -1,0 +1,1 @@
+bf3_regs snapshot: 34 reads in 0.20 s (5.74 ms each), 5 errors {'PPCNT_Per_Traffic_Class_Congestion_Counters:515/4': 1, 'SLRG0:515/4': 1, 'SLRG1:515/4': 1, 'SLRG2:515/4': 1, 'SLRG3:515/4': 1}, lib /usr/lib/x86_64-linux-gnu/mstflint/python_tools/cmtcr.so
