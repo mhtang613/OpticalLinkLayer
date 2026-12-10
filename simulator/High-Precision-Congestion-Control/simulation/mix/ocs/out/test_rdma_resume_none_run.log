@@ -1,6 +1,6 @@
 Waf: Entering directory `/hpcc/simulation/build'
 Waf: Leaving directory `/hpcc/simulation/build'
-'build' finished successfully (0.313s)
+'build' finished successfully (0.244s)
 ENABLE_QCN			Yes
 USE_DYNAMIC_PFC_THRESHOLD	Yes
 PACKET_PAYLOAD_SIZE		1000
@@ -77,4 +77,4 @@ RdmaHw: node:1 a link down
 RdmaHw: node:0 a link down
 RdmaHw: node:3 a link down
 OCS: drops_dark=8 drops_in_flight=100 wrong_dst_drops=104 qp_errors=0 abandoned_flows=0 unfinished_flows=0
-9.443
+8.82599
