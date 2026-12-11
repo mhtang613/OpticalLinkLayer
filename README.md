@@ -75,6 +75,8 @@ Each file prints two lines: reconfiguration 1, then reconfiguration 2.
 
 ## Hardware emulation
 
+# WARNING FOR CSE589 GRADING: This runs on the NextGArch cluster and requires a lot of setup, assumes the cluster has not been reconfigured, and needs some VM user passwords. 
+
 The testbed cuts a real 100 Gb/s link and times how long recovery takes,
 stage by stage. One end of the link is an FPGA NIC (Alveo U250 running
 OpenNIC with our `link_monitor` block added). The other is a BlueField-3
